@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-12-03",
   "note": "Measured against the live gateway. More accurate than the vendor console.",
   "tiers": {
     "team": {
@@ -3555,6 +3555,79 @@
       "card": {
         "en": "https://www.qwencloud.com/models/happyhorse-1.1-r2v",
         "cn": "https://www.qianwenai.com/models/happyhorse-1.1-r2v"
+      }
+    },
+    {
+      "id": "decision-model",
+      "vendor": "Alibaba",
+      "kind": "decision",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-11-25",
+      "status": "active",
+      "limit": {
+        "context": null,
+        "output": null,
+        "input": null,
+        "note": "No token limit is published for this id anywhere checked on 2026-12-03 (Personal/Team overviews and quick-starts, the Integrate decision models guide, the changelog entry). The response reports usage.input_tokens, so calls are token-metered, but no ceiling is documented. Do NOT inherit the decision-model-preview card's 65K context / 65K max input, nor any chat sibling's window.",
+        "media_limits": {
+          "state": "published",
+          "images_per_question": 4,
+          "images_per_request": 16,
+          "question_types": [
+            "choice",
+            "noul",
+            "score"
+          ],
+          "source": "token-plan/best-practices/decision-model (CN capture 2026-12-03): \u6bcf\u4e2a\u95ee\u9898\u6700\u591a 4 \u5f20\uff0c\u6bcf\u4e2a\u8bf7\u6c42\u6700\u591a 16 \u5f20"
+        }
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": false,
+        "tool_call": false,
+        "attachment": true,
+        "temperature": false,
+        "structured_output": "native_json",
+        "note": "Native structured-decision protocol, not Chat Completions: POST {base}/compatible-mode/v1/systemone takes `state` plus typed `questions` (type choice | noul | score) and returns `answers` with choice, probabilities and confidence. The reply is a JSON document by design, so structured_output is recorded as native_json (a property of the model), not as an OpenAI response_format mode. No tool calling, no streaming and no thinking mode is documented for this id. The vendor's plan tables label it 'Text generation, visual understanding' - that is the capability-column prose, not a measured chat contract."
+      },
+      "endpoint": "POST https://token-plan.maas.qwencloudapi.com/compatible-mode/v1/systemone (Global) or https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1/systemone (CN) with Authorization: Bearer <sk-sp- plan key> and body {model, state, questions, image|images}. NOT on the Chat Completions surface. The EN integration table on cloud-en-token-plan-multimodal-gen still prints the pre-2026-09-23 region host token-plan.ap-southeast-1.maas.aliyuncs.com for this row while EN bp-multimodal and both CN pages print the canonical host - vendor doc inconsistency (mirror lag), canonical hosts are what downstream should use.",
+      "cost": {
+        "currency": "credits",
+        "credit_model": "metered",
+        "published": false,
+        "input": null,
+        "output": null,
+        "state": "unknown",
+        "note": "The plan tables say only that calls consume Credits (decision-model \uff1a\u8c03\u7528\u6d88\u8017 Credits). No per-call or per-token credit coefficient is published on either property, so nothing is recorded rather than borrowing a sibling's rate.",
+        "source": "EN/CN Personal and Team overviews and quick-starts, capture 2026-12-03. No card exists to price: https://www.qianwenai.com/models/decision-model-stable and https://www.qwencloud.com/models/decision-model-stable both returned HTTP 404 on 2026-12-03, although the CN changelog links the first. Preview-era card evidence (65K context, 65K max input, TPM 2M, RPM 1K, free input during preview, fetched 2026-09-25) belongs to decision-model-preview and must not be carried to the GA id.",
+        "cache": {
+          "state": "unknown",
+          "note": "No cache parameter or cache rate is documented for this id."
+        },
+        "batch": {
+          "state": "not_applicable",
+          "note": "No Token Plan batch route; Model Studio batch pages describe a different product."
+        },
+        "batch_scope": "token_plan_gateway",
+        "pricing_tiers": [],
+        "offpeak_discount": null
+      },
+      "card": {
+        "en": null,
+        "cn": null,
+        "state": "no_card",
+        "note": "Changelog-referenced slug decision-model-stable 404s on both properties (checked 2026-12-03). No card to price."
       }
     },
     {

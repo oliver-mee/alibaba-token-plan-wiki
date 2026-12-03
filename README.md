@@ -34,12 +34,12 @@ catalogues can lag or disagree with runtime behaviour.
 ## Current catalogue
 
 <!-- BEGIN GENERATED:catalogue -->
-As of 28 November 2026:
+As of 3 December 2026:
 
 - Team exposes 20 chat models; Personal exposes 13 (a strict subset).
-- `/models` lists 30 ids per Team key: 20 chat + 1 TTS + 1 realtime audio +
-  1 ASR + 5 image + 1 platform router + 1 video. The 3 other active video
-  models use async endpoints and are not expected in `/models`.
+- `/models` lists 31 ids per Team key: 20 chat + 1 TTS + 1 realtime audio +
+  1 ASR + 5 image + 1 decision + 1 platform router + 1 video. The 3 other
+  active video models use async endpoints and are not expected in `/models`.
 - The exact counts move as models land.
   [`data/models.json`](data/models.json) carries the current list and its
   `updated` date; trust it over this prose.
