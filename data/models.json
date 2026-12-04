@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "note": "Measured against the live gateway. More accurate than the vendor console.",
   "tiers": {
     "team": {
@@ -147,7 +147,8 @@
         "batch": {
           "state": "not_applicable",
           "reason": "Batch inference is documented 'Not supported' for this id, and the Token Plan gateway carries no /batches or /files route; marketplace card batch rows are Model-Studio PAYG scope.",
-          "verified": "2026-11-17"
+          "verified": "2026-11-17",
+          "conflict_2026_12_04": "The platform pricing sheets now PRICE batch for this id: en-pricing adds a 'Qwen4-Max Batch prices - China North 2 (Beijing) only' block (Batch File $0.707 in / $2.12 out per 1M = 50% of real-time; Batch Chat list $1.413/$4.24 with a limited-time 50% discount) and cn-pricing carries the CNY twin (5/15, 10/30), with 'batch and cache discounts cannot be combined' and Batch API availability limited to Singapore and China North 2 (Beijing). That contradicts the model card's 'Not supported'. UNRESOLVED: nothing was called, the plan gateway still has no /batches or /files route, and these are platform PAYG prices, not plan Credits. state stays not_applicable for the PLAN row until measurement or written resolution."
         },
         "launch_promo": {
           "claim": "as low as 50% off (\u4f4e\u81f3 5 \u6298)",
