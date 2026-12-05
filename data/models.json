@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "note": "Measured against the live gateway. More accurate than the vendor console.",
   "tiers": {
     "team": {
-      "chat_models": 20
+      "chat_models": 21
     },
     "personal": {
-      "chat_models": 13
+      "chat_models": 14
     }
   },
   "endpoints": {
@@ -2372,6 +2372,169 @@
       "card": {
         "en": "https://www.qwencloud.com/models/glm-5.3",
         "cn": "https://www.qianwenai.com/models/glm-5.3"
+      }
+    },
+    {
+      "id": "glm-5.4",
+      "vendor": "Zhipu",
+      "kind": "chat",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-11-23",
+      "status": "active",
+      "limit": {
+        "context": 1000000,
+        "output": 131072,
+        "input": 1000000,
+        "input_note": "Maximum input from the checked marketplace card; a published/card value, not asserted as a gateway-enforced boundary.",
+        "by_mode": {
+          "standard": {
+            "input": 1000000,
+            "input_display": "1M",
+            "output": 131072,
+            "output_display": "128K",
+            "source": "https://www.qianwenai.com/models/glm-5.4",
+            "accessed": "2026-12-05",
+            "scope": "published marketplace card"
+          },
+          "thinking": {
+            "input": 1000000,
+            "input_display": "1M",
+            "output": 131072,
+            "output_display": "128K",
+            "reasoning": 131072,
+            "reasoning_display": "128K",
+            "source": "https://www.qianwenai.com/models/glm-5.4",
+            "accessed": "2026-12-05",
+            "scope": "published marketplace card"
+          }
+        },
+        "card_evidence": {
+          "max_input_display": "1M",
+          "max_output_display": "128K",
+          "max_input_thinking_display": "1M",
+          "max_output_thinking_display": "128K",
+          "max_reasoning_display": "128K",
+          "context_display": "1M",
+          "source": "https://www.qianwenai.com/models/glm-5.4",
+          "accessed": "2026-12-05",
+          "scope": "published marketplace card"
+        }
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": true,
+        "structured_output": {
+          "state": "unverified",
+          "reason": "Card and Z.ai docs list structured output/JSON, but no approved gateway json_schema probe exists for this id; level (json_object vs json_schema) unmeasured."
+        },
+        "responses_api": true,
+        "responses_api_note": "Documented: the card's API reference shows a Responses API sample for this exact id, and Zhipu's changelog names OpenAI Chat Completion / Response support (accessed 2026-12-05). Not probed on the gateway.",
+        "logprobs": {
+          "state": "unverified",
+          "reason": "No approved gateway probe for this id."
+        },
+        "vision_tool_result": {
+          "state": "unverified",
+          "reason": "Image input is card-documented; image inside a tool result is unprobed."
+        },
+        "prompt_cache_key_accepted": {
+          "state": "unverified",
+          "reason": "Context Cache is advertised on the card; parameter acceptance unprobed."
+        },
+        "max_tokens_range_validated": {
+          "state": "unverified",
+          "reason": "Output ceiling is card-published, not gateway-validated."
+        }
+      },
+      "endpoint": "/compatible-mode/v1/chat/completions",
+      "aa_intelligence": 41.6819477980116,
+      "aa_url": "https://artificialanalysis.ai/models/glm-5-4",
+      "aa_evidence": {
+        "captured_at": "2026-12-05T00:32:30.393125+00:00",
+        "index_version_guess": "v5.0.2",
+        "resolution": "exact-slug",
+        "slug": "glm-5-4",
+        "name": "GLM-5.4 (Max)",
+        "estimated": false,
+        "deprecated": false,
+        "eval_cost_usd_per_task": 5.082486405093092,
+        "omniscience": 17.2,
+        "source": "https://artificialanalysis.ai/leaderboards/models",
+        "scope": "AA leaderboard capture, max-effort row. AA $/task is AA's own evaluation-run cost, not a Token Plan charge or a per-token price."
+      },
+      "cost": {
+        "cache": {
+          "state": "known",
+          "mode": "implicit",
+          "currency": "RMB",
+          "read": 2.0,
+          "unit": "per_1m_tokens",
+          "source": "qianwenai.com marketplace card",
+          "verified": "2026-12-05"
+        },
+        "batch": {
+          "state": "not_applicable",
+          "reason": "Batch/file surfaces exist only on Model Studio PAYG: the Token Plan gateway has no /batches or /files route (empty-body 404s, probe-plan-routes, verified 2026-08-05/08-14). Card batch rows are Model-Studio-scope, not plan-callable.",
+          "verified": "2026-12-05"
+        },
+        "status": "published per-token pricing, CN-denominated sheet",
+        "per_1m_rmb": {
+          "input": 8.0,
+          "output": 28.0,
+          "cache_hit": 2.0
+        },
+        "note": "CN card 2026-12-05: input 8 / output 28 / cache-hit 2 per 1M. EN twin $1.4/$4.4/$0.28 - identical rate to glm-5.3.",
+        "published": true,
+        "currency": "RMB",
+        "unit": "per_1m_tokens",
+        "input": 8.0,
+        "output": 28.0,
+        "cache_hit": 2.0,
+        "source": "qianwenai.com marketplace card",
+        "verified": "2026-12-05"
+      },
+      "thinking": {
+        "mode": "always_on",
+        "can_disable": false,
+        "default": true,
+        "returned_field": "reasoning_content",
+        "returned_field_scope": "Vendor describes OpenAI-compatible reasoning_content; Anthropic surface uses a thinking block (documented, unprobed here).",
+        "mode_note": "Z.ai guide (accessed 2026-12-05) publishes 'thinking.type only supports enabled' and Zhipu's changelog says the remaining protocol matches GLM-5.3 (always-on). The platform OpenAI-chat reference has NO glm-5.4 entry yet. Do not treat as gateway-measured.",
+        "reasoning_effort": {
+          "unpublished": true,
+          "lab_claim": "Z.ai recommends reasoning_effort: max for this model.",
+          "note": "The QwenCloud OpenAI-chat reference (accessed 2026-12-05) lists effort ladders for glm-5.2/5.1/5 and glm-5.3 but names no glm-5.4 row, so the platform's accepted values and default are unpublished. The glm-5.3 ladder (low/high/max) is NOT assumed here."
+        },
+        "budget_max": 131072,
+        "budget_max_note": "Card max reasoning chain 128K (2026-12-05); published value, not a gateway-validated ceiling.",
+        "budget_default": {
+          "state": "unknown",
+          "reason": "Vendor reference has no glm-5.4 entry; default thinking budget not published for this platform."
+        },
+        "mutually_exclusive": {
+          "state": "unverified",
+          "reason": "No effort/budget combination probed for this id."
+        }
+      },
+      "card": {
+        "state": "available",
+        "en_url": "https://www.qwencloud.com/models/glm-5.4",
+        "cn_url": "https://www.qianwenai.com/models/glm-5.4",
+        "accessed": "2026-12-05",
+        "note": "Both properties now serve a full marketplace card with pricing, rate-limit and built-in-tool panels; they 404'd for the -by-zhipu slug on 2026-12-03."
       }
     },
     {
