@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-08",
   "note": "Measured against the live gateway. More accurate than the vendor console.",
   "tiers": {
     "team": {
@@ -3981,6 +3981,106 @@
       "card": {
         "cn": "https://www.qianwenai.com/models/wan3.0-video",
         "en": "https://www.qwencloud.com/models/wan3.0-video"
+      }
+    },
+    {
+      "id": "happywan",
+      "vendor": "HappyWan",
+      "kind": "video",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-12-07",
+      "status": "active",
+      "limit": {
+        "context": null,
+        "output": null,
+        "input_state": {
+          "state": "not_applicable",
+          "reason": "This media/service row has no published token maximum-input field; its metering and operational limits are recorded separately."
+        },
+        "by_mode": {
+          "state": "not_applicable",
+          "reason": "Thinking-mode input/output limits do not apply to this non-chat media/service row."
+        },
+        "duration_seconds": 45
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "audio",
+          "video"
+        ],
+        "output": [
+          "video"
+        ]
+      },
+      "capabilities": {
+        "reasoning": false,
+        "tool_call": false,
+        "attachment": true,
+        "structured_output": "none"
+      },
+      "endpoint": "/api/v1/services/aigc/video-generation/video-synthesis (async, X-DashScope-Async: enable, poll /api/v1/tasks/{task_id})",
+      "cost": {
+        "cache": {
+          "state": "not_applicable",
+          "reason": "Video-second billing, not prompt-cache tokens."
+        },
+        "batch": {
+          "state": "not_applicable",
+          "reason": "Async video tasks are not chat Batch API pricing."
+        },
+        "status": "published, per-second video with input and output billed separately (tiered by output resolution)",
+        "source": "https://www.qwencloud.com/models/happywan and https://www.qianwenai.com/models/happywan",
+        "verified": "2026-12-08",
+        "unit": "per_second_video",
+        "rates": {
+          "global": {
+            "currency": "USD",
+            "input": {
+              "480p": 0.05,
+              "720p": 0.1,
+              "1080p": 0.2
+            },
+            "generation": {
+              "480p": 0.05,
+              "720p": 0.1,
+              "1080p": 0.2
+            }
+          },
+          "cn": {
+            "currency": "CNY",
+            "input": {
+              "480p": 0.3,
+              "720p": 0.6,
+              "1080p": 1.2
+            },
+            "generation": {
+              "480p": 0.3,
+              "720p": 0.6,
+              "1080p": 1.2
+            }
+          }
+        },
+        "limits": {
+          "concurrency": 5,
+          "async_queue": 500
+        },
+        "campaign_promo": {
+          "state": "active",
+          "kind": "launch promotion; the CN banner advertises a discount down to 5 zhe (50% off)",
+          "verified": "2026-12-08",
+          "source": "CN card top banner and CN Token Plan campaign page",
+          "end": "unknown"
+        },
+        "note": "Cards bill video input and video generation separately, both on the same per-second ladder keyed to OUTPUT resolution; the pricing page states the same rule under '#happywan-video-pricing'. The rates recorded here are what the cards display, including any launch promotion already applied - no list price is reconstructed from the advertised discount. Not a measured Token Plan credit coefficient: plan deduction is unmeasured."
+      },
+      "card": {
+        "cn": "https://www.qianwenai.com/models/happywan",
+        "en": "https://www.qwencloud.com/models/happywan"
       }
     }
   ]
