@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "note": "Measured against the live gateway. More accurate than the vendor console.",
   "tiers": {
     "team": {
-      "chat_models": 21
+      "chat_models": 22
     },
     "personal": {
       "chat_models": 14
@@ -1879,6 +1879,177 @@
       "card": {
         "en": "https://www.qwencloud.com/models/kimi-k2.7-code",
         "cn": "https://www.qianwenai.com/models/kimi-k2.7-code"
+      }
+    },
+    {
+      "id": "kimi-k3.1-pro",
+      "vendor": "Moonshot",
+      "kind": "chat",
+      "tiers": [
+        "team"
+      ],
+      "released": "2026-10-23",
+      "status": "active",
+      "limit": {
+        "context": 1048576,
+        "output": 1048576,
+        "input": 1048576,
+        "input_note": "Maximum input from the checked marketplace cards (both properties); a published/card value, not asserted as a gateway-enforced boundary.",
+        "by_mode": {
+          "standard": {
+            "input": 1048576,
+            "input_display": "1M",
+            "output": 1048576,
+            "output_display": "1M",
+            "source": "https://www.qianwenai.com/models/kimi-k3.1-pro",
+            "accessed": "2026-12-10",
+            "scope": "published marketplace card"
+          },
+          "thinking": {
+            "input": 1048576,
+            "input_display": "1M",
+            "output": 1048576,
+            "output_display": "1M",
+            "reasoning": 1048576,
+            "reasoning_display": "1M",
+            "source": "https://www.qianwenai.com/models/kimi-k3.1-pro",
+            "accessed": "2026-12-10",
+            "scope": "published marketplace card"
+          }
+        },
+        "card_evidence": {
+          "max_input_display": "1M",
+          "max_output_display": "1M",
+          "max_input_thinking_display": "1M",
+          "max_output_thinking_display": "1M",
+          "max_reasoning_display": "1M",
+          "context_display": "1M",
+          "source": "https://www.qianwenai.com/models/kimi-k3.1-pro",
+          "accessed": "2026-12-10",
+          "scope": "published marketplace card; EN twin publishes the same six rows"
+        },
+        "note": "Unlike every other Kimi row on this plan, the card publishes output = context (1M), not a smaller output ceiling. Recorded as published, not gateway-validated: no max_tokens boundary probe was approved."
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": true,
+        "structured_output": {
+          "state": "unverified",
+          "reason": "Both cards advertise structured output (JSON), but no approved gateway json_schema/json_object probe exists for this id; level unmeasured."
+        },
+        "responses_api": {
+          "state": "unverified",
+          "reason": "The card annotates several built-in tools 'Responses API', but no /responses request was made for this id. The 2026-07-24 sweep had all Kimi ids 'Unsupported model' on /responses, and the 2026-08-14 expansion covered only the DeepSeek V4 family, so this cannot be inherited either way."
+        },
+        "logprobs": {
+          "state": "unverified",
+          "reason": "No approved gateway probe for this id; sibling kimi-k2.7-code returns logprobs, but that is a different model and is not inherited."
+        },
+        "vision_tool_result": {
+          "state": "unverified",
+          "reason": "Image input is card-documented; an image inside a tool result is unprobed for this id."
+        },
+        "prompt_cache_key_accepted": {
+          "state": "unverified",
+          "reason": "Context Cache (implicit + explicit) is advertised on the card with its own create/read rates; top-level prompt_cache_key acceptance is unprobed."
+        },
+        "max_tokens_range_validated": {
+          "state": "unverified",
+          "reason": "Output ceiling is card-published (1M), not gateway-validated."
+        }
+      },
+      "endpoint": "/compatible-mode/v1/chat/completions",
+      "aa_intelligence": 46.553633775429,
+      "aa_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+      "aa_evidence": {
+        "captured_at": "2026-12-10T00:32:15.674907+00:00",
+        "index_version_guess": "v5.0.2",
+        "resolution": "exact-slug",
+        "slug": "kimi-k3-1-pro",
+        "name": "Kimi K3.1 Pro",
+        "estimated": false,
+        "deprecated": false,
+        "eval_cost_usd_per_task": 3.6812002895742055,
+        "omniscience": 29.866666666666667,
+        "source": "https://artificialanalysis.ai/leaderboards/models",
+        "scope": "AA leaderboard capture, effort unspecified by the row name. AA $/task is AA's own evaluation-run cost, not a Token Plan charge or a per-token price."
+      },
+      "cost": {
+        "cache": {
+          "state": "known",
+          "mode": "implicit",
+          "currency": "RMB",
+          "read": 1.3,
+          "unit": "per_1m_tokens",
+          "source": "qianwenai.com marketplace card",
+          "verified": "2026-12-10"
+        },
+        "batch": {
+          "state": "not_applicable",
+          "reason": "Batch/file surfaces exist only on Model Studio PAYG: the Token Plan gateway has no /batches or /files route (empty-body 404s, probe-plan-routes, verified 2026-08-05/08-14). Card batch rows are Model-Studio-scope, not plan-callable.",
+          "verified": "2026-12-10"
+        },
+        "status": "published per-token pricing, CN-denominated sheet",
+        "per_1m_rmb": {
+          "input": 13.0,
+          "output": 68.0,
+          "cache_hit": 1.3
+        },
+        "note": "CN card 2026-12-10: input 13 / output 68 / cache-hit 1.3 per 1M; 5-minute explicit-cache creation 13, 1-hour 26, explicit-cache read 1.3. EN twin $2 / $10 / $0.2 (implicit cache), $2 / $4 / $0.2 explicit. Both cards list code_interpreter, web_extractor web_search and pdf_parsing as built-in tools, metered separately as platform tools.",
+        "published": true,
+        "currency": "RMB",
+        "unit": "per_1m_tokens",
+        "input": 13.0,
+        "output": 68.0,
+        "cache_hit": 1.3,
+        "source": "qianwenai.com marketplace card",
+        "verified": "2026-12-10"
+      },
+      "thinking": {
+        "mode": "always_on",
+        "can_disable": false,
+        "default": true,
+        "returned_field": "reasoning_content",
+        "returned_field_scope": "OpenAI-compatible chat completions (QwenCloud reference: interleaved reasoning on reasoning_content); Anthropic surface uses a thinking content block, unprobed here.",
+        "mode_note": "QwenCloud OpenAI-chat reference (docs.qwencloud.com/api-reference/chat/openai-chat, accessed 2026-12-10) states that kimi-k3.1-pro, kimi-k3 and kimi-k2.7-code keep reasoning even when enable_thinking is false - so the toggle cannot remove thinking - and Moonshot's own K3.1 quickstart says 'K3.1 Pro always thinks'. CONFLICT kept open: the alibabacloud Model Studio reference says enable_thinking defaults to true and 'can be set to false to disable thinking' for the Model Studio deployment. Recorded always_on/unprobed; do not claim enable_thinking:false works.",
+        "reasoning_effort": {
+          "documented": [
+            "low",
+            "medium",
+            "high",
+            "max"
+          ],
+          "default": "max",
+          "source": "docs.qwencloud.com/api-reference/chat/openai-chat (accessed 2026-12-10): 'kimi-k3.1-pro (deployed on QwenCloud)' - default max; options max (deep reasoning), high (enhanced), medium (moderate), low (light).",
+          "note": "The same reference says medium maps to high for compatibility on the glm-5.3/kimi-k3 group; not stated for this id."
+        },
+        "budget_max": 1048576,
+        "budget_max_note": "Card publishes 'maximum reasoning chain 1M'. thinking_budget itself is NOT supported by this id: the QwenCloud reference excludes kimi-k3.1-pro and kimi-k3 from the parameter. Published ceiling, not gateway-validated.",
+        "budget_default": {
+          "state": "not_applicable",
+          "reason": "thinking_budget is not an accepted parameter for this id; effort ladder only."
+        },
+        "mutually_exclusive": {
+          "state": "not_applicable",
+          "reason": "No budget parameter to conflict with; reasoning_effort is the only control."
+        }
+      },
+      "card": {
+        "state": "available",
+        "en_url": "https://www.qwencloud.com/models/kimi-k3.1-pro",
+        "cn_url": "https://www.qianwenai.com/models/kimi-k3.1-pro",
+        "accessed": "2026-12-10",
+        "note": "Both properties serve a full card (overview, pricing, rate-limit and built-in-tool panels, OpenAI/DashScope/Anthropic samples). No 404 class here, unlike the 2026-12-09 audio id."
       }
     },
     {
