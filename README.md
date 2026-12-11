@@ -34,7 +34,7 @@ catalogues can lag or disagree with runtime behaviour.
 ## Current catalogue
 
 <!-- BEGIN GENERATED:catalogue -->
-As of 10 December 2026:
+As of 11 December 2026:
 
 - Team exposes 22 chat models; Personal exposes 14 (a strict subset).
 - `/models` lists 34 ids per Team key: 22 chat + 1 TTS + 1 realtime audio +
