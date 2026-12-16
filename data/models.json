@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-16",
   "note": "Measured against the live gateway. More accurate than the vendor console.",
   "tiers": {
     "team": {
-      "chat_models": 22
+      "chat_models": 23
     },
     "personal": {
-      "chat_models": 14
+      "chat_models": 15
     }
   },
   "endpoints": {
@@ -1777,6 +1777,207 @@
       "card": {
         "cn": "https://www.qianwenai.com/models/deepseek-v4.1-flash-1017",
         "en": "https://www.qwencloud.com/models/deepseek-v4.1-flash-1017"
+      }
+    },
+    {
+      "id": "deepseek-v4.1-flash-1214",
+      "vendor": "DeepSeek",
+      "kind": "chat",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-12-15",
+      "status": "active",
+      "limit": {
+        "context": 1000000,
+        "input": 1000000,
+        "output": 393216,
+        "input_note": "Maximum input from the CN and EN marketplace cards (both 1M); a published card value, not asserted as a gateway-enforced boundary.",
+        "by_mode": {
+          "standard": {
+            "input": 1000000,
+            "input_display": "1M",
+            "output": 393216,
+            "output_display": "384K"
+          },
+          "thinking": {
+            "input": 1000000,
+            "input_display": "1M",
+            "output": 393216,
+            "output_display": "384K",
+            "reasoning": 393216,
+            "reasoning_display": "384K",
+            "note": "Answer and chain-of-thought share ONE budget: the vendor OpenAI-chat reference names this exact id and states the max-output parameter caps answer + CoT together, finish_reason 'length' on overflow."
+          },
+          "source": "https://www.qianwenai.com/models/deepseek-v4.1-flash-1214 and https://www.qwencloud.com/models/deepseek-v4.1-flash-1214",
+          "accessed": "2026-12-16",
+          "scope": "published marketplace cards"
+        },
+        "card_evidence": {
+          "max_input_display": "1M",
+          "max_output_display": "384K",
+          "max_input_thinking_display": "1M",
+          "max_output_thinking_display": "384K",
+          "max_reasoning_display": "384K",
+          "context_display": "1M",
+          "source": "https://www.qianwenai.com/models/deepseek-v4.1-flash-1214 (EN twin publishes the same six rows)",
+          "accessed": "2026-12-16",
+          "scope": "published marketplace cards"
+        },
+        "note": "Both 1214 cards publish the output and reasoning ceiling as 384K - unlike the 1017 card, which displayed 393K with 384K only in the description. 393216 is this catalogue's binary-384K normalisation of the published display, NOT a measured boundary; no max_tokens probe was approved for this id."
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": true,
+        "structured_output": {
+          "state": "unverified",
+          "reason": "Both cards advertise \u7ed3\u6784\u5316\u8f93\u51fa / Structured Output, but no approved gateway probe exists for this id. Family evidence is NOT inherited: the bare id accepted response_format json_object and rejected strict json_schema with 400 (2026-09-15), and the 1017 build rejected strict json_schema (2026-10-20). Level unmeasured here."
+        },
+        "tool_choice_documented": {
+          "state": "documented",
+          "values": [
+            "auto",
+            "none",
+            "required",
+            "specific function name"
+          ],
+          "source": "https://docs.qwencloud.com/api-reference/chat/openai-chat",
+          "accessed": "2026-12-16",
+          "note": "The reference names this exact id, so forced tool_choice is documented for it. Documented, NOT probed: the deepseek family rejected forced tool_choice on the Anthropic surface (2026-07-24) and honoured it on none of the OpenAI-surface models, so a 400 here would be a documentation gap rather than drift."
+        },
+        "responses_api": {
+          "state": "unverified",
+          "reason": "Cards annotate several built-in tools 'Responses API'; no /responses request was made for this id. The 2026-08-14 expansion covered the DeepSeek V4 family but not this build."
+        },
+        "logprobs": {
+          "state": "unverified",
+          "reason": "No approved probe; the bare id rejected logprobs with 400 (2026-09-15), which is not inherited."
+        },
+        "vision_tool_result": {
+          "state": "unverified",
+          "reason": "Image input is card-documented; an image inside a tool-result message is unprobed for this build."
+        },
+        "prompt_cache_key_accepted": {
+          "state": "unverified",
+          "reason": "Context Cache (implicit, with its own read rate) is advertised on the card; top-level prompt_cache_key acceptance is unprobed here."
+        },
+        "max_tokens_range_validated": {
+          "state": "unverified",
+          "reason": "384K is card-published, not gateway-validated, and the bare id accepted 393,217 without error, so this family does not range-check max_tokens."
+        }
+      },
+      "endpoint": "/compatible-mode/v1/chat/completions",
+      "aa_intelligence": 40.6424255197576,
+      "aa_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+      "aa_evidence": {
+        "captured_at": "2026-12-16T00:32:08.892049+00:00",
+        "index_version_guess": "v5.0.2",
+        "resolution": "exact-release",
+        "slug": "deepseek-v4-1-flash",
+        "name": "DeepSeek V4.1 Flash 1214 (Max)",
+        "estimated": false,
+        "deprecated": false,
+        "eval_cost_usd_per_task": 0.8574776251523528,
+        "source": "https://artificialanalysis.ai/leaderboards/models",
+        "scope": "AA folds the dated build into the base release row: release_slug deepseek-v4-1-flash, release_name 'DeepSeek V4.1 Flash 1214', row name carrying the 1214 identity - so this score IS the 1214 build's own row, at AA's Max configuration. Not a measured Token Plan charge and not proof of gateway reasoning-configuration parity. Index v5.0.2 is not comparable with the older stored scores on the base and 1017 rows."
+      },
+      "aliases": [],
+      "underlying_identity": "deepseek-v4.1-flash-1214",
+      "cost": {
+        "published": true,
+        "status": "published card rates; plan night promo documented, billing not remeasured",
+        "currency": "RMB",
+        "unit": "per_1m_tokens",
+        "input": 1,
+        "output": 4,
+        "cache_hit": 0.02,
+        "per_1m_rmb": {
+          "input": 1,
+          "output": 4,
+          "cache_hit": 0.02
+        },
+        "regional_rates": {
+          "global": {
+            "currency": "USD",
+            "input": 0.15,
+            "output": 0.6,
+            "cache_hit": 0.003,
+            "unit": "per_1m_tokens",
+            "source": "https://www.qwencloud.com/models/deepseek-v4.1-flash-1214",
+            "verified": "2026-12-16"
+          }
+        },
+        "cache": {
+          "state": "known",
+          "mode": "implicit",
+          "currency": "RMB",
+          "read": 0.02,
+          "unit": "per_1m_tokens",
+          "source": "https://www.qianwenai.com/models/deepseek-v4.1-flash-1214",
+          "verified": "2026-12-16"
+        },
+        "batch": {
+          "state": "not_applicable",
+          "reason": "Marketplace Batch is platform scope and the Token Plan gateway has no /batches or /files route (probe-plan-routes 2026-08-05/08-14)."
+        },
+        "source": "https://www.qianwenai.com/models/deepseek-v4.1-flash-1214",
+        "verified": "2026-12-16",
+        "note": "Own cards fetched 2026-12-16, never inherited. Input and output match the base and 1017 cards (CN \u00a51/\u00a54, EN $0.15/$0.60), but the CACHE-HIT rate is 5x lower on this build: CN \u00a50.02 vs \u00a50.10 and EN $0.003 vs $0.015 per 1M. Card rates, not a measured plan credit coefficient.",
+        "night_promo": {
+          "discount": "50% off Credits",
+          "window": "22:00 - 08:00 UTC+8",
+          "tiers": [
+            "personal",
+            "team"
+          ],
+          "reverified": "2026-12-16",
+          "note": "Id named in all four overview captures (EN+CN, Personal+Team) and the four cloud-* mirrors on the day it was listed. Credits-side discount, separate from the card's peak/off-peak rate toggle."
+        }
+      },
+      "thinking": {
+        "mode": "hybrid",
+        "can_disable": {
+          "state": "unverified",
+          "reason": "The reference states the DeepSeek-V4 series enables thinking by default and points to the Model List for per-model defaults. enable_thinking:false was measured on the bare id (2026-09-15) and the 1017 build (2026-10-20), not on this build."
+        },
+        "default": true,
+        "returned_field": "reasoning_content",
+        "returned_field_scope": "Vendor-documented OpenAI-compatible field; the Anthropic surface uses a thinking block, unprobed here.",
+        "reasoning_effort": {
+          "documented": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default": "high",
+          "doc_note": "https://docs.qwencloud.com/api-reference/chat/openai-chat accessed 2026-12-16 names this exact id: default high, valid max/high/low; minimal maps to low, medium and xhigh map to high, ultra maps to max.",
+          "unverified_note": "Documented only. No gateway validation-enum probe was approved for this id, so the accepted ladder is the published contract, not a measurement."
+        },
+        "budget_max": 393216,
+        "budget_max_note": "Card max reasoning 384K, binary-normalised to 393216; a published value, not a gateway-validated ceiling.",
+        "budget_default": {
+          "state": "unverified",
+          "reason": "No default-budget value is published for this id."
+        },
+        "mutually_exclusive": {
+          "state": "unverified",
+          "reason": "The reference's 'ignores thinking_budget' carve-out names only the bare deepseek-v4.1-flash id, so it is not inherited; combined effort + budget was not tested on this build."
+        }
+      },
+      "card": {
+        "en": "https://www.qwencloud.com/models/deepseek-v4.1-flash-1214",
+        "cn": "https://www.qianwenai.com/models/deepseek-v4.1-flash-1214"
       }
     },
     {
