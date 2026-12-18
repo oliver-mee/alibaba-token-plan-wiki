@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "note": "Measured against the live gateway. More accurate than the vendor console.",
   "tiers": {
     "team": {
@@ -304,7 +304,7 @@
             "personal"
           ],
           "reverified": "2026-11-11",
-          "note": "Personal overview (EN + CN) publishes 'Limited-time night discount (60% off)' for qwen3.8-max and qwen3.8-flash, 22:00-08:00 UTC+8. Re-verified 2026-11-11 against the 2026-11-08 baseline capture, where the same 60% bullet already stood; the earlier '50% off' record (2026-09-15) is superseded by the vendor's own wording. Still Personal-only: the Team overview night list names only deepseek-v4-pro-0813, deepseek-v4-flash-0731, deepseek-v4.1-flash and deepseek-v4.1-flash-1017 (50% off), so a Team seat gets no qwen3.8 night discount."
+          "note": "Personal overview (EN + CN) publishes 'Limited-time night discount (60% off)' for qwen3.8-max and qwen3.8-flash, 22:00-08:00 UTC+8. Re-verified 2026-11-11 against the 2026-11-08 baseline capture, where the same 60% bullet already stood; the earlier '50% off' record (2026-09-15) is superseded by the vendor's own wording. Still Personal-only: the Team overview night list names only deepseek-v4-pro-0813, deepseek-v4-flash-0731, deepseek-v4.1-flash and deepseek-v4.1-flash-1017 (50% off), so a Team seat gets no qwen3.8 night discount. UNCHANGED by the 2026-12-18 DeepSeek off-peak change: notice 118983 keeps 'Qwen and Auto' on their current schedules, and the CN Individual page now carries this 22:00-08:00 4\u6298 window as its own standalone bullet while the DeepSeek 5\u6298 moved to the wider off-peak definition (off-peak notice changelog/model-updates/118983, effective 2026-12-18)."
         },
         "promo_audit": {
           "checked": "2026-09-15",
@@ -441,7 +441,16 @@
         "output": 2.7,
         "cache_hit": 0.1,
         "source": "qianwenai.com marketplace card",
-        "verified": "2026-08-30"
+        "verified": "2026-08-30",
+        "night_promo": {
+          "discount": "60% off Credits",
+          "window": "22:00 - 08:00 UTC+8",
+          "tiers": [
+            "personal"
+          ],
+          "reverified": "2026-12-18",
+          "note": "Personal-only, alongside qwen3.8-max: the Individual overviews (EN + CN) read 'Between 22:00 and 08:00 (UTC+8), qwen3.8-max and qwen3.8-flash enjoy 60% off' / '\u6bcf\u665a 22:00 - \u6b21\u65e5 08:00 \u8c03\u7528 qwen3.8-max\u3001qwen3.8-flash \u4eab 4 \u6298'. Recorded on this row on 2026-12-18, closing a gap left since 2026-09-15 when only qwen3.8-max carried it. UNAFFECTED by the DeepSeek off-peak change: notice 118983 says Qwen and Auto keep their current schedules, and the CN pages now carry the Qwen night window as its own bullet. Team overviews name no qwen3.8 model for any discount."
+        }
       },
       "thinking": {
         "mode": "hybrid",
@@ -1284,11 +1293,24 @@
           "output": 27,
           "cache_hit": 0.9
         },
-        "note": "CN qianwenai.com marketplace card 2026-08-18: two pricing bands per the tiered input-band scheme. Tier 1 input 4.5 / output 13.5 / cache-hit 0.45 per 1M; tier 2 input 9 / output 27 / cache-hit 0.9 (exactly 2x tier 1). This is the dated -0813 variant's OWN card rate - it does NOT inherit the base deepseek-v4-pro 12/24 rate (that base figure is separately recorded). Card also shows batch-task and fine-tune flags; those describe Model Studio platform services, NOT Token Plan gateway routes (batch/fine-tuning 404 on the Token Plan gateway, proven 2026-08-04). LIMITED-TIME NIGHT PROMO (both Team & Personal, EN/CN overviews): 50% off Credits between 22:00-08:00 UTC+8, parallel to the qwen3.8-max night discount.",
-        "night_promo": {
+        "note": "CN qianwenai.com marketplace card 2026-08-18: two pricing bands per the tiered input-band scheme. Tier 1 input 4.5 / output 13.5 / cache-hit 0.45 per 1M; tier 2 input 9 / output 27 / cache-hit 0.9 (exactly 2x tier 1). This is the dated -0813 variant's OWN card rate - it does NOT inherit the base deepseek-v4-pro 12/24 rate (that base figure is separately recorded). Card also shows batch-task and fine-tune flags; those describe Model Studio platform services, NOT Token Plan gateway routes (batch/fine-tuning 404 on the Token Plan gateway, proven 2026-08-04). LIMITED-TIME CREDITS DISCOUNT (both Team & Personal, EN/CN): 50% off Credits, on the nightly 22:00-08:00 UTC+8 window until 2026-12-17 and on the full off-peak schedule from 2026-12-18 (see offpeak_promo).",
+        "offpeak_promo": {
           "discount": "50% off Credits",
-          "window": "22:00 - 08:00 UTC+8",
-          "note": "Confirmed on EN/CN Team + Personal overview pages since 2026-08-15 doc snapshot."
+          "window": "off-peak hours only: Mon-Fri 00:00-09:00, 12:00-14:00 and 18:00-24:00 UTC+8; all day Saturday, Sunday and Chinese statutory holidays (including make-up weekend workdays)",
+          "peak_window": "Mon-Fri 09:00-12:00 and 14:00-18:00 UTC+8",
+          "tiers": [
+            "personal",
+            "team"
+          ],
+          "regions": [
+            "global",
+            "cn"
+          ],
+          "effective": "2026-12-18T00:00:00+08:00",
+          "supersedes": "night 5\u6298, 22:00-08:00 UTC+8 daily (recorded 2026-08-15 to 2026-12-17)",
+          "source": "changelog/model-updates/118983 (published 2026-12-14, tag Billing)",
+          "verified": "2026-12-18",
+          "note": "Confirmed on EN/CN Team + Personal overview pages since the 2026-08-15 doc snapshot. Window WIDENED 2026-12-18 from the nightly slot to all off-peak hours; peak/off-peak unit prices unchanged and no Credits debit was measured. CN overviews carry the new definition, the EN overviews still printed the night-only bullet on 2026-12-18 (doc lag, not a region split - see the off-peak notice changelog/model-updates/118983, effective 2026-12-18)."
         },
         "published": true,
         "currency": "RMB",
@@ -1426,15 +1448,23 @@
         "cache_hit": 0.2,
         "source": "qianwenai.com marketplace card",
         "verified": "2026-08-05",
-        "night_promo": {
+        "offpeak_promo": {
           "discount": "50% off Credits",
-          "window": "22:00 - 08:00 UTC+8",
+          "window": "off-peak hours only: Mon-Fri 00:00-09:00, 12:00-14:00 and 18:00-24:00 UTC+8; all day Saturday, Sunday and Chinese statutory holidays (including make-up weekend workdays)",
+          "peak_window": "Mon-Fri 09:00-12:00 and 14:00-18:00 UTC+8",
           "tiers": [
             "personal",
             "team"
           ],
-          "reverified": "2026-09-15",
-          "note": "Named in the \u9650\u65f6\u591c\u95f4\u4e94\u6298 / Limited-time night discount list on all four overview captures on 2026-09-15. This id is a first-party DeepSeek label on the shared docs; the plan lists it and the gateway serves it."
+          "regions": [
+            "global",
+            "cn"
+          ],
+          "effective": "2026-12-18T00:00:00+08:00",
+          "supersedes": "night 5\u6298, 22:00-08:00 UTC+8 daily (recorded 2026-09-15 to 2026-12-17)",
+          "source": "changelog/model-updates/118983 (published 2026-12-14, tag Billing)",
+          "verified": "2026-12-18",
+          "note": "Named in the \u9650\u65f6\u591c\u95f4\u4e94\u6298 / Limited-time night discount list on all four overview captures on 2026-09-15. This id is a first-party DeepSeek label on the shared docs; the plan lists it and the gateway serves it. Window WIDENED 2026-12-18 to all off-peak hours (see the off-peak notice changelog/model-updates/118983, effective 2026-12-18)."
         },
         "promo_audit": {
           "checked": "2026-09-15",
@@ -1554,13 +1584,13 @@
           "reason": "Batch/file surfaces exist only on Model Studio PAYG: the Token Plan gateway has no /batches or /files route (empty-body 404s, probe-plan-routes, verified 2026-08-05/08-14). CN card batch rows (deepseek-v3.2 \u00a51/\u00a51.5 etc., card 2026-09-09) are Model-Studio-scope, not plan-callable.",
           "verified": "2026-09-09"
         },
-        "status": "published per-token pricing, CN-denominated sheet (night 5\u6298 active on Personal and Team)",
+        "status": "published per-token pricing, CN-denominated sheet (off-peak 5\u6298 active on Personal and Team)",
         "per_1m_rmb": {
           "input": 1,
           "output": 4,
           "cache_hit": 0.1
         },
-        "note": "CN card 2026-09-15: input \u00a51/M, output \u00a54/M, cache-hit \u00a50.1/M. EN twin agrees at $0.15/$0.6/$0.015, no CN/EN divergence. The card carries an explicit \u95f2\u65f6/\u5fd9\u65f6 (off-peak 22:00-08:00 UTC+8 / peak) toggle; the \u00a51/\u00a54/\u00a50.1 figures above are the card's default view, and the plan-level Credits half-price night discount is recorded separately in night_promo. Output is 2x deepseek-v4-flash's \u00a52 while input is identical at \u00a51.",
+        "note": "CN card 2026-09-15: input \u00a51/M, output \u00a54/M, cache-hit \u00a50.1/M. EN twin agrees at $0.15/$0.6/$0.015, no CN/EN divergence. The card carries an explicit \u95f2\u65f6/\u5fd9\u65f6 (off-peak 22:00-08:00 UTC+8 / peak) toggle; the \u00a51/\u00a54/\u00a50.1 figures above are the card's default view, and the plan-level Credits half-price discount is recorded separately in offpeak_promo. Output is 2x deepseek-v4-flash's \u00a52 while input is identical at \u00a51.",
         "published": true,
         "currency": "RMB",
         "unit": "per_1m_tokens",
@@ -1569,14 +1599,23 @@
         "cache_hit": 0.1,
         "source": "qianwenai.com marketplace card",
         "verified": "2026-09-15",
-        "night_promo": {
+        "offpeak_promo": {
           "discount": "50% off Credits",
-          "window": "22:00 - 08:00 UTC+8",
+          "window": "off-peak hours only: Mon-Fri 00:00-09:00, 12:00-14:00 and 18:00-24:00 UTC+8; all day Saturday, Sunday and Chinese statutory holidays (including make-up weekend workdays)",
+          "peak_window": "Mon-Fri 09:00-12:00 and 14:00-18:00 UTC+8",
           "tiers": [
             "personal",
             "team"
           ],
-          "note": "On the \u9650\u65f6\u591c\u95f4\u4e94\u6298 / Limited-time night discount list in all four overview captures on 2026-09-15 (EN + CN, Personal + Team) and the four cloud-* mirrors, added the same day the id appeared. Credits-side discount, separate from the card's peak/off-peak rate toggle."
+          "regions": [
+            "global",
+            "cn"
+          ],
+          "effective": "2026-12-18T00:00:00+08:00",
+          "supersedes": "night 5\u6298, 22:00-08:00 UTC+8 daily (recorded 2026-09-15 to 2026-12-17)",
+          "source": "changelog/model-updates/118983 (published 2026-12-14, tag Billing)",
+          "verified": "2026-12-18",
+          "note": "On the \u9650\u65f6\u591c\u95f4\u4e94\u6298 / Limited-time night discount list in all four overview captures on 2026-09-15 (EN + CN, Personal + Team) and the four cloud-* mirrors, added the same day the id appeared. Credits-side discount, separate from the card's peak/off-peak rate toggle. Window WIDENED 2026-12-18 to all off-peak hours (see the off-peak notice changelog/model-updates/118983, effective 2026-12-18)."
         }
       },
       "thinking": {
@@ -1699,7 +1738,7 @@
       "underlying_identity": "deepseek-v4.1-flash-1017",
       "cost": {
         "published": true,
-        "status": "published card rates; plan night promo documented, billing not remeasured",
+        "status": "published card rates; plan off-peak promo documented, billing not remeasured",
         "currency": "RMB",
         "unit": "per_1m_tokens",
         "input": 1,
@@ -1736,15 +1775,23 @@
             "verified": "2026-10-20"
           }
         },
-        "night_promo": {
+        "offpeak_promo": {
           "discount": "50% off Credits",
-          "window": "22:00 - 08:00 UTC+8",
+          "window": "off-peak hours only: Mon-Fri 00:00-09:00, 12:00-14:00 and 18:00-24:00 UTC+8; all day Saturday, Sunday and Chinese statutory holidays (including make-up weekend workdays)",
+          "peak_window": "Mon-Fri 09:00-12:00 and 14:00-18:00 UTC+8",
           "tiers": [
             "personal",
             "team"
           ],
-          "reverified": "2026-10-20",
-          "note": "Id named in Personal and Team overview promo lists across EN/CN Oct20 captures. Separate from marketplace peak/offpeak toggle; no billing-coefficient measurement in this intake."
+          "regions": [
+            "global",
+            "cn"
+          ],
+          "effective": "2026-12-18T00:00:00+08:00",
+          "supersedes": "night 5\u6298, 22:00-08:00 UTC+8 daily (recorded 2026-10-20 to 2026-12-17)",
+          "source": "changelog/model-updates/118983 (published 2026-12-14, tag Billing)",
+          "verified": "2026-12-18",
+          "note": "Id named in Personal and Team overview promo lists across EN/CN Oct20 captures. Separate from marketplace peak/offpeak toggle; no billing-coefficient measurement in this intake. Window WIDENED 2026-12-18 to all off-peak hours (see the off-peak notice changelog/model-updates/118983, effective 2026-12-18)."
         },
         "note": "Own CN/EN cards fetched 2026-10-20, not inherited base rates. Same listed per-token prices as base V4.1 Flash; no claim of measured request charge."
       },
@@ -1896,7 +1943,7 @@
       "underlying_identity": "deepseek-v4.1-flash-1214",
       "cost": {
         "published": true,
-        "status": "published card rates; plan night promo documented, billing not remeasured",
+        "status": "published card rates; plan off-peak promo documented, billing not remeasured",
         "currency": "RMB",
         "unit": "per_1m_tokens",
         "input": 1,
@@ -1934,15 +1981,23 @@
         "source": "https://www.qianwenai.com/models/deepseek-v4.1-flash-1214",
         "verified": "2026-12-16",
         "note": "Own cards fetched 2026-12-16, never inherited. Input and output match the base and 1017 cards (CN \u00a51/\u00a54, EN $0.15/$0.60), but the CACHE-HIT rate is 5x lower on this build: CN \u00a50.02 vs \u00a50.10 and EN $0.003 vs $0.015 per 1M. Card rates, not a measured plan credit coefficient.",
-        "night_promo": {
+        "offpeak_promo": {
           "discount": "50% off Credits",
-          "window": "22:00 - 08:00 UTC+8",
+          "window": "off-peak hours only: Mon-Fri 00:00-09:00, 12:00-14:00 and 18:00-24:00 UTC+8; all day Saturday, Sunday and Chinese statutory holidays (including make-up weekend workdays)",
+          "peak_window": "Mon-Fri 09:00-12:00 and 14:00-18:00 UTC+8",
           "tiers": [
             "personal",
             "team"
           ],
-          "reverified": "2026-12-16",
-          "note": "Id named in all four overview captures (EN+CN, Personal+Team) and the four cloud-* mirrors on the day it was listed. Credits-side discount, separate from the card's peak/off-peak rate toggle."
+          "regions": [
+            "global",
+            "cn"
+          ],
+          "effective": "2026-12-18T00:00:00+08:00",
+          "supersedes": "night 5\u6298, 22:00-08:00 UTC+8 daily (recorded 2026-12-16 to 2026-12-17)",
+          "source": "changelog/model-updates/118983 (published 2026-12-14, tag Billing)",
+          "verified": "2026-12-18",
+          "note": "Id named in all four overview captures (EN+CN, Personal+Team) and the four cloud-* mirrors on the day it was listed. Credits-side discount, separate from the card's peak/off-peak rate toggle. Window WIDENED 2026-12-18 to all off-peak hours (see the off-peak notice changelog/model-updates/118983, effective 2026-12-18)."
         }
       },
       "thinking": {
