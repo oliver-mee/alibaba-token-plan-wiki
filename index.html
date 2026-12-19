@@ -182,7 +182,7 @@
   </div>
 
   <ul class="chips" id="chips" aria-label="Headline numbers">
-    <li class="chip">Best value <b>deepseek-v4.1-flash-1214</b> · 3,508.8 points per 1,000 credits</li>
+    <li class="chip">Best value <b>deepseek-v4.1-flash-1214</b> · 117.6 points per 1,000 credits/task</li>
     <li class="chip">Smartest scored <b>kimi-k3.1-pro</b> · 43</li>
     <li class="chip">Max seat <b>$180 → 250,000 credits</b> · 1.91x list value</li>
   </ul>
@@ -191,7 +191,7 @@
     <div class="chart-head">
       <div>
         <h2 id="chart-h">Cost vs intelligence</h2>
-        <p class="sub">Default workload: 99% input / 1% output, 95% of input cache-hit — measured aggregate interactive-agent use (99.5% input, 95.7% cached overall; recent aggregate 99.6% / 98.5%). Percentages only. Adjust below. Line = v5.1 Pareto frontier.</p>
+        <p class="sub">AA method: x = credits per Intelligence Index task from AA cost per task (actual eval token usage incl. reasoning/cache), scaled to Token Plan rates. Effort variants separate points. Blend sliders affect table rate only (99/1, 95% cache default). Line = v5.1 Pareto frontier.</p>
       </div>
       <div class="chart-ctl">
         <label for="mix">Blend <span id="mixval">99% in / 1% out</span>
@@ -203,7 +203,7 @@
       </div>
     </div>
     <div class="plotbox" id="plotbox">
-      <div id="plot" role="group" aria-label="Scatter chart: intelligence against blended credits per million tokens, log scale. Each point is a button; the same data is in the table below."></div>
+      <div id="plot" role="group" aria-label="Scatter chart: intelligence against credits per task, log scale. Each point is a button; the same data is in the table below."></div>
       <div class="tip" id="tip" role="status"></div>
     </div>
     <div class="legend" id="legend" aria-label="Chart legend"></div>
@@ -398,26 +398,26 @@
    present; models[] alongside). Catalogue + prices from data/models.json.
    Embedded snapshot below is the fallback when fetch fails (e.g. file://). */
 const FALLBACK_POINTS = [
-  {model_id:"qwen4-max", x:126.53, y:39, pareto:true, effort:"none", aa_slug:"qwen4-max", aa_name:"Qwen4 Max"},
-  {model_id:"deepseek-v4.1-flash-1017", x:18.36, y:31, pareto:false, effort:"max", aa_slug:"deepseek-v4-1-flash-1017", aa_name:"DeepSeek V4.1 Flash 1017 (Max)"},
-  {model_id:"deepseek-v4.1-flash-1214", x:10.83, y:36, pareto:false, effort:"high", aa_slug:"deepseek-v4-1-flash-1214-high", aa_name:"DeepSeek V4.1 Flash 1214 (High)"},
-  {model_id:"deepseek-v4.1-flash-1214", x:10.83, y:38, pareto:true, effort:"max", aa_slug:"deepseek-v4-1-flash", aa_name:"DeepSeek V4.1 Flash 1214 (Max)"},
-  {model_id:"kimi-k3.1-pro", x:254.62, y:43, pareto:true, effort:"none", aa_slug:"kimi-k3-1-pro", aa_name:"Kimi K3.1 Pro"},
-  {model_id:"glm-5.4", x:255.7, y:27, pareto:false, effort:"low", aa_slug:"glm-5-4-low", aa_name:"GLM-5.4 (Low)"},
-  {model_id:"glm-5.4", x:255.7, y:37, pareto:false, effort:"max", aa_slug:"glm-5-4", aa_name:"GLM-5.4 (Max)"}
+  {model_id:"qwen4-max", x:2480.1, y:39, pareto:true, effort:"none", aa_slug:"qwen4-max", aa_name:"Qwen4 Max"},
+  {model_id:"deepseek-v4.1-flash-1017", x:389.9, y:31, pareto:false, effort:"max", aa_slug:"deepseek-v4-1-flash-1017", aa_name:"DeepSeek V4.1 Flash 1017 (Max)"},
+  {model_id:"deepseek-v4.1-flash-1214", x:320.0, y:36, pareto:true, effort:"high", aa_slug:"deepseek-v4-1-flash-1214-high", aa_name:"DeepSeek V4.1 Flash 1214 (High)"},
+  {model_id:"deepseek-v4.1-flash-1214", x:323.3, y:38, pareto:true, effort:"max", aa_slug:"deepseek-v4-1-flash", aa_name:"DeepSeek V4.1 Flash 1214 (Max)"},
+  {model_id:"kimi-k3.1-pro", x:3019.1, y:43, pareto:true, effort:"none", aa_slug:"kimi-k3-1-pro", aa_name:"Kimi K3.1 Pro"},
+  {model_id:"glm-5.4", x:2479.6, y:27, pareto:false, effort:"low", aa_slug:"glm-5-4-low", aa_name:"GLM-5.4 (Low)"},
+  {model_id:"glm-5.4", x:4730.6, y:37, pareto:false, effort:"max", aa_slug:"glm-5-4", aa_name:"GLM-5.4 (Max)"}
 ];
 const FALLBACK_LEGACY_POINTS = [
-  ["qwen3.8-max",236.48,45.4,"qwen3-8-max"],["qwen3.7-max",321.12,29.9,"qwen3-7-max"],
-  ["qwen3.7-plus",55.52,25.8,"qwen3-7-plus"],["qwen3.6-plus",210,27,"qwen3-6-plus"],
-  ["qwen3.6-flash",126,18.8,"qwen3-6-35b-a3b"],["deepseek-v4-pro",177.45,36.3,"deepseek-v4-pro"],
-  ["deepseek-v4-pro-0813",78.1,36.3,"deepseek-v4-pro"],["deepseek-v4-flash-0731",25.76,34.5,"deepseek-v4-flash"],
-  ["deepseek-v4.1-flash",18.36,39.5,"deepseek-v4-1-flash"],["kimi-k2.7-code",181.44,26.3,"kimi-k2-7-code"],
-  ["kimi-k2.6",181.44,27.5,"kimi-k2-6"],["kimi-k2.5",116.04,23.5,"kimi-k2-5"],
-  ["glm-5.2",255.7,34,"glm-5-2"],["glm-5.3",255.7,44.9,"glm-5-3"],
-  ["glm-5.1",166.56,26.4,"glm-5-1"],["glm-5",113.04,27.9,"glm-5"],
-  ["MiniMax-M2.5",58.3,22.8,"minimax-m2-5"]
+  ["qwen3.8-max",4635.2,45.4,"qwen3-8-max"],["qwen3.7-max",6294.2,29.9,"qwen3-7-max"],
+  ["qwen3.7-plus",1088.2,25.8,"qwen3-7-plus"],["qwen3.6-plus",4116.2,27,"qwen3-6-plus"],
+  ["qwen3.6-flash",2469.7,18.8,"qwen3-6-35b-a3b"],["deepseek-v4-pro",3478.2,36.3,"deepseek-v4-pro"],
+  ["deepseek-v4-pro-0813",1530.8,36.3,"deepseek-v4-pro"],["deepseek-v4-flash-0731",504.9,34.5,"deepseek-v4-flash"],
+  ["deepseek-v4.1-flash",359.9,39.5,"deepseek-v4-1-flash"],["kimi-k2.7-code",3556.4,26.3,"kimi-k2-7-code"],
+  ["kimi-k2.6",3556.4,27.5,"kimi-k2-6"],["kimi-k2.5",2274.5,23.5,"kimi-k2-5"],
+  ["glm-5.2",5011.9,34,"glm-5-2"],["glm-5.3",5011.9,44.9,"glm-5-3"],
+  ["glm-5.1",3264.7,26.4,"glm-5-1"],["glm-5",2215.7,27.9,"glm-5"],
+  ["MiniMax-M2.5",1142.7,22.8,"minimax-m2-5"]
 ].map(([model_id,x,y,aa_slug]) => ({model_id,x,y,aa_slug,effort:"unspecified",
-  legacy:true,legacy_version:null,legacy_label:"legacy, version not recorded",pareto:false}));
+  legacy:true,x_estimated:true,legacy_version:null,legacy_label:"legacy, version not recorded",pareto:false}));
 /* [id, vendor, tiers, context, maxOut, crIn, crOut, crCached] — standard
    credits per 1M = mainland card RMB x 100, reviewed 2026-12-19. */
 const FALLBACK_MODELS = [
@@ -486,7 +486,7 @@ const blended = m => {
   const effectiveIn = (1 - hit) * m.crIn + hit * (m.crCached || 0);
   return (effectiveIn * blendIn + m.crOut * (100 - blendIn)) / 100;
 };
-const pointX = p => blended(catalogue.get(p.model_id)) ?? p.x;
+const pointX = p => p.x; /* credits per AA task, precomputed; blend sliders affect table rate only */
 
 /* Pareto on the axes drawn, at the current blend. */
 function paretoSet(pts){
@@ -545,7 +545,7 @@ function drawChart(){
   for (const v of yTicks)
     s += `<line x1="${mL}" y1="${Y(v)}" x2="${W-mR}" y2="${Y(v)}" stroke="var(--grid)"/>` +
          `<text class="axis-t" x="${mL-7}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
-  s += `<text class="axis-l" x="${(mL+W-mR)/2}" y="${H-4}" text-anchor="middle">Credits per 1M tokens, ${blendIn}/${100-blendIn}, ${cacheHit}% cache-hit (log) — cheaper is left</text>`;
+  s += `<text class="axis-l" x="${(mL+W-mR)/2}" y="${H-4}" text-anchor="middle">Credits per task (log) — cheaper is left</text>`;
   s += `<text class="axis-l" transform="rotate(-90 14 ${(mT+H-mB)/2})" x="14" y="${(mT+H-mB)/2}" text-anchor="middle">Intelligence (AA v5.1; legacy faded)</text>`;
 
   const line = [...front].sort((a,b) => pointX(a) - pointX(b));
@@ -566,7 +566,7 @@ function drawChart(){
     const name = labelFor(p) + (effortLabel(effortOf(p)) && !dupIds.has(p.model_id)
       ? ", " + effortLabel(effortOf(p)) + " effort" : "");
     s += `<g class="pt${p.legacy ? " legacy" : ""}" tabindex="0" role="button" data-model="${esc(p.model_id)}" data-effort="${esc(effortOf(p))}" data-legacy="${p.legacy ? "1" : ""}" ` +
-      `aria-label="${esc(name)}, ${p.legacy ? esc(p.legacy_label || "legacy") + " intelligence" : "AA v5.1 intelligence"} ${p.y}, ${f0(pointX(p))} blended credits per 1M tokens${isFront ? ", on the Pareto frontier" : ""}${p.legacy ? ", not comparable with v5.1 and excluded from Pareto" : ""}. Activate for details.">` +
+      `aria-label="${esc(name)}, ${p.legacy ? esc(p.legacy_label || "legacy") + " intelligence" : "AA v5.1 intelligence"} ${p.y}, ${f0(pointX(p))} credits per task${p.x_estimated ? " (estimated)" : ""}${isFront ? ", on the Pareto frontier" : ""}${p.legacy ? ", not comparable with v5.1 and excluded from Pareto" : ""}. Activate for details.">` +
       `<circle class="halo" cx="${cx}" cy="${cy}" r="15"/>`;
     if (p.legacy)
       s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${colour}" stroke-width="1.8" stroke-dasharray="3 2" opacity=".45"/>`;
@@ -615,7 +615,7 @@ function showTip(p, g, isFront){
     `<div class="row"><span>${p.legacy ? esc(p.legacy_label || "Legacy") : "AA v5.1 intelligence"}</span><span>${p.y}</span></div>` +
     `<div class="row"><span>Blended cr/1M</span><span>${f0(pointX(p))}</span></div>` +
     `<div class="row"><span>per 1k cr</span><span>${(p.y/pointX(p)*1000).toFixed(1)}</span></div>` +
-    `<div>${p.legacy ? "Legacy layer: not comparable with v5.1, excluded from Pareto" : isFront ? "On the frontier" : "Beaten at this blend"}${model.vendor ? " · " + esc(model.vendor) : ""} — tap for detail</div>`;
+    `<div>${p.legacy ? "Legacy layer: not comparable with v5.1, excluded from Pareto" : isFront ? "On the frontier" : "Beaten on cost per task"}${model.vendor ? " · " + esc(model.vendor) : ""} — tap for detail</div>`;
   const gr = g.getBoundingClientRect(), br = box.getBoundingClientRect();
   tip.classList.add("on");
   const x = Math.min(Math.max(gr.left - br.left + gr.width/2 - tip.offsetWidth/2, 4),
@@ -740,6 +740,7 @@ function openDrawer(modelId, effort, chartPoint){
      <span class="vendor">${esc(m.vendor||"")} · ${(m.tiers||[]).join(" + ")} tier${m.released ? " · released " + esc(m.released) : ""}</span>
      <div class="stats">
        ${stat("Intelligence", p ? p.y : legacy ? legacy.y : "—", p ? "AA Index v5.1" + (eff ? ", " + esc(eff) + " effort" : ", no effort suffix") : legacy ? esc(legacy.legacy_label || "legacy") + "; not comparable with v5.1" : "no v5.1 or legacy score")}
+       ${stat("Credits/task", p ? f0(p.x) : legacy ? f0(legacy.x) + " est." : "—", p ? "AA cost/task scaled to Token Plan rates" : "estimated, legacy")}
        ${stat("Blended cr/1M", f0(b), blendIn + "/" + (100-blendIn) + " blend, " + cacheHit + "% cache-hit")}
        ${stat("Value", p && b ? (p.y/b*1000).toFixed(1) : "—", "points per 1,000 credits")}
        ${stat("In / out cr", f0(m.crIn) + " / " + f0(m.crOut), "per 1M tokens")}

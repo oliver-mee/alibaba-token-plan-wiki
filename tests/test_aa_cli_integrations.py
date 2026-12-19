@@ -93,9 +93,7 @@ class AaTests(unittest.TestCase):
         glm = [p for p in r["chart"]["points"] if p["model_id"] == "glm-5.4"]
         self.assertEqual({p["effort"] for p in glm},
                          {"max", "high", "low"})
-        self.assertTrue(all(p["x"] == glm[0]["x"] for p in glm),
-                        "variants share the model credit rate")
-        self.assertIn("effort changes output", r["workload"]["effort_note"])
+        self.assertIn("cost_per_task", r["workload"]["effort_note"])
 
     def test_null_intelligence_keeps_capability_evidence_unsubstituted(self):
         version, rows = fixture_rows_with_variants()
@@ -138,8 +136,10 @@ class AaTests(unittest.TestCase):
         r = self.build()
         m = next(x for x in r["models"] if x["model_id"] == "qwen4-max")
         self.assertEqual(m["credits_per_1m_blended"], 126.53)  # 99/1, 95% cache-hit
+        self.assertTrue(m["credits_per_task"])
         self.assertAlmostEqual(m["intelligence_per_1k_credits"],
-                               m["intelligence_index"] / 0.12653, places=3)
+                               m["intelligence_index"] / m["credits_per_task"] * 1000,
+                               places=3)
         self.assertIsNone(m["coding_per_1k_credits"])
         self.assertIn("no Coding Index", m["coding_index_note"])
 

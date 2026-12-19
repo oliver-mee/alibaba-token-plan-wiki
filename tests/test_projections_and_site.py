@@ -78,9 +78,9 @@ class SiteTest(unittest.TestCase):
     def test_aa_v51_chart_scores(self):
         for marker in ("AA Intelligence Index v5.1",
                        "captured 19 December 2026",
-                       '{model_id:"deepseek-v4.1-flash-1214", x:10.83, y:38, '
+                       '{model_id:"deepseek-v4.1-flash-1214", x:323.3, y:38, '
                        'pareto:true, effort:"max"',
-                       '{model_id:"kimi-k3.1-pro", x:254.62, y:43, '
+                       '{model_id:"kimi-k3.1-pro", x:3019.1, y:43, '
                        'pareto:true, effort:"none"',
                        "3,508.8 points per 1,000",
                        "no AA Intelligence Index v5.1 score",

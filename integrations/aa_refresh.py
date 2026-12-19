@@ -9,8 +9,11 @@ intelligence_index null + reason. Different builds/distinct models are
 not variants (excluded_aa_rows in the alias table). Each capture is
 audited for undeclared variant candidates, reported in variant_audit
 rather than silently included or dropped. All variants of a model share
-its blended credit rate: effort changes output/thinking token volume,
-not the per-token rate, so variants share x and differ only in y.
+AA cost per task (artificial_analysis_intelligence_index_cost.
+cost_per_task, USD, actual eval token usage incl. reasoning/cache):
+effort variants differ in x as well as y, AA method. Converted to
+Token Plan credits by blended-rate ratio (TP credits/1M at 99/1, 95%
+cache over AA USD/1M at same blend); blend only scales price level.
 
 Official API only, no scraping: GET https://artificialanalysis.ai/api/v2/
 language/models/free (any valid key; Pro endpoint /language/models with
@@ -87,11 +90,12 @@ WORKLOAD = {"input_share": 0.99, "output_share": 0.01,
                      "99.6% input and 98.5% cache-hit; percentages only, "
                      "no raw usage published), 1 credit = 0.01 RMB, "
                      "RMB/1M card rates from models.json",
-            "effort_note": "same blended credit rate for every effort "
-                           "variant of a model: effort changes output/"
-                           "thinking token volume, not the per-token "
-                           "credit rate, so variants share x and differ "
-                           "only in intelligence"}
+            "effort_note": "chart x is credits per AA task: AA "
+                           "cost_per_task USD (actual eval usage incl. "
+                           "reasoning) scaled by TP/AA blended rate "
+                           "ratio at 99/1, 95% cache; effort variants "
+                           "differ in x and y. Blend retained for "
+                           "table rate column only."}
 
 
 def effort_of(name):
@@ -182,6 +186,27 @@ def blended_credits(cost):
     return round(rmb * 100, 2)  # 1 credit = 0.01 RMB
 
 
+def aa_blended_usd(pricing):
+    if not pricing or pricing.get("price_1m_input_tokens") is None \
+            or pricing.get("price_1m_output_tokens") is None:
+        return None
+    cache = pricing.get("price_1m_cache_hit_tokens")
+    hit = WORKLOAD["cache_hit_share_of_input"] if cache is not None else 0
+    eff_in = (1 - hit) * pricing["price_1m_input_tokens"] + hit * (cache or 0)
+    return (WORKLOAD["input_share"] * eff_in
+            + WORKLOAD["output_share"] * pricing["price_1m_output_tokens"])
+
+
+def credits_per_task(row, tp_credits_per_1m):
+    """AA cost/task USD -> TP credits/task via blended rate ratio."""
+    cost = (row.get("artificial_analysis_intelligence_index_cost") or {})
+    usd = (cost.get("cost_per_task") or {}).get("total_cost")
+    aa_blend = aa_blended_usd(row.get("pricing"))
+    if usd is None or not aa_blend or not tp_credits_per_1m:
+        return None, usd
+    return round(usd * tp_credits_per_1m / aa_blend, 1), usd
+
+
 def build(version, rows, aliases, catalogue, captured_at, origin):
     idx = index_rows(rows)
     costs = {m["id"]: m.get("cost") for m in catalogue["models"]
@@ -237,8 +262,9 @@ def build(version, rows, aliases, catalogue, captured_at, origin):
                           for f in CAPABILITY_FIELDS
                           if ev.get(f"artificial_analysis_{f}_index")
                           is not None}
-            per = (lambda val: round(val / credits * 1000, 4)
-                   if val is not None and credits else None)
+            cr_task, aa_usd_task = credits_per_task(row, credits)
+            per = (lambda val: round(val / cr_task * 1000, 4)
+                   if val is not None and cr_task else None)
             effort = effort_of(row["name"])
             out.append({
                 "model_id": mid, "status": "resolved",
@@ -261,6 +287,15 @@ def build(version, rows, aliases, catalogue, captured_at, origin):
                     "AA publishes no Coding Index (field null upstream); "
                     "not substituted",
                 "credits_per_1m_blended": credits,
+                "aa_cost_per_task_usd": aa_usd_task,
+                "credits_per_task": cr_task,
+                "credits_per_task_method": (
+                    "AA cost_per_task USD (actual Intelligence Index "
+                    "eval token usage incl. reasoning/cache) x TP "
+                    "blended credits/1M / AA blended USD/1M, both at "
+                    "99/1 input/output, 95% cache-hit; AA method, "
+                    "Token Plan price level" if cr_task else
+                    "AA cost_per_task unavailable in capture"),
                 "intelligence_per_1k_credits": per(intel),
                 "coding_per_1k_credits": per(coding),
                 "shared_slug": a["shared_slug"],
@@ -276,19 +311,23 @@ def build(version, rows, aliases, catalogue, captured_at, origin):
                             r["aa_slug"] or ""))
     scored = [r for r in out if r["status"] == "resolved"
               and r["intelligence_index"] is not None
-              and r["credits_per_1m_blended"]]
+              and r.get("credits_per_task")]
     for r in scored:
         r["pareto"] = not any(
             o is not r
-            and o["credits_per_1m_blended"] <= r["credits_per_1m_blended"]
+            and o["credits_per_task"] <= r["credits_per_task"]
             and o["intelligence_index"] >= r["intelligence_index"]
-            and (o["credits_per_1m_blended"] < r["credits_per_1m_blended"]
+            and (o["credits_per_task"] < r["credits_per_task"]
                  or o["intelligence_index"] > r["intelligence_index"])
             for o in scored)
     for r in out:
         r.setdefault("pareto", False)
     pareto = sorted({r["model_id"] for r in scored if r["pareto"]})
     scored_ids = {r["model_id"] for r in scored}
+    implied = sorted(
+        r["credits_per_task"] / r["credits_per_1m_blended"]
+        for r in scored if r["credits_per_1m_blended"])
+    median_mtok = implied[len(implied) // 2] if implied else None
     legacy_points = []
     for m in catalogue["models"]:
         if (m.get("kind") != "chat" or m["id"] in scored_ids
@@ -300,7 +339,13 @@ def build(version, rows, aliases, catalogue, captured_at, origin):
             "model_id": m["id"], "aa_slug": slug,
             "aa_name": evidence.get("name"), "effort": "unspecified",
             "aa_effort": "unspecified",
-            "x": blended_credits(costs.get(m["id"])),
+            "x": (round(blended_credits(costs.get(m["id"])) * median_mtok, 1)
+                  if blended_credits(costs.get(m["id"])) and median_mtok
+                  else None),
+            "x_estimated": True,
+            "x_method": "estimated: blended credits/1M x median "
+                        "implied M tokens/task of scored v5.1 points; "
+                        "no AA cost/task for legacy scores",
             "y": m["aa_intelligence"], "pareto": False, "legacy": True,
             "legacy_version": evidence.get("index_version_guess"),
             "legacy_captured_at": evidence.get("captured_at"),
@@ -333,14 +378,16 @@ def build(version, rows, aliases, catalogue, captured_at, origin):
                         "not included in models[]/chart until declared"},
             "catalogue_extra_chat": extra_chat,
             "pareto_frontier": pareto,
-            "chart": {"x": "credits_per_1m_blended (log)",
+            "chart": {"x": "credits_per_task (log)",
                       "y": "intelligence_index",
                       "points": [{"model_id": r["model_id"],
                                   "aa_slug": r["aa_slug"],
                                   "aa_name": r["aa_name"],
                                   "effort": r["aa_effort"],
                                   "aa_effort": r["aa_effort"],
-                                  "x": r["credits_per_1m_blended"],
+                                  "x": r["credits_per_task"],
+                                  "aa_cost_per_task_usd":
+                                      r["aa_cost_per_task_usd"],
                                   "y": r["intelligence_index"],
                                   "pareto": r["pareto"]}
                                  for r in scored],
