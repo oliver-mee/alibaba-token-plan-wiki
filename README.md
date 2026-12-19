@@ -1,6 +1,6 @@
 # Alibaba Token Plan Wiki
 
-[Current subscription and Credit Pack policy](POLICY.md), checked 2026-10-23.
+[Current subscription and Credit Pack policy](POLICY.md), checked 2026-12-19.
 Qwen Image 3.0 Pro is already vendor-released and now listed on Token Plan.
 The file-ASR model is now listed too; dated inference evidence and current
 listing scope remain separate in the catalogue.
@@ -49,6 +49,9 @@ As of 19 December 2026:
 - Both tiers use the same `sk-sp-` key prefix, so the tier cannot be inferred
   from the key.
 - Global and China use separate credentials and endpoints.
+- Coverage: Global Personal, Global Team and CN Team are keyed and
+  gateway-checked. CN Personal is vendor-documented but unkeyed in this
+  project, so CN Personal statements are docs-only, not measured parity.
 - A successful `/models` response is catalogue evidence, not proof that a
   subscription can perform inference. A lapsed subscription may still list
   models and then deny calls.
@@ -64,18 +67,20 @@ tag or commit rather than silently copying an unversioned list.
 | Global | `https://token-plan.maas.qwencloudapi.com/compatible-mode/v1` | `https://token-plan.maas.qwencloudapi.com/apps/anthropic` |
 | China | `https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1` | `https://token-plan.maas.qianwenaiapi.com/apps/anthropic` |
 
-As of 23 September 2026 the vendor's own Token Plan docs publish the hosts
-above. The previous region-scoped hosts
-(`token-plan.ap-southeast-1.maas.aliyuncs.com` and
-`token-plan.cn-beijing.maas.aliyuncs.com`) still serve, and inference regions
-are unchanged (Singapore for Global, Beijing for China).
+As of 19 December 2026 the vendor's own Token Plan quick-start docs still
+publish the hosts above (captured that date, EN and CN). The previous
+region-scoped hosts (`token-plan.ap-southeast-1.maas.aliyuncs.com` and
+`token-plan.cn-beijing.maas.aliyuncs.com`) still served as of 23 September
+2026; that has not been re-verified since. Inference regions are Singapore
+for Global and Beijing for China.
 
 Token Plan keys are separate from DashScope pay-as-you-go and Alibaba Coding
 Plan credentials.
 
 ## Pricing result
 
-> 1 Token Plan credit = 0.01 RMB.
+> 1 Token Plan credit = 0.01 RMB. (Measured July 2026; monetary card
+> prices in the pricing sheets are not themselves measured Credits.)
 
 The gateway burns credits using Chinese Mainland model prices. For example, a
 model priced at 1 RMB input and 2 RMB output per million tokens consumes about

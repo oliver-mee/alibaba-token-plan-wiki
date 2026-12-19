@@ -63,3 +63,29 @@ probe or a dated observation recorded in [`data/models.json`](data/models.json).
   endpoints that never list (all video models).
 - Unknown fields stay labelled unknown. This catalogue prefers an explicit
   gap over a plausible value, and dates its evidence so staleness is visible.
+
+## Promotions and seat prices move; date every figure (2026-12-19 review)
+
+- The `qwen3.7-max` 50%-off card campaign that the July 2026 chart was
+  built around had ended by the 2026-09-15 card re-check. A chart that
+  folds a limited-time discount into its base rates silently becomes
+  wrong; base rates and promotions are now recorded separately.
+- Credits promotions are a different layer from card promotions and move
+  on their own schedule: DeepSeek's 50%-off-Credits window widened from
+  nightly 22:00-08:00 to full off-peak hours on 2026-12-18 (vendor
+  changelog 2026-12-14), while some overview pages captured 2026-12-19
+  still printed the old window. The later, more specific source wins,
+  and the divergence itself is worth recording.
+- Qwen3.8's 60%-off-Credits night discount is Personal-only. Promotion
+  rosters differ by tier; never generalise one tier's list to the other.
+- Team seat prices fell between July and December 2026 ($30/$100/$200
+  to $20/$75/$180) with quotas unchanged. Seat economics quoted from a
+  console capture expire like any other price.
+- Artificial Analysis rescaled its Intelligence Index (v5.0.2 by the
+  2026-12-16 capture): scores are not comparable with the June/July 2026
+  figures the original chart used, and most older plan models have no
+  score in the current capture. Unscored stays unscored; do not mix
+  index versions on one axis.
+- CN Personal remains unkeyed by design. Vendor docs describing all
+  four plans do not make the fourth one measured; coverage wording must
+  say which plans are gateway-checked and which are docs-only.
