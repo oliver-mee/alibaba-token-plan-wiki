@@ -23,10 +23,19 @@
         "artificial_analysis_coding_index": null,
         "artificial_analysis_agentic_index": null
       },
-      "pricing": {},
+      "pricing": {
+        "price_1m_input_tokens": 1.0,
+        "price_1m_output_tokens": 4.0,
+        "price_1m_cache_hit_tokens": 0.1
+      },
       "performance": {},
       "performance_v3": null,
-      "artificial_analysis_intelligence_index_cost": {}
+      "artificial_analysis_intelligence_index_cost": {
+        "total_cost": 1000,
+        "cost_per_task": {
+          "total_cost": 2.0
+        }
+      }
     },
     {
       "id": "fixture-1",
@@ -41,10 +50,19 @@
         "artificial_analysis_coding_index": null,
         "artificial_analysis_agentic_index": null
       },
-      "pricing": {},
+      "pricing": {
+        "price_1m_input_tokens": 1.0,
+        "price_1m_output_tokens": 4.0,
+        "price_1m_cache_hit_tokens": 0.1
+      },
       "performance": {},
       "performance_v3": null,
-      "artificial_analysis_intelligence_index_cost": {}
+      "artificial_analysis_intelligence_index_cost": {
+        "total_cost": 1000,
+        "cost_per_task": {
+          "total_cost": 2.0
+        }
+      }
     },
     {
       "id": "fixture-3",
@@ -59,10 +77,19 @@
         "artificial_analysis_coding_index": null,
         "artificial_analysis_agentic_index": null
       },
-      "pricing": {},
+      "pricing": {
+        "price_1m_input_tokens": 1.0,
+        "price_1m_output_tokens": 4.0,
+        "price_1m_cache_hit_tokens": 0.1
+      },
       "performance": {},
       "performance_v3": null,
-      "artificial_analysis_intelligence_index_cost": {}
+      "artificial_analysis_intelligence_index_cost": {
+        "total_cost": 1000,
+        "cost_per_task": {
+          "total_cost": 2.0
+        }
+      }
     },
     {
       "id": "fixture-4",
@@ -77,10 +104,19 @@
         "artificial_analysis_coding_index": null,
         "artificial_analysis_agentic_index": null
       },
-      "pricing": {},
+      "pricing": {
+        "price_1m_input_tokens": 1.0,
+        "price_1m_output_tokens": 4.0,
+        "price_1m_cache_hit_tokens": 0.1
+      },
       "performance": {},
       "performance_v3": null,
-      "artificial_analysis_intelligence_index_cost": {}
+      "artificial_analysis_intelligence_index_cost": {
+        "total_cost": 1000,
+        "cost_per_task": {
+          "total_cost": 2.0
+        }
+      }
     },
     {
       "id": "fixture-5",
@@ -95,10 +131,19 @@
         "artificial_analysis_coding_index": null,
         "artificial_analysis_agentic_index": null
       },
-      "pricing": {},
+      "pricing": {
+        "price_1m_input_tokens": 1.0,
+        "price_1m_output_tokens": 4.0,
+        "price_1m_cache_hit_tokens": 0.1
+      },
       "performance": {},
       "performance_v3": null,
-      "artificial_analysis_intelligence_index_cost": {}
+      "artificial_analysis_intelligence_index_cost": {
+        "total_cost": 1000,
+        "cost_per_task": {
+          "total_cost": 2.0
+        }
+      }
     },
     {
       "id": "fixture-6",
@@ -113,10 +158,19 @@
         "artificial_analysis_coding_index": null,
         "artificial_analysis_agentic_index": null
       },
-      "pricing": {},
+      "pricing": {
+        "price_1m_input_tokens": 1.0,
+        "price_1m_output_tokens": 4.0,
+        "price_1m_cache_hit_tokens": 0.1
+      },
       "performance": {},
       "performance_v3": null,
-      "artificial_analysis_intelligence_index_cost": {}
+      "artificial_analysis_intelligence_index_cost": {
+        "total_cost": 1000,
+        "cost_per_task": {
+          "total_cost": 2.0
+        }
+      }
     },
     {
       "id": "fixture-7",
@@ -131,10 +185,19 @@
         "artificial_analysis_coding_index": null,
         "artificial_analysis_agentic_index": null
       },
-      "pricing": {},
+      "pricing": {
+        "price_1m_input_tokens": 1.0,
+        "price_1m_output_tokens": 4.0,
+        "price_1m_cache_hit_tokens": 0.1
+      },
       "performance": {},
       "performance_v3": null,
-      "artificial_analysis_intelligence_index_cost": {}
+      "artificial_analysis_intelligence_index_cost": {
+        "total_cost": 1000,
+        "cost_per_task": {
+          "total_cost": 2.0
+        }
+      }
     },
     {
       "id": "fixture-9",
@@ -149,10 +212,19 @@
         "artificial_analysis_coding_index": null,
         "artificial_analysis_agentic_index": null
       },
-      "pricing": {},
+      "pricing": {
+        "price_1m_input_tokens": 1.0,
+        "price_1m_output_tokens": 4.0,
+        "price_1m_cache_hit_tokens": 0.1
+      },
       "performance": {},
       "performance_v3": null,
-      "artificial_analysis_intelligence_index_cost": {}
+      "artificial_analysis_intelligence_index_cost": {
+        "total_cost": 1000,
+        "cost_per_task": {
+          "total_cost": 2.0
+        }
+      }
     },
     {
       "id": "fixture-10",
@@ -167,10 +239,19 @@
         "artificial_analysis_coding_index": null,
         "artificial_analysis_agentic_index": null
       },
-      "pricing": {},
+      "pricing": {
+        "price_1m_input_tokens": 1.0,
+        "price_1m_output_tokens": 4.0,
+        "price_1m_cache_hit_tokens": 0.1
+      },
       "performance": {},
       "performance_v3": null,
-      "artificial_analysis_intelligence_index_cost": {}
+      "artificial_analysis_intelligence_index_cost": {
+        "total_cost": 1000,
+        "cost_per_task": {
+          "total_cost": 2.0
+        }
+      }
     },
     {
       "id": "fixture-11",
@@ -185,10 +266,19 @@
         "artificial_analysis_coding_index": null,
         "artificial_analysis_agentic_index": null
       },
-      "pricing": {},
+      "pricing": {
+        "price_1m_input_tokens": 1.0,
+        "price_1m_output_tokens": 4.0,
+        "price_1m_cache_hit_tokens": 0.1
+      },
       "performance": {},
       "performance_v3": null,
-      "artificial_analysis_intelligence_index_cost": {}
+      "artificial_analysis_intelligence_index_cost": {
+        "total_cost": 1000,
+        "cost_per_task": {
+          "total_cost": 2.0
+        }
+      }
     },
     {
       "id": "fixture-12",
@@ -203,10 +293,19 @@
         "artificial_analysis_coding_index": null,
         "artificial_analysis_agentic_index": null
       },
-      "pricing": {},
+      "pricing": {
+        "price_1m_input_tokens": 1.0,
+        "price_1m_output_tokens": 4.0,
+        "price_1m_cache_hit_tokens": 0.1
+      },
       "performance": {},
       "performance_v3": null,
-      "artificial_analysis_intelligence_index_cost": {}
+      "artificial_analysis_intelligence_index_cost": {
+        "total_cost": 1000,
+        "cost_per_task": {
+          "total_cost": 2.0
+        }
+      }
     },
     {
       "id": "fixture-13",
@@ -221,10 +320,19 @@
         "artificial_analysis_coding_index": null,
         "artificial_analysis_agentic_index": null
       },
-      "pricing": {},
+      "pricing": {
+        "price_1m_input_tokens": 1.0,
+        "price_1m_output_tokens": 4.0,
+        "price_1m_cache_hit_tokens": 0.1
+      },
       "performance": {},
       "performance_v3": null,
-      "artificial_analysis_intelligence_index_cost": {}
+      "artificial_analysis_intelligence_index_cost": {
+        "total_cost": 1000,
+        "cost_per_task": {
+          "total_cost": 2.0
+        }
+      }
     },
     {
       "id": "fixture-14",
@@ -239,10 +347,19 @@
         "artificial_analysis_coding_index": null,
         "artificial_analysis_agentic_index": null
       },
-      "pricing": {},
+      "pricing": {
+        "price_1m_input_tokens": 1.0,
+        "price_1m_output_tokens": 4.0,
+        "price_1m_cache_hit_tokens": 0.1
+      },
       "performance": {},
       "performance_v3": null,
-      "artificial_analysis_intelligence_index_cost": {}
+      "artificial_analysis_intelligence_index_cost": {
+        "total_cost": 1000,
+        "cost_per_task": {
+          "total_cost": 2.0
+        }
+      }
     },
     {
       "id": "fixture-15",
@@ -257,10 +374,19 @@
         "artificial_analysis_coding_index": null,
         "artificial_analysis_agentic_index": null
       },
-      "pricing": {},
+      "pricing": {
+        "price_1m_input_tokens": 1.0,
+        "price_1m_output_tokens": 4.0,
+        "price_1m_cache_hit_tokens": 0.1
+      },
       "performance": {},
       "performance_v3": null,
-      "artificial_analysis_intelligence_index_cost": {}
+      "artificial_analysis_intelligence_index_cost": {
+        "total_cost": 1000,
+        "cost_per_task": {
+          "total_cost": 2.0
+        }
+      }
     },
     {
       "id": "fixture-16",
@@ -275,10 +401,19 @@
         "artificial_analysis_coding_index": null,
         "artificial_analysis_agentic_index": null
       },
-      "pricing": {},
+      "pricing": {
+        "price_1m_input_tokens": 1.0,
+        "price_1m_output_tokens": 4.0,
+        "price_1m_cache_hit_tokens": 0.1
+      },
       "performance": {},
       "performance_v3": null,
-      "artificial_analysis_intelligence_index_cost": {}
+      "artificial_analysis_intelligence_index_cost": {
+        "total_cost": 1000,
+        "cost_per_task": {
+          "total_cost": 2.0
+        }
+      }
     },
     {
       "id": "fixture-17",
@@ -293,10 +428,19 @@
         "artificial_analysis_coding_index": null,
         "artificial_analysis_agentic_index": null
       },
-      "pricing": {},
+      "pricing": {
+        "price_1m_input_tokens": 1.0,
+        "price_1m_output_tokens": 4.0,
+        "price_1m_cache_hit_tokens": 0.1
+      },
       "performance": {},
       "performance_v3": null,
-      "artificial_analysis_intelligence_index_cost": {}
+      "artificial_analysis_intelligence_index_cost": {
+        "total_cost": 1000,
+        "cost_per_task": {
+          "total_cost": 2.0
+        }
+      }
     },
     {
       "id": "fixture-18",
@@ -311,10 +455,19 @@
         "artificial_analysis_coding_index": null,
         "artificial_analysis_agentic_index": null
       },
-      "pricing": {},
+      "pricing": {
+        "price_1m_input_tokens": 1.0,
+        "price_1m_output_tokens": 4.0,
+        "price_1m_cache_hit_tokens": 0.1
+      },
       "performance": {},
       "performance_v3": null,
-      "artificial_analysis_intelligence_index_cost": {}
+      "artificial_analysis_intelligence_index_cost": {
+        "total_cost": 1000,
+        "cost_per_task": {
+          "total_cost": 2.0
+        }
+      }
     },
     {
       "id": "fixture-19",
@@ -329,10 +482,19 @@
         "artificial_analysis_coding_index": null,
         "artificial_analysis_agentic_index": null
       },
-      "pricing": {},
+      "pricing": {
+        "price_1m_input_tokens": 1.0,
+        "price_1m_output_tokens": 4.0,
+        "price_1m_cache_hit_tokens": 0.1
+      },
       "performance": {},
       "performance_v3": null,
-      "artificial_analysis_intelligence_index_cost": {}
+      "artificial_analysis_intelligence_index_cost": {
+        "total_cost": 1000,
+        "cost_per_task": {
+          "total_cost": 2.0
+        }
+      }
     },
     {
       "id": "fixture-20",
@@ -347,10 +509,19 @@
         "artificial_analysis_coding_index": null,
         "artificial_analysis_agentic_index": null
       },
-      "pricing": {},
+      "pricing": {
+        "price_1m_input_tokens": 1.0,
+        "price_1m_output_tokens": 4.0,
+        "price_1m_cache_hit_tokens": 0.1
+      },
       "performance": {},
       "performance_v3": null,
-      "artificial_analysis_intelligence_index_cost": {}
+      "artificial_analysis_intelligence_index_cost": {
+        "total_cost": 1000,
+        "cost_per_task": {
+          "total_cost": 2.0
+        }
+      }
     },
     {
       "id": "fixture-21",
@@ -365,10 +536,19 @@
         "artificial_analysis_coding_index": null,
         "artificial_analysis_agentic_index": null
       },
-      "pricing": {},
+      "pricing": {
+        "price_1m_input_tokens": 1.0,
+        "price_1m_output_tokens": 4.0,
+        "price_1m_cache_hit_tokens": 0.1
+      },
       "performance": {},
       "performance_v3": null,
-      "artificial_analysis_intelligence_index_cost": {}
+      "artificial_analysis_intelligence_index_cost": {
+        "total_cost": 1000,
+        "cost_per_task": {
+          "total_cost": 2.0
+        }
+      }
     },
     {
       "id": "fixture-22",
@@ -383,10 +563,19 @@
         "artificial_analysis_coding_index": null,
         "artificial_analysis_agentic_index": null
       },
-      "pricing": {},
+      "pricing": {
+        "price_1m_input_tokens": 1.0,
+        "price_1m_output_tokens": 4.0,
+        "price_1m_cache_hit_tokens": 0.1
+      },
       "performance": {},
       "performance_v3": null,
-      "artificial_analysis_intelligence_index_cost": {}
+      "artificial_analysis_intelligence_index_cost": {
+        "total_cost": 1000,
+        "cost_per_task": {
+          "total_cost": 2.0
+        }
+      }
     },
     {
       "id": "fixture-flash-next",
@@ -395,6 +584,17 @@
       "evaluations": {
         "artificial_analysis_intelligence_index": null,
         "artificial_analysis_coding_index": null
+      },
+      "artificial_analysis_intelligence_index_cost": {
+        "total_cost": 1000,
+        "cost_per_task": {
+          "total_cost": 2.0
+        }
+      },
+      "pricing": {
+        "price_1m_input_tokens": 1.0,
+        "price_1m_output_tokens": 4.0,
+        "price_1m_cache_hit_tokens": 0.1
       }
     }
   ]
