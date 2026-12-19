@@ -82,10 +82,10 @@ class SiteTest(unittest.TestCase):
                        'pareto:true, effort:"max"',
                        '{model_id:"kimi-k3.1-pro", x:3019.1, y:43, '
                        'pareto:true, effort:"none"',
-                       "3,508.8 points per 1,000",
+                       "117.6 points per 1,000 credits/task",
                        "no AA Intelligence Index v5.1 score",
                        'id="cache"', 'id="legacy"',
-                       "99% input / 1% output", "95% of input cache-hit",
+                       "Credits per task (log)", "AA cost per task",
                        "legacy, version not recorded",
                        "excluded from Pareto"):
             self.assertIn(marker, self.html)
