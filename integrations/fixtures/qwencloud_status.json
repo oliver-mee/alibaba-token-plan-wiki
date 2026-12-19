@@ -1,0 +1,6 @@
+{"_fixture":"synthetic; seat row contains fake PII to prove redaction",
+ "auth":{"authenticated":true,"server_verified":true},
+ "status":{"edition":"team","seatSummaries":[{"seatType":"pro","seatCount":2,"totalCredits":100000,"remainingCredits":50000,"remainingPct":50,"resetAt":"2027-01-01"}]},
+ "seats":{"seats":[{"seatType":"pro","status":"active","assigned":true,"memberId":"m-123","email":"fake@example.com","accountName":"Fake Person"},
+                   {"seatType":"pro","status":"active","assigned":false}]},
+ "usage":{"tokenPlan":{"consumedCredits":1234}}}

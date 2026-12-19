@@ -1,0 +1,213 @@
+{
+  "attribution": "Data provided by Artificial Analysis (https://artificialanalysis.ai/). Attribution required for all use.",
+  "join_rule": "aa_slug + aa_effort. Effort parsed from AA row name suffix e.g. (Max); 'unspecified' means the recorded row name carried no effort. Refresh fails loud on duplicate slug+effort rows in one capture and on effort mismatch for max rows.",
+  "models": [
+    {
+      "model_id": "qwen4-max",
+      "aa_slug": "qwen4-max",
+      "aa_effort": "unspecified",
+      "join_key": "qwen4-max#unspecified",
+      "resolution": "exact-slug",
+      "shared_slug": false,
+      "note": "Effort is part of join key; a slug match at a different named effort is a mismatch, not a silent join."
+    },
+    {
+      "model_id": "qwen3.8-max",
+      "aa_slug": "qwen3-8-max",
+      "aa_effort": "unspecified",
+      "join_key": "qwen3-8-max#unspecified",
+      "resolution": "aa_url in data/models.json",
+      "shared_slug": false,
+      "note": "Effort is part of join key; a slug match at a different named effort is a mismatch, not a silent join."
+    },
+    {
+      "model_id": "qwen3.8-flash",
+      "aa_slug": null,
+      "aa_effort": "unspecified",
+      "join_key": null,
+      "resolution": "unresolved: no aa_url in data/models.json; do not guess",
+      "shared_slug": false,
+      "note": "No AA row recorded yet; refresh reports unresolved, never fabricates."
+    },
+    {
+      "model_id": "qwen3.7-max",
+      "aa_slug": "qwen3-7-max",
+      "aa_effort": "unspecified",
+      "join_key": "qwen3-7-max#unspecified",
+      "resolution": "aa_url in data/models.json",
+      "shared_slug": false,
+      "note": "Effort is part of join key; a slug match at a different named effort is a mismatch, not a silent join."
+    },
+    {
+      "model_id": "qwen3.7-plus",
+      "aa_slug": "qwen3-7-plus",
+      "aa_effort": "unspecified",
+      "join_key": "qwen3-7-plus#unspecified",
+      "resolution": "aa_url in data/models.json",
+      "shared_slug": false,
+      "note": "Effort is part of join key; a slug match at a different named effort is a mismatch, not a silent join."
+    },
+    {
+      "model_id": "qwen3.6-plus",
+      "aa_slug": "qwen3-6-plus",
+      "aa_effort": "unspecified",
+      "join_key": "qwen3-6-plus#unspecified",
+      "resolution": "aa_url in data/models.json",
+      "shared_slug": false,
+      "note": "Effort is part of join key; a slug match at a different named effort is a mismatch, not a silent join."
+    },
+    {
+      "model_id": "qwen3.6-flash",
+      "aa_slug": "qwen3-6-35b-a3b",
+      "aa_effort": "unspecified",
+      "join_key": "qwen3-6-35b-a3b#unspecified",
+      "resolution": "aa_url in data/models.json",
+      "shared_slug": false,
+      "note": "Effort is part of join key; a slug match at a different named effort is a mismatch, not a silent join."
+    },
+    {
+      "model_id": "deepseek-v4-pro",
+      "aa_slug": "deepseek-v4-pro",
+      "aa_effort": "unspecified",
+      "join_key": "deepseek-v4-pro#unspecified",
+      "resolution": "aa_url in data/models.json",
+      "shared_slug": true,
+      "note": "Shared slug: distinct Token Plan ids map to one AA row; score is not id-specific."
+    },
+    {
+      "model_id": "deepseek-v4-pro-0813",
+      "aa_slug": "deepseek-v4-pro",
+      "aa_effort": "unspecified",
+      "join_key": "deepseek-v4-pro#unspecified",
+      "resolution": "aa_url in data/models.json",
+      "shared_slug": true,
+      "note": "Shared slug: distinct Token Plan ids map to one AA row; score is not id-specific."
+    },
+    {
+      "model_id": "deepseek-v4-flash-0731",
+      "aa_slug": "deepseek-v4-flash",
+      "aa_effort": "unspecified",
+      "join_key": "deepseek-v4-flash#unspecified",
+      "resolution": "aa_url in data/models.json",
+      "shared_slug": false,
+      "note": "Effort is part of join key; a slug match at a different named effort is a mismatch, not a silent join."
+    },
+    {
+      "model_id": "deepseek-v4.1-flash",
+      "aa_slug": "deepseek-v4-1-flash",
+      "aa_effort": "unspecified",
+      "join_key": "deepseek-v4-1-flash#unspecified",
+      "resolution": "aa_url in data/models.json",
+      "shared_slug": true,
+      "note": "Shared slug: distinct Token Plan ids map to one AA row; score is not id-specific."
+    },
+    {
+      "model_id": "deepseek-v4.1-flash-1017",
+      "aa_slug": "deepseek-v4-1-flash-1017",
+      "aa_effort": "max",
+      "join_key": "deepseek-v4-1-flash-1017#max",
+      "resolution": "exact-slug",
+      "shared_slug": false,
+      "note": "Effort is part of join key; a slug match at a different named effort is a mismatch, not a silent join."
+    },
+    {
+      "model_id": "deepseek-v4.1-flash-1214",
+      "aa_slug": "deepseek-v4-1-flash",
+      "aa_effort": "max",
+      "join_key": "deepseek-v4-1-flash#max",
+      "resolution": "exact-release",
+      "shared_slug": true,
+      "note": "Shared slug: distinct Token Plan ids map to one AA row; score is not id-specific."
+    },
+    {
+      "model_id": "kimi-k2.7-code",
+      "aa_slug": "kimi-k2-7-code",
+      "aa_effort": "unspecified",
+      "join_key": "kimi-k2-7-code#unspecified",
+      "resolution": "aa_url in data/models.json",
+      "shared_slug": false,
+      "note": "Effort is part of join key; a slug match at a different named effort is a mismatch, not a silent join."
+    },
+    {
+      "model_id": "kimi-k3.1-pro",
+      "aa_slug": "kimi-k3-1-pro",
+      "aa_effort": "unspecified",
+      "join_key": "kimi-k3-1-pro#unspecified",
+      "resolution": "exact-slug",
+      "shared_slug": false,
+      "note": "Effort is part of join key; a slug match at a different named effort is a mismatch, not a silent join."
+    },
+    {
+      "model_id": "kimi-k2.6",
+      "aa_slug": "kimi-k2-6",
+      "aa_effort": "unspecified",
+      "join_key": "kimi-k2-6#unspecified",
+      "resolution": "aa_url in data/models.json",
+      "shared_slug": false,
+      "note": "Effort is part of join key; a slug match at a different named effort is a mismatch, not a silent join."
+    },
+    {
+      "model_id": "kimi-k2.5",
+      "aa_slug": "kimi-k2-5",
+      "aa_effort": "unspecified",
+      "join_key": "kimi-k2-5#unspecified",
+      "resolution": "aa_url in data/models.json",
+      "shared_slug": false,
+      "note": "Effort is part of join key; a slug match at a different named effort is a mismatch, not a silent join."
+    },
+    {
+      "model_id": "glm-5.2",
+      "aa_slug": "glm-5-2",
+      "aa_effort": "unspecified",
+      "join_key": "glm-5-2#unspecified",
+      "resolution": "aa_url in data/models.json",
+      "shared_slug": false,
+      "note": "Effort is part of join key; a slug match at a different named effort is a mismatch, not a silent join."
+    },
+    {
+      "model_id": "glm-5.3",
+      "aa_slug": "glm-5-3",
+      "aa_effort": "unspecified",
+      "join_key": "glm-5-3#unspecified",
+      "resolution": "aa_url in data/models.json",
+      "shared_slug": false,
+      "note": "Effort is part of join key; a slug match at a different named effort is a mismatch, not a silent join."
+    },
+    {
+      "model_id": "glm-5.4",
+      "aa_slug": "glm-5-4",
+      "aa_effort": "max",
+      "join_key": "glm-5-4#max",
+      "resolution": "exact-slug",
+      "shared_slug": false,
+      "note": "Effort is part of join key; a slug match at a different named effort is a mismatch, not a silent join."
+    },
+    {
+      "model_id": "glm-5.1",
+      "aa_slug": "glm-5-1",
+      "aa_effort": "unspecified",
+      "join_key": "glm-5-1#unspecified",
+      "resolution": "aa_url in data/models.json",
+      "shared_slug": false,
+      "note": "Effort is part of join key; a slug match at a different named effort is a mismatch, not a silent join."
+    },
+    {
+      "model_id": "glm-5",
+      "aa_slug": "glm-5",
+      "aa_effort": "unspecified",
+      "join_key": "glm-5#unspecified",
+      "resolution": "aa_url in data/models.json",
+      "shared_slug": false,
+      "note": "Effort is part of join key; a slug match at a different named effort is a mismatch, not a silent join."
+    },
+    {
+      "model_id": "MiniMax-M2.5",
+      "aa_slug": "minimax-m2-5",
+      "aa_effort": "unspecified",
+      "join_key": "minimax-m2-5#unspecified",
+      "resolution": "aa_url in data/models.json",
+      "shared_slug": false,
+      "note": "Effort is part of join key; a slug match at a different named effort is a mismatch, not a silent join."
+    }
+  ]
+}

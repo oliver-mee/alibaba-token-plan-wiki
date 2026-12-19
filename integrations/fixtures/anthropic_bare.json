@@ -1,0 +1,4 @@
+{"_fixture":"synthetic Anthropic Messages response","http":200,
+ "body":{"id":"msg_fixture","model":"qwen4-max","stop_reason":"end_turn",
+ "content":[{"type":"thinking","thinking":""},{"type":"text","text":"OK"}],
+ "usage":{"input_tokens":10,"output_tokens":2,"cache_read_input_tokens":0}}}

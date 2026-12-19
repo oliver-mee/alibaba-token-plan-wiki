@@ -1,0 +1,7 @@
+{"_fixture":"synthetic shape from qwencloud 1.10.0 live anonymous capture 2026-12-19",
+ "authenticated":false,"edition":"all","billingCycle":"monthly","completeness":"complete",
+ "sections":[
+  {"edition":"individual","subscriptionStatus":"unknown","plans":[
+    {"tier":"lite","supportedModels":[{"modelId":"qwen4-max"},{"modelId":"glm-5.2"}]}]},
+  {"edition":"team","subscriptionStatus":"unknown","plans":[
+    {"seatType":"standard","supportedModels":[{"modelId":"qwen4-max"},{"modelId":"glm-5.2"},{"modelId":"kimi-k2.5"}]}]}]}
