@@ -182,21 +182,23 @@
   </div>
 
   <ul class="chips" id="chips" aria-label="Headline numbers">
-    <li class="chip">Best value <b>deepseek-v4.1-flash-1214</b> · 217.1 points per 1,000 credits</li>
+    <li class="chip">Best value <b>deepseek-v4.1-flash-1214</b> · 3,508.8 points per 1,000 credits</li>
     <li class="chip">Smartest scored <b>kimi-k3.1-pro</b> · 43</li>
     <li class="chip">Max seat <b>$180 → 250,000 credits</b> · 1.91x list value</li>
-    <li class="chip hot"><b>Not for backends</b> — interactive tools only, per Alibaba's terms</li>
   </ul>
 
   <section class="card" aria-labelledby="chart-h">
     <div class="chart-head">
       <div>
         <h2 id="chart-h">Cost vs intelligence</h2>
-        <p class="sub">Standard rate, uncached. Line = Pareto frontier: nothing cheaper is smarter.</p>
+        <p class="sub">Default workload: 99% input / 1% output, 95% of input cache-hit — measured aggregate interactive-agent use (99.5% input, 95.7% cached overall; recent aggregate 99.6% / 98.5%). Percentages only. Adjust below. Line = v5.1 Pareto frontier.</p>
       </div>
       <div class="chart-ctl">
-        <label for="mix">Blend <span id="mixval">75% in / 25% out</span>
-          <input type="range" id="mix" min="0" max="100" step="5" value="75"></label>
+        <label for="mix">Blend <span id="mixval">99% in / 1% out</span>
+          <input type="range" id="mix" min="50" max="100" step="1" value="99"></label>
+        <label for="cache">Cache hit <span id="cacheval">95% of input</span>
+          <input type="range" id="cache" min="0" max="100" step="1" value="95"></label>
+        <label for="legacy"><input type="checkbox" id="legacy"> Legacy scores</label>
         <label for="frontier-only"><input type="checkbox" id="frontier-only"> Frontier only</label>
       </div>
     </div>
@@ -205,8 +207,9 @@
       <div class="tip" id="tip" role="status"></div>
     </div>
     <div class="legend" id="legend" aria-label="Chart legend"></div>
-    <p class="unplotted" id="unplotted"><b>18 of 23 models aren't plotted</b> — they have no
-      AA Intelligence Index v5.1 score, so there's no honest y-value. They're all in the table below.</p>
+    <p class="unplotted" id="unplotted"><b>18 of 23 models have no AA Intelligence Index v5.1 score.</b>
+      Turn on Legacy scores for 17 stored older scores as faded hollow points; they are not
+      rescaled, not comparable with v5.1, and never enter the Pareto line.</p>
   </section>
 
   <div class="toolbar" role="search" aria-label="Filter and sort models">
@@ -343,7 +346,11 @@
         <ul>
           <li><b>Intelligence:</b> Artificial Analysis Intelligence Index v5.1, captured
             19 December 2026 via the official free API/MCP, joined by AA slug — unique per
-            effort variant, shown per row. Not comparable with earlier index versions.
+            effort variant, shown per row. Legacy stored scores are an opt-in faded layer,
+            version-labelled where recorded, never rescaled and excluded from Pareto; they are
+            not comparable with v5.1. Default cost workload is 99% input / 1% output with
+            95% of input cache-hit, from measured aggregate interactive-agent percentages
+            (99.5% input / 95.7% cached overall; recent 99.6% / 98.5%); sliders adjust both.
             Measured against each vendor's own API: it describes the model, not this gateway.
             Throughput is deliberately absent; AA's tokens/sec would say nothing true about
             Model Studio.</li>
@@ -373,6 +380,7 @@
     </div>
     <p>Prices are standard-rate credits (mainland card RMB × 100, July 2026 measured conversion),
       promotions excluded. Absence of a score is not evidence of weakness.</p>
+    <p>Not for backends — interactive tools only, per Alibaba's terms. See Policy above.</p>
   </footer>
 </main>
 
@@ -390,12 +398,26 @@
    present; models[] alongside). Catalogue + prices from data/models.json.
    Embedded snapshot below is the fallback when fetch fails (e.g. file://). */
 const FALLBACK_POINTS = [
-  {model_id:"qwen4-max", x:1500, y:39, pareto:true,  effort:"unspecified", aa_slug:"qwen4-max", aa_name:"Qwen4 Max"},
-  {model_id:"deepseek-v4.1-flash-1017", x:175, y:31, pareto:false, effort:"max", aa_slug:"deepseek-v4-1-flash-1017", aa_name:"DeepSeek V4.1 Flash 1017 (Max)"},
-  {model_id:"deepseek-v4.1-flash-1214", x:175, y:38, pareto:true,  effort:"max", aa_slug:"deepseek-v4-1-flash", aa_name:"DeepSeek V4.1 Flash 1214 (Max)"},
-  {model_id:"kimi-k3.1-pro", x:2675, y:43, pareto:true,  effort:"unspecified", aa_slug:"kimi-k3-1-pro", aa_name:"Kimi K3.1 Pro"},
-  {model_id:"glm-5.4", x:1300, y:37, pareto:false, effort:"max", aa_slug:"glm-5-4", aa_name:"GLM-5.4 (Max)"}
+  {model_id:"qwen4-max", x:126.53, y:39, pareto:true, effort:"none", aa_slug:"qwen4-max", aa_name:"Qwen4 Max"},
+  {model_id:"deepseek-v4.1-flash-1017", x:18.36, y:31, pareto:false, effort:"max", aa_slug:"deepseek-v4-1-flash-1017", aa_name:"DeepSeek V4.1 Flash 1017 (Max)"},
+  {model_id:"deepseek-v4.1-flash-1214", x:10.83, y:36, pareto:false, effort:"high", aa_slug:"deepseek-v4-1-flash-1214-high", aa_name:"DeepSeek V4.1 Flash 1214 (High)"},
+  {model_id:"deepseek-v4.1-flash-1214", x:10.83, y:38, pareto:true, effort:"max", aa_slug:"deepseek-v4-1-flash", aa_name:"DeepSeek V4.1 Flash 1214 (Max)"},
+  {model_id:"kimi-k3.1-pro", x:254.62, y:43, pareto:true, effort:"none", aa_slug:"kimi-k3-1-pro", aa_name:"Kimi K3.1 Pro"},
+  {model_id:"glm-5.4", x:255.7, y:27, pareto:false, effort:"low", aa_slug:"glm-5-4-low", aa_name:"GLM-5.4 (Low)"},
+  {model_id:"glm-5.4", x:255.7, y:37, pareto:false, effort:"max", aa_slug:"glm-5-4", aa_name:"GLM-5.4 (Max)"}
 ];
+const FALLBACK_LEGACY_POINTS = [
+  ["qwen3.8-max",236.48,45.4,"qwen3-8-max"],["qwen3.7-max",321.12,29.9,"qwen3-7-max"],
+  ["qwen3.7-plus",55.52,25.8,"qwen3-7-plus"],["qwen3.6-plus",210,27,"qwen3-6-plus"],
+  ["qwen3.6-flash",126,18.8,"qwen3-6-35b-a3b"],["deepseek-v4-pro",177.45,36.3,"deepseek-v4-pro"],
+  ["deepseek-v4-pro-0813",78.1,36.3,"deepseek-v4-pro"],["deepseek-v4-flash-0731",25.76,34.5,"deepseek-v4-flash"],
+  ["deepseek-v4.1-flash",18.36,39.5,"deepseek-v4-1-flash"],["kimi-k2.7-code",181.44,26.3,"kimi-k2-7-code"],
+  ["kimi-k2.6",181.44,27.5,"kimi-k2-6"],["kimi-k2.5",116.04,23.5,"kimi-k2-5"],
+  ["glm-5.2",255.7,34,"glm-5-2"],["glm-5.3",255.7,44.9,"glm-5-3"],
+  ["glm-5.1",166.56,26.4,"glm-5-1"],["glm-5",113.04,27.9,"glm-5"],
+  ["MiniMax-M2.5",58.3,22.8,"minimax-m2-5"]
+].map(([model_id,x,y,aa_slug]) => ({model_id,x,y,aa_slug,effort:"unspecified",
+  legacy:true,legacy_version:null,legacy_label:"legacy, version not recorded",pareto:false}));
 /* [id, vendor, tiers, context, maxOut, crIn, crOut, crCached] — standard
    credits per 1M = mainland card RMB x 100, reviewed 2026-12-19. */
 const FALLBACK_MODELS = [
@@ -440,8 +462,8 @@ const fmtK = n => n == null ? "—" : n >= 1e6 ? (n/1e6).toFixed(n % 1e6 ? 2 : 0
   : n >= 1024 ? Math.round(n/1024) + "K" : String(n);
 
 let catalogue = new Map(), catalogueMeta = null;
-let points = [], genModels = [];
-let blendIn = 75, frontierOnly = false;
+let points = [], legacyPoints = [], genModels = [];
+let blendIn = 99, cacheHit = 95, frontierOnly = false, showLegacy = false;
 let query = "", tierFilter = "", vendorFilter = "", sortBy = "value", scoredOnly = false;
 
 function setFallbackCatalogue(){
@@ -450,6 +472,7 @@ function setFallbackCatalogue(){
 }
 setFallbackCatalogue();
 points = FALLBACK_POINTS.slice();
+legacyPoints = FALLBACK_LEGACY_POINTS.slice();
 
 const effortOf = o => {
   const e = o && (o.effort ?? o.aa_effort);
@@ -457,8 +480,12 @@ const effortOf = o => {
 };
 const effortLabel = e => e === "unspecified" || e === "none" ? "" :
   e.replace(/(^|[-_ ])\w/g, s => s.toUpperCase()).replace(/[-_]/g, " ");
-const blended = m => m && m.crIn != null && m.crOut != null
-  ? (m.crIn * blendIn + m.crOut * (100 - blendIn)) / 100 : null;
+const blended = m => {
+  if (!m || m.crIn == null || m.crOut == null) return null;
+  const hit = m.crCached == null ? 0 : cacheHit / 100;
+  const effectiveIn = (1 - hit) * m.crIn + hit * (m.crCached || 0);
+  return (effectiveIn * blendIn + m.crOut * (100 - blendIn)) / 100;
+};
 const pointX = p => blended(catalogue.get(p.model_id)) ?? p.x;
 
 /* Pareto on the axes drawn, at the current blend. */
@@ -494,17 +521,19 @@ function drawChart(){
   const W = Math.max(300, box.clientWidth || 640);
   const H = Math.round(Math.min(520, Math.max(330, W * 0.58)));
   const mL = 46, mR = 16, mT = 18, mB = 44;
-  const pts = points.filter(p => p && p.model_id && isFinite(pointX(p)) && isFinite(p.y));
+  const currentPts = points.filter(p => p && p.model_id && isFinite(pointX(p)) && isFinite(p.y));
+  const legacyPts = showLegacy ? legacyPoints.filter(p => p && p.model_id && isFinite(pointX(p)) && isFinite(p.y)) : [];
+  const pts = currentPts.concat(legacyPts);
   if (!pts.length){ plot.innerHTML = '<p class="unplotted">No scored points in the chart data.</p>'; return; }
-  const front = paretoSet(pts);
-  const shown = frontierOnly ? pts.filter(p => front.has(p)) : pts;
+  const front = paretoSet(currentPts);
+  const shown = frontierOnly ? currentPts.filter(p => front.has(p)) : pts;
   const xs = pts.map(pointX), ys = pts.map(p => p.y);
   let lo = Math.log10(Math.min(...xs)), hi = Math.log10(Math.max(...xs));
   const padX = Math.max(0.12, (hi - lo) * 0.14); lo -= padX; hi += padX;
   let yLo = Math.floor(Math.min(...ys) - 2), yHi = Math.ceil(Math.max(...ys) + 2);
   const X = v => mL + (Math.log10(v) - lo) / (hi - lo) * (W - mL - mR);
   const Y = v => mT + (yHi - v) / (yHi - yLo) * (H - mT - mB);
-  const xTicks = [50,100,200,500,1000,2000,5000,10000].filter(v => Math.log10(v) > lo && Math.log10(v) < hi);
+  const xTicks = [10,20,50,100,200,500,1000,2000,5000,10000].filter(v => Math.log10(v) > lo && Math.log10(v) < hi);
   const yStep = (yHi - yLo) > 24 ? 10 : 5;
   const yTicks = [];
   for (let v = Math.ceil(yLo / yStep) * yStep; v <= yHi; v += yStep) yTicks.push(v);
@@ -516,8 +545,8 @@ function drawChart(){
   for (const v of yTicks)
     s += `<line x1="${mL}" y1="${Y(v)}" x2="${W-mR}" y2="${Y(v)}" stroke="var(--grid)"/>` +
          `<text class="axis-t" x="${mL-7}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
-  s += `<text class="axis-l" x="${(mL+W-mR)/2}" y="${H-4}" text-anchor="middle">Credits per 1M tokens, ${blendIn}/${100-blendIn} blend (log) — cheaper is left</text>`;
-  s += `<text class="axis-l" transform="rotate(-90 14 ${(mT+H-mB)/2})" x="14" y="${(mT+H-mB)/2}" text-anchor="middle">Intelligence (AA v5.1)</text>`;
+  s += `<text class="axis-l" x="${(mL+W-mR)/2}" y="${H-4}" text-anchor="middle">Credits per 1M tokens, ${blendIn}/${100-blendIn}, ${cacheHit}% cache-hit (log) — cheaper is left</text>`;
+  s += `<text class="axis-l" transform="rotate(-90 14 ${(mT+H-mB)/2})" x="14" y="${(mT+H-mB)/2}" text-anchor="middle">Intelligence (AA v5.1; legacy faded)</text>`;
 
   const line = [...front].sort((a,b) => pointX(a) - pointX(b));
   if (line.length > 1)
@@ -536,17 +565,19 @@ function drawChart(){
     const r = isFront ? 7.5 : 5.5, shape = markerPath(effortOf(p), r);
     const name = labelFor(p) + (effortLabel(effortOf(p)) && !dupIds.has(p.model_id)
       ? ", " + effortLabel(effortOf(p)) + " effort" : "");
-    s += `<g class="pt" tabindex="0" role="button" data-model="${esc(p.model_id)}" data-effort="${esc(effortOf(p))}" ` +
-      `aria-label="${esc(name)}, intelligence ${p.y}, ${f0(pointX(p))} blended credits per 1M tokens${isFront ? ", on the Pareto frontier" : ""}. Activate for details.">` +
+    s += `<g class="pt${p.legacy ? " legacy" : ""}" tabindex="0" role="button" data-model="${esc(p.model_id)}" data-effort="${esc(effortOf(p))}" data-legacy="${p.legacy ? "1" : ""}" ` +
+      `aria-label="${esc(name)}, ${p.legacy ? esc(p.legacy_label || "legacy") + " intelligence" : "AA v5.1 intelligence"} ${p.y}, ${f0(pointX(p))} blended credits per 1M tokens${isFront ? ", on the Pareto frontier" : ""}${p.legacy ? ", not comparable with v5.1 and excluded from Pareto" : ""}. Activate for details.">` +
       `<circle class="halo" cx="${cx}" cy="${cy}" r="15"/>`;
-    if (shape === null)
+    if (p.legacy)
+      s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${colour}" stroke-width="1.8" stroke-dasharray="3 2" opacity=".45"/>`;
+    else if (shape === null)
       s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${colour}" fill-opacity="${isFront?1:.5}" stroke="${isFront?"var(--ink)":"var(--card)"}" stroke-width="${isFront?1.6:1.2}"/>`;
     else if (shape === "ring")
       s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--card)" fill-opacity=".9" stroke="${colour}" stroke-width="2.6" opacity="${isFront?1:.65}"/>`;
     else
       s += `<path d="${shape}" transform="translate(${cx} ${cy})" fill="${colour}" fill-opacity="${isFront?1:.5}" stroke="${isFront?"var(--ink)":"var(--card)"}" stroke-width="${isFront?1.4:1}"/>`;
     s += `</g>`;
-    const wantLabel = isFront || shown.length <= 9 || W >= 680;
+    const wantLabel = !p.legacy && (isFront || shown.length <= 9 || W >= 680);
     if (wantLabel){
       const text = labelFor(p), tw = text.length * 6.1;
       let lx = Math.min(Math.max(cx, mL + tw/2), W - mR - tw/2), ly = cy - r - 6;
@@ -562,14 +593,14 @@ function drawChart(){
   plot.innerHTML = s + "</svg>";
 
   plot.querySelectorAll(".pt").forEach(g => {
-    const p = pts.find(q => q.model_id === g.dataset.model && effortOf(q) === g.dataset.effort);
+    const p = pts.find(q => q.model_id === g.dataset.model && effortOf(q) === g.dataset.effort && Boolean(q.legacy) === Boolean(g.dataset.legacy));
     g.addEventListener("mouseenter", () => showTip(p, g, front.has(p)));
     g.addEventListener("focus", () => showTip(p, g, front.has(p)));
     g.addEventListener("mouseleave", hideTip);
     g.addEventListener("blur", hideTip);
-    g.addEventListener("click", () => openDrawer(p.model_id, effortOf(p)));
+    g.addEventListener("click", () => openDrawer(p.model_id, effortOf(p), p));
     g.addEventListener("keydown", e => {
-      if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openDrawer(p.model_id, effortOf(p)); }
+      if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openDrawer(p.model_id, effortOf(p), p); }
     });
   });
   drawLegend(pts, front);
@@ -581,10 +612,10 @@ function showTip(p, g, isFront){
   const model = catalogue.get(p.model_id) || {};
   const eff = effortLabel(effortOf(p));
   tip.innerHTML = `<b>${esc(p.model_id)}</b>${eff ? " · " + esc(eff) + " effort" : ""}` +
-    `<div class="row"><span>Intelligence</span><span>${p.y}</span></div>` +
+    `<div class="row"><span>${p.legacy ? esc(p.legacy_label || "Legacy") : "AA v5.1 intelligence"}</span><span>${p.y}</span></div>` +
     `<div class="row"><span>Blended cr/1M</span><span>${f0(pointX(p))}</span></div>` +
     `<div class="row"><span>per 1k cr</span><span>${(p.y/pointX(p)*1000).toFixed(1)}</span></div>` +
-    `<div>${isFront ? "On the frontier" : "Beaten at this blend"}${model.vendor ? " · " + esc(model.vendor) : ""} — tap for detail</div>`;
+    `<div>${p.legacy ? "Legacy layer: not comparable with v5.1, excluded from Pareto" : isFront ? "On the frontier" : "Beaten at this blend"}${model.vendor ? " · " + esc(model.vendor) : ""} — tap for detail</div>`;
   const gr = g.getBoundingClientRect(), br = box.getBoundingClientRect();
   tip.classList.add("on");
   const x = Math.min(Math.max(gr.left - br.left + gr.width/2 - tip.offsetWidth/2, 4),
@@ -603,24 +634,28 @@ function drawLegend(pts, front){
   $("legend").innerHTML =
     vendors.map(v => `<span><span class="sw" style="background:${VC[v]||"#888"}"></span>${esc(v)}</span>`).join("") +
     efforts.map(e => `<span>${shapeName(e)} ${esc(effortLabel(e) || "no effort suffix")}</span>`).join("") +
-    `<span><span class="sw" style="background:var(--aa)"></span>Pareto frontier (${front.size})</span>`;
+    `<span><span class="sw" style="background:var(--aa)"></span>Pareto frontier (${front.size})</span>` +
+    (showLegacy ? `<span>◌ Legacy score, faded hollow, version labelled in tooltip; excluded from Pareto</span>` : "");
 }
 
 function updateUnplotted(pts){
   const chat = [...catalogue.values()].filter(m => m.kind === "chat");
   const plotted = new Set(pts.map(p => p.model_id));
   const missing = chat.filter(m => !plotted.has(m.id)).length;
+  const legacyShown = showLegacy ? legacyPoints.length : 0;
   $("unplotted").innerHTML = missing
-    ? `<b>${missing} of ${chat.length} models aren't plotted</b> — they have no AA Intelligence ` +
-      `Index v5.1 score, so there's no honest y-value. They're all in the table below.`
+    ? `<b>${missing} of ${chat.length} models have no AA Intelligence Index v5.1 score.</b> ` +
+      (showLegacy ? `${legacyShown} stored legacy scores are shown faded/hollow; not rescaled, ` +
+        `not comparable with v5.1, and excluded from Pareto. ` : `Turn on Legacy scores to show ` +
+        `${legacyPoints.length} stored older scores faded/hollow. `) +
+      `They're all in the table below.`
     : `<b>Every catalogue model is plotted.</b>`;
   const best = [...pts].sort((a,b) => b.y/pointX(b) - a.y/pointX(a))[0];
   const smart = [...pts].sort((a,b) => b.y - a.y)[0];
   if (best && smart) $("chips").innerHTML =
     `<li class="chip">Best value <b>${esc(best.model_id)}</b> · ${(best.y/pointX(best)*1000).toFixed(1)} points per 1,000 credits</li>` +
     `<li class="chip">Smartest scored <b>${esc(smart.model_id)}</b> · ${smart.y}</li>` +
-    `<li class="chip">Max seat <b>$180 → 250,000 credits</b> · 1.91x list value</li>` +
-    `<li class="chip hot"><b>Not for backends</b> — interactive tools only, per Alibaba's terms</li>`;
+    `<li class="chip">Max seat <b>$180 → 250,000 credits</b> · 1.91x list value</li>`;
 }
 
 /* One row per model/effort: scored variants from chart points (plus any
@@ -663,7 +698,7 @@ function renderTable(){
     return vb - va || (ba ?? 1e18) - (bb ?? 1e18);
   });
   $("price-count").textContent = rows.length + " model/effort rows shown · blend " +
-    blendIn + "/" + (100 - blendIn) + " · standard rate.";
+    blendIn + "/" + (100 - blendIn) + " · " + cacheHit + "% cache-hit · standard rate.";
   $("tbody").innerHTML = rows.map(r => {
     const m = r.model, b = blended(m), eff = effortLabel(r.effort);
     const isFront = frontKeys.has(m.id + "|" + r.effort);
@@ -687,10 +722,13 @@ function renderTable(){
     btn.addEventListener("click", () => openDrawer(btn.dataset.model, btn.dataset.effort)));
 }
 
-function openDrawer(modelId, effort){
+function openDrawer(modelId, effort, chartPoint){
   const m = catalogue.get(modelId); if (!m) return;
   const variants = points.filter(p => p.model_id === modelId && isFinite(p.y));
-  const p = variants.find(v => effortOf(v) === effort) || variants[0];
+  const legacy = chartPoint && chartPoint.legacy ? chartPoint :
+    legacyPoints.find(v => v.model_id === modelId);
+  const p = chartPoint && !chartPoint.legacy ? chartPoint :
+    variants.find(v => effortOf(v) === effort) || variants[0];
   const gen = genModels.find(g => (g.model_id || g.id) === modelId &&
     (!p || effortOf(g) === effortOf(p))) || {};
   const b = blended(m), eff = p ? effortLabel(effortOf(p)) : "";
@@ -701,8 +739,8 @@ function openDrawer(modelId, effort){
     `<h2 id="drawer-title">${esc(m.id)}</h2>
      <span class="vendor">${esc(m.vendor||"")} · ${(m.tiers||[]).join(" + ")} tier${m.released ? " · released " + esc(m.released) : ""}</span>
      <div class="stats">
-       ${stat("Intelligence", p ? p.y : "—", p ? "AA Index v5.1" + (eff ? ", " + esc(eff) + " effort" : ", no effort suffix") : "no v5.1 score — not plotted")}
-       ${stat("Blended cr/1M", f0(b), blendIn + "/" + (100-blendIn) + " blend, standard rate")}
+       ${stat("Intelligence", p ? p.y : legacy ? legacy.y : "—", p ? "AA Index v5.1" + (eff ? ", " + esc(eff) + " effort" : ", no effort suffix") : legacy ? esc(legacy.legacy_label || "legacy") + "; not comparable with v5.1" : "no v5.1 or legacy score")}
+       ${stat("Blended cr/1M", f0(b), blendIn + "/" + (100-blendIn) + " blend, " + cacheHit + "% cache-hit")}
        ${stat("Value", p && b ? (p.y/b*1000).toFixed(1) : "—", "points per 1,000 credits")}
        ${stat("In / out cr", f0(m.crIn) + " / " + f0(m.crOut), "per 1M tokens")}
        ${stat("Cached in", f0(m.crCached), "credits per 1M")}
@@ -717,8 +755,12 @@ function openDrawer(modelId, effort){
         Index v5.1, captured 19 December 2026${aaName ? " as “" + esc(aaName) + "”" : ""}.
         Measured on the vendor's own API, not this gateway.` +
         (aaUrl ? ` <a href="${esc(aaUrl)}">AA model page</a>.` : "") + `</p>`
-       : `<p>No AA Intelligence Index v5.1 score for this model, so it isn't plotted and no
-        legacy score is borrowed. Absence of a score is not evidence of weakness.</p>`) +
+       : legacy ? `<p>Legacy score ${legacy.y} (${esc(legacy.legacy_label || "legacy")}) from
+        <a href="https://artificialanalysis.ai/">Artificial Analysis</a>. It is shown only in the
+        faded legacy layer, is not rescaled, and must not be compared directly with v5.1 scores
+        or used for the Pareto frontier.</p>`
+       : `<p>No AA Intelligence Index v5.1 or stored legacy score for this model.
+        Absence of a score is not evidence of weakness.</p>`) +
     `<p>Standard credits = mainland card RMB × 100 (1 credit = 1 fen), reviewed
       19 December 2026. Full record: <a href="data/models.json"><code>data/models.json</code></a>.</p>`;
   const dlg = $("drawer");
@@ -734,6 +776,12 @@ $("mix").addEventListener("input", e => {
   $("mixval").textContent = blendIn + "% in / " + (100 - blendIn) + "% out";
   hideTip(); render();
 });
+$("cache").addEventListener("input", e => {
+  cacheHit = +e.target.value;
+  $("cacheval").textContent = cacheHit + "% of input";
+  hideTip(); render();
+});
+$("legacy").addEventListener("change", e => { showLegacy = e.target.checked; hideTip(); drawChart(); });
 $("frontier-only").addEventListener("change", e => { frontierOnly = e.target.checked; hideTip(); drawChart(); });
 $("price-search").addEventListener("input", e => { query = e.target.value; renderTable(); });
 $("price-tier").addEventListener("change", e => { tierFilter = e.target.value; renderTable(); });
@@ -799,6 +847,9 @@ async function fetchJSON(url){
         aa_slug: p.aa_slug ?? gm.aa_slug, aa_name: p.aa_name ?? gm.aa_name};
     });
     if (clean.length) points = clean;
+    const rawLegacy = g.chart && Array.isArray(g.chart.legacy_points) ? g.chart.legacy_points : [];
+    const cleanLegacy = rawLegacy.filter(p => p && p.model_id && isFinite(p.x) && isFinite(p.y));
+    if (cleanLegacy.length) legacyPoints = cleanLegacy;
   }
   populateVendors();
   render();

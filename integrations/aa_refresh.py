@@ -24,7 +24,9 @@ data_origin}; it goes through the same build/audit path as a live fetch.
 One capture = all pages fetched in one run, one intelligence_index_version,
 score+evidence written atomically (tmp + os.replace) so a chart never mixes
 index versions or half a refresh. Derived metrics use a stated workload:
-credits per 1M blended tokens at 3:1 input:output, 1 credit = 0.01 RMB,
+credits per 1M blended tokens at 99:1 input:output with 95% of input
+cache-hit (measured aggregate interactive-agent workload; percentages
+only, no raw usage published), 1 credit = 0.01 RMB,
 RMB/1M from data/models.json cost.input/output (published card rates, not
 measured plan coefficients -- labelled as such in output).
 
@@ -76,9 +78,15 @@ EFFORT_RANK = {"non-reasoning": 0, "minimal": 1, "low": 2, "medium": 3,
                "high": 4, "xhigh": 5, "max": 6, "reasoning": 7, "none": 8}
 CAPABILITY_FIELDS = ["finance_and_accounting", "strategy_and_ops", "legal",
                      "healthcare_and_medical", "engineering", "economics"]
-WORKLOAD = {"input_share": 0.75, "output_share": 0.25,
-            "basis": "credits per 1M blended tokens, 3:1 input:output, "
-                     "1 credit = 0.01 RMB, RMB/1M card rates from models.json",
+WORKLOAD = {"input_share": 0.99, "output_share": 0.01,
+            "cache_hit_share_of_input": 0.95,
+            "basis": "credits per 1M blended tokens, 99% input / 1% "
+                     "output, 95% of input cache-hit; measured aggregate "
+                     "interactive-agent workload (all-history aggregate "
+                     "99.5% input and 95.7% cache-hit, recent aggregate "
+                     "99.6% input and 98.5% cache-hit; percentages only, "
+                     "no raw usage published), 1 credit = 0.01 RMB, "
+                     "RMB/1M card rates from models.json",
             "effort_note": "same blended credit rate for every effort "
                            "variant of a model: effort changes output/"
                            "thinking token volume, not the per-token "
@@ -164,7 +172,12 @@ def index_rows(rows):
 def blended_credits(cost):
     if not cost or cost.get("input") is None or cost.get("output") is None:
         return None
-    rmb = WORKLOAD["input_share"] * cost["input"] + \
+    cache = cost.get("cache_hit")
+    if cache is None:
+        cache = (cost.get("per_1m_rmb") or {}).get("cache_hit")
+    hit = WORKLOAD["cache_hit_share_of_input"] if cache is not None else 0
+    effective_input = (1 - hit) * cost["input"] + hit * (cache or 0)
+    rmb = WORKLOAD["input_share"] * effective_input + \
         WORKLOAD["output_share"] * cost["output"]
     return round(rmb * 100, 2)  # 1 credit = 0.01 RMB
 
@@ -275,6 +288,25 @@ def build(version, rows, aliases, catalogue, captured_at, origin):
     for r in out:
         r.setdefault("pareto", False)
     pareto = sorted({r["model_id"] for r in scored if r["pareto"]})
+    scored_ids = {r["model_id"] for r in scored}
+    legacy_points = []
+    for m in catalogue["models"]:
+        if (m.get("kind") != "chat" or m["id"] in scored_ids
+                or m.get("aa_intelligence") is None):
+            continue
+        evidence = m.get("aa_evidence") or {}
+        slug = (m.get("aa_url") or "").rstrip("/").rsplit("/", 1)[-1] or None
+        legacy_points.append({
+            "model_id": m["id"], "aa_slug": slug,
+            "aa_name": evidence.get("name"), "effort": "unspecified",
+            "aa_effort": "unspecified",
+            "x": blended_credits(costs.get(m["id"])),
+            "y": m["aa_intelligence"], "pareto": False, "legacy": True,
+            "legacy_version": evidence.get("index_version_guess"),
+            "legacy_captured_at": evidence.get("captured_at"),
+            "legacy_label": ("legacy " + evidence["index_version_guess"]
+                             if evidence.get("index_version_guess")
+                             else "legacy, version not recorded")})
     return {"attribution": ATTRIBUTION, "data_origin": origin,
             "captured_at": captured_at,
             "intelligence_index_version": version,
@@ -311,7 +343,8 @@ def build(version, rows, aliases, catalogue, captured_at, origin):
                                   "x": r["credits_per_1m_blended"],
                                   "y": r["intelligence_index"],
                                   "pareto": r["pareto"]}
-                                 for r in scored]},
+                                 for r in scored],
+                      "legacy_points": legacy_points},
             "models": out}
 
 

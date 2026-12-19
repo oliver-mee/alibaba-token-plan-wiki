@@ -15,8 +15,15 @@ refresh overwrites the generated file atomically.
 - Join key is `aa_slug` alone (`aa_aliases.json`, 23 chat models): AA slugs are unique per effort variant, canonical slug = highest/default effort, lower efforts suffixed. `aa_effort` records the row's named effort for comparability.
   `qwen3.8-flash` maps to candidate slug `qwen3-8-flash-next` (score null on v5.1; identity not proven).
   `deepseek-v4-pro`/`-0813` and `deepseek-v4.1-flash`/`-1214` share slugs.
-- Derived: intelligence and coding per 1k credits at a stated 3:1
-  input:output workload, 1 credit = 0.01 RMB, card RMB/1M rates.
+- Derived: intelligence and coding per 1k credits at 99% input / 1%
+  output with 95% of input cache-hit. Basis is measured aggregate
+  interactive-agent percentages only (99.5% input / 95.7% cached
+  overall; recent aggregate 99.6% / 98.5%), no raw usage published.
+  Site sliders adjust blend and cache-hit. 1 credit = 0.01 RMB.
+- Stored older AA scores for models without a current-version score
+  are emitted as `chart.legacy_points`: opt-in faded layer on the
+  site, version-labelled where recorded, never rescaled and excluded
+  from Pareto.
   AA publishes no Coding Index now (field null upstream), so
   `coding_per_1k_credits` is null with a reason, never substituted.
 - MCP alternative for interactive agents:

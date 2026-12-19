@@ -137,11 +137,19 @@ class AaTests(unittest.TestCase):
     def test_derived_metrics_and_coding_null_not_substituted(self):
         r = self.build()
         m = next(x for x in r["models"] if x["model_id"] == "qwen4-max")
-        self.assertEqual(m["credits_per_1m_blended"], 1500.0)  # 3:1, RMB*100
+        self.assertEqual(m["credits_per_1m_blended"], 126.53)  # 99/1, 95% cache-hit
         self.assertAlmostEqual(m["intelligence_per_1k_credits"],
-                               m["intelligence_index"] / 1.5, places=3)
+                               m["intelligence_index"] / 0.12653, places=3)
         self.assertIsNone(m["coding_per_1k_credits"])
         self.assertIn("no Coding Index", m["coding_index_note"])
+
+    def test_workload_and_legacy_points(self):
+        r = self.build()
+        self.assertEqual(r["workload"]["input_share"], 0.99)
+        self.assertEqual(r["workload"]["cache_hit_share_of_input"], 0.95)
+        self.assertIn("percentages only", r["workload"]["basis"])
+        # Fixture scores every variant, so no legacy layer is needed.
+        self.assertEqual(r["chart"]["legacy_points"], [])
 
     def test_pareto_and_chart_points(self):
         r = self.build()
