@@ -83,15 +83,18 @@ def fetch_all(key, tier="free"):
 
 
 def index_rows(rows):
-    """Join key = slug + effort-from-name. Duplicate key = fail loud."""
+    """Join key = slug alone. AA slugs are unique per effort variant:
+    lower efforts get suffixed slugs (glm-5-4-low), the canonical slug
+    carries the highest/default effort (GLM-5.4 (Max) = glm-5-4).
+    Verified 2026-12-19: 812 free rows, 0 duplicate slugs. Effort is
+    recorded from the row name for comparability, never joined on."""
     idx = {}
     for r in rows:
         require_keys(r, ["id", "name", "slug", "evaluations"], "AA row")
-        key = (r["slug"], effort_of(r["name"]))
-        if key in idx:
-            raise Fail(f"duplicate AA join key {key}; alias table needs "
+        if r["slug"] in idx:
+            raise Fail(f"duplicate AA slug {r['slug']}; alias table needs "
                        "a disambiguator before refresh can proceed")
-        idx[key] = r
+        idx[r["slug"]] = r
     return idx
 
 
@@ -117,15 +120,7 @@ def build(version, rows, aliases, catalogue, captured_at, origin):
     out, unresolved = [], []
     for a in aliases["models"]:
         mid, slug, effort = a["model_id"], a["aa_slug"], a["aa_effort"]
-        row = idx.get((slug, effort)) if slug else None
-        if row is None and slug and effort == "unspecified":
-            # accept a single named-effort row, but record the real effort
-            cands = [r for (s, _), r in idx.items() if s == slug]
-            if len(cands) == 1:
-                row = cands[0]
-            elif len(cands) > 1:
-                raise Fail(f"{mid}: slug {slug} has {len(cands)} effort "
-                           "rows; pin aa_effort in aa_aliases.json")
+        row = idx.get(slug) if slug else None
         credits = blended_credits(costs.get(mid))
         if row is None:
             unresolved.append(mid)

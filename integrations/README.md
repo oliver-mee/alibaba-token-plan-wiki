@@ -12,7 +12,7 @@ refresh overwrites the generated file atomically.
   `GET /api/v2/language/models/free` (all pages, one capture, one
   `intelligence_index_version`); `--tier pro` uses `/language/models`.
 - Key only from env `AA_API_KEY`. Absent key = exit 2, nothing written.
-- Join key is `aa_slug + aa_effort` (`aa_aliases.json`, 23 chat models).
+- Join key is `aa_slug` alone (`aa_aliases.json`, 23 chat models): AA slugs are unique per effort variant, canonical slug = highest/default effort, lower efforts suffixed. `aa_effort` records the row's named effort for comparability.
   `qwen3.8-flash` is unresolved (no recorded AA row) and exits 1.
   `deepseek-v4-pro`/`-0813` and `deepseek-v4.1-flash`/`-1214` share slugs.
 - Derived: intelligence and coding per 1k credits at a stated 3:1
