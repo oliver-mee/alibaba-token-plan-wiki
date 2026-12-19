@@ -1,5 +1,7 @@
 {
   "updated": "2026-12-19",
+  "catalogue_updated": "2026-12-19",
+  "gateway_verified_at": "2026-12-19",
   "note": "Measured against the live gateway. More accurate than the vendor console.",
   "tiers": {
     "team": {
@@ -106,6 +108,8 @@
         "scope": "AA leaderboard capture, configuration not published in the row name. Not a measured Token Plan charge and not proof of gateway reasoning-configuration parity."
       },
       "status_note": "GA flagship, the first model of the Qwen4 family, and unlike its preview sibling it is NOT plan-only: pay-as-you-go, a marketplace card and published per-token rates all exist (qwen4-max-preview has none of those). Vendor model changelog dated 2026-11-16 (en-changelog-models / cn-changelog-models h3 'qwen4-max') describes the flagship multimodal model for complex reasoning, coding and agentic tasks with tool calling, structured output, the new Qwen4 explicit cache and CoT summary, and points at the new 'Latest model: Qwen4-Max' doc page. First /models sighting is the 2026-11-17 matrix (global/team 31, cn/team 31, global/personal 22; was 30/30/21 on 2026-11-16) - one addition, no removals, Personal still a strict subset of Team, and qwen4-max-preview STILL listed. Both editions' overview model tables (EN + CN, docs.qwencloud.com and the qianwenai.com / alibabacloud mirrors) now carry a qwen4-max row above the preview row with capability 'Reasoning, vision understanding, text generation'. Not scheduled to retire on the preview's 2026-11-25 window; the preview keeps its own end date until it actually leaves /models. 2026-11-26 (ep.88): the preview id left /models at 2026-11-25 10:00 +08:00 and is retired there, but the vendor notice states it remains callable and is automatically routed to THIS id, with Credits and usage counted here and the preview discount withdrawn - so calls on the old preview id bill at this model's standard rate. 2026-11-28 (ep.90): the plan best-practice pages moved their worked examples off qwen3.8-max onto THIS id - cn-token-plan-bp-vision and cloud-en-add-vision-skill now name qwen4-max as the recommended vision-capable model, and their OpenCode/OpenClaw config snippets publish \"qwen4-max\": {contextWindow: 1000000, maxTokens: 131072}. That is vendor-doc corroboration of the GA contract recorded here (1M context, 131,072 output), not a new measurement; qwen3.8-max stays listed and is still referenced as an alternative in the same pages.",
+      "last_verified": "2026-11-17",
+      "conflict": false,
       "cost": {
         "published": true,
         "currency": "RMB",
@@ -265,6 +269,8 @@
       "endpoint": "/compatible-mode/v1/chat/completions",
       "aa_intelligence": 45.4,
       "aa_url": "https://artificialanalysis.ai/models/qwen3-8-max",
+      "last_verified": "2026-08-05",
+      "conflict": false,
       "cost": {
         "cache": {
           "state": "known",
@@ -404,6 +410,8 @@
         "max_tokens_range_validated": false
       },
       "endpoint": "/compatible-mode/v1/chat/completions",
+      "last_verified": "2026-08-31",
+      "conflict": false,
       "cost": {
         "cache": {
           "state": "known",
@@ -553,6 +561,8 @@
       "aa_intelligence": 29.9,
       "aa_url": "https://artificialanalysis.ai/models/qwen3-7-max",
       "status_note": "AA Intelligence Index page marks this model deprecated/superseded (by qwen3.8-max) as of 2026-08-18; gateway still serves it (status active here).",
+      "last_verified": "2026-07-17",
+      "conflict": false,
       "cost": {
         "cache": {
           "state": "known",
@@ -702,6 +712,8 @@
       "aliases": [
         "qwen3.7-plus-2026-05-26"
       ],
+      "last_verified": "2026-08-14",
+      "conflict": false,
       "cost": {
         "cache": {
           "state": "known",
@@ -857,6 +869,8 @@
       "aa_intelligence": 27.0,
       "aa_url": "https://artificialanalysis.ai/models/qwen3-6-plus",
       "status_note": "AA marks deprecated (superseded by qwen3.7-plus) as of 2026-08-18; gateway still serves it.",
+      "last_verified": "2026-07-24",
+      "conflict": false,
       "cost": {
         "cache": {
           "currency": "RMB",
@@ -987,6 +1001,8 @@
         "qwen3.6-flash-2026-04-16"
       ],
       "underlying_identity": "qwen3.6-35b-a3b",
+      "last_verified": "2026-07-24",
+      "conflict": false,
       "cost": {
         "cache": {
           "currency": "RMB",
@@ -1129,6 +1145,8 @@
       "endpoint": "/compatible-mode/v1/chat/completions",
       "aa_intelligence": 36.3,
       "aa_url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+      "last_verified": "2026-08-14",
+      "conflict": true,
       "cost": {
         "cache": {
           "state": "known",
@@ -1267,6 +1285,8 @@
         "deepseek-v4-pro"
       ],
       "underlying_identity": "deepseek-v4-pro",
+      "last_verified": "2026-08-18",
+      "conflict": true,
       "cost": {
         "cache": {
           "state": "known",
@@ -1418,6 +1438,8 @@
         "deepseek-v4-flash"
       ],
       "underlying_identity": "deepseek-v4-flash",
+      "last_verified": "2026-08-14",
+      "conflict": true,
       "cost": {
         "cache": {
           "state": "known",
@@ -1569,6 +1591,8 @@
       "aa_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
       "aliases": [],
       "underlying_identity": "deepseek-v4.1-flash",
+      "last_verified": "2026-09-15",
+      "conflict": true,
       "cost": {
         "cache": {
           "state": "known",
@@ -1736,6 +1760,8 @@
       },
       "aliases": [],
       "underlying_identity": "deepseek-v4.1-flash-1017",
+      "last_verified": "2026-10-20",
+      "conflict": true,
       "cost": {
         "published": true,
         "status": "published card rates; plan off-peak promo documented, billing not remeasured",
@@ -1939,6 +1965,8 @@
       },
       "aliases": [],
       "underlying_identity": "deepseek-v4.1-flash-1214",
+      "last_verified": "2026-12-19",
+      "conflict": false,
       "cost": {
         "published": true,
         "status": "published card rates; plan off-peak promo documented, billing not remeasured",
@@ -2083,6 +2111,8 @@
       "endpoint": "/compatible-mode/v1/chat/completions",
       "aa_intelligence": 26.3,
       "aa_url": "https://artificialanalysis.ai/models/kimi-k2-7-code",
+      "last_verified": "2026-07-24",
+      "conflict": true,
       "cost": {
         "cache": {
           "state": "known",
@@ -2236,6 +2266,8 @@
         "source": "https://artificialanalysis.ai/leaderboards/models",
         "scope": "AA leaderboard capture, effort unspecified by the row name. AA $/task is AA's own evaluation-run cost, not a Token Plan charge or a per-token price."
       },
+      "last_verified": "2026-12-10",
+      "conflict": false,
       "cost": {
         "cache": {
           "state": "known",
@@ -2357,6 +2389,8 @@
       "aa_intelligence": 27.5,
       "aa_url": "https://artificialanalysis.ai/models/kimi-k2-6",
       "status_note": "AA marks deprecated (superseded by kimi-k3) as of 2026-08-18; gateway still serves it.",
+      "last_verified": "2026-07-24",
+      "conflict": true,
       "cost": {
         "cache": {
           "state": "known",
@@ -2466,6 +2500,8 @@
       "aa_intelligence": 23.5,
       "aa_url": "https://artificialanalysis.ai/models/kimi-k2-5",
       "status_note": "AA marks deprecated (superseded by kimi-k2.6) as of 2026-08-18; gateway still serves it.",
+      "last_verified": "2026-07-17",
+      "conflict": true,
       "cost": {
         "cache": {
           "state": "known",
@@ -2593,6 +2629,8 @@
       "endpoint": "/compatible-mode/v1/chat/completions",
       "aa_intelligence": 34.0,
       "aa_url": "https://artificialanalysis.ai/models/glm-5-2",
+      "last_verified": "2026-07-17",
+      "conflict": false,
       "cost": {
         "cache": {
           "state": "known",
@@ -2734,6 +2772,8 @@
       "endpoint": "/compatible-mode/v1/chat/completions",
       "aa_intelligence": 44.9,
       "aa_url": "https://artificialanalysis.ai/models/glm-5-3",
+      "last_verified": "2026-09-18",
+      "conflict": false,
       "cost": {
         "cache": {
           "state": "known",
@@ -2896,6 +2936,8 @@
         "source": "https://artificialanalysis.ai/leaderboards/models",
         "scope": "AA leaderboard capture, max-effort row. AA $/task is AA's own evaluation-run cost, not a Token Plan charge or a per-token price."
       },
+      "last_verified": "2026-12-19",
+      "conflict": false,
       "cost": {
         "cache": {
           "state": "known",
@@ -3030,6 +3072,8 @@
       "aa_intelligence": 26.4,
       "aa_url": "https://artificialanalysis.ai/models/glm-5-1",
       "status_note": "AA marks deprecated (superseded by glm-5.2) as of 2026-08-18; gateway still serves it.",
+      "last_verified": "2026-07-17",
+      "conflict": true,
       "cost": {
         "cache": {
           "state": "known",
@@ -3154,6 +3198,8 @@
       "aa_intelligence": 27.9,
       "aa_url": "https://artificialanalysis.ai/models/glm-5",
       "status_note": "AA marks deprecated (superseded by glm-5.1) as of 2026-08-18; gateway still serves it.",
+      "last_verified": "2026-07-17",
+      "conflict": true,
       "cost": {
         "cache": {
           "state": "known",
@@ -3259,6 +3305,8 @@
       "aa_intelligence": 22.8,
       "aa_url": "https://artificialanalysis.ai/models/minimax-m2-5",
       "status_note": "AA marks deprecated (superseded by MiniMax-M2.7) as of 2026-08-18; gateway still serves it.",
+      "last_verified": "2026-07-17",
+      "conflict": true,
       "cost": {
         "cache": {
           "state": "known",
@@ -3365,6 +3413,8 @@
         "verified": "2026-09-08",
         "note": "First end-to-end audio: 23,078-byte mp3 via SpeechSynthesizer on wss token-plan /api-ws/v1/inference, voice longanlingxin, primary Team seat (approved probe 2026-09-08). The 2026-08-14 \"engine broken\" verdict was WRONG: new voice-list docs state a voice outside the model list returns exactly [cosyvoice:]Engine error [411]  -  all Aug voices (longxiaochun/Cherry/Chelsie) were off-list for this model, so the \"invalid voice\" control proved nothing. plus voices: longanlingxin, longanlufeng (Chinese/English); 500+ clone-derived base voices qwen-audio-3.0-tts-plus-<suffix> (Excel on developer-guides/speech/voice-list, accessed 2026-09-08)."
       },
+      "last_verified": "2026-12-19",
+      "conflict": false,
       "cost": {
         "cache": {
           "state": "not_applicable",
@@ -3449,6 +3499,8 @@
         "verified": "2026-09-25",
         "note": "2026-09-25 session probe (Global/Personal seat): wss://token-plan.maas.qwencloudapi.com/api-ws/v1/realtime?model=qwen-audio-3.0-realtime-plus -> 101, session.created greeting, session.update (voice longanqian, turn_detection null) -> session.updated, conversation.item.create input_text + response.create -> response.done status completed with 46,080 bytes 24 kHz PCM (~1.0s) and transcript 'Hello!'. usage: input 332 text tokens, output 14 (2 text + 12 audio). Cost ~0.38 credits at the card rate (5 RMB/1M text in, 150 RMB/1M text+audio out). The 2026-08-14 silence was the missing ?model= query param: with it the server greets first with session.created. Protocol is OpenAI-realtime-shaped. CN not session-probed (subscription lapsed)."
       },
+      "last_verified": "2026-12-19",
+      "conflict": false,
       "cost": {
         "cache": {
           "state": "not_applicable",
@@ -3517,6 +3569,8 @@
         "verified": "2026-10-23",
         "note": "Listing graduation is not new inference or billing evidence."
       },
+      "last_verified": "2026-09-25",
+      "conflict": false,
       "cost": {
         "published": true,
         "status": "published marketplace rate; plan debit unmeasured",
@@ -3585,6 +3639,8 @@
         "structured_output": "none"
       },
       "endpoint": "unverified  -  listed on /models but the generation endpoint has not been probed",
+      "last_verified": "2026-07-20",
+      "conflict": false,
       "cost": {
         "cache": {
           "state": "not_applicable",
@@ -3649,6 +3705,8 @@
         "structured_output": "none"
       },
       "endpoint": "unverified  -  listed on /models but the generation endpoint has not been probed",
+      "last_verified": "2026-07-20",
+      "conflict": false,
       "cost": {
         "cache": {
           "state": "not_applicable",
@@ -3713,6 +3771,8 @@
         "structured_output": "none"
       },
       "endpoint": "unverified  -  listed on /models but the generation endpoint has not been probed",
+      "last_verified": "2026-07-20",
+      "conflict": false,
       "cost": {
         "cache": {
           "state": "not_applicable",
@@ -3778,6 +3838,8 @@
         "structured_output": "none"
       },
       "endpoint": "unverified  -  listed on /models but the generation endpoint has not been probed",
+      "last_verified": "2026-07-20",
+      "conflict": false,
       "cost": {
         "cache": {
           "state": "not_applicable",
@@ -3837,6 +3899,8 @@
         "structured_output": "none"
       },
       "endpoint": "Documented synchronous POST /api/v1/services/aigc/multimodal-generation/generation with input.messages text/image parts; Token Plan exact-ID generation/editing unverified, no paid probe authorised.",
+      "last_verified": "2026-10-23",
+      "conflict": false,
       "cost": {
         "published": true,
         "status": "published marketplace monetary rate; plan debit unmeasured",
@@ -3911,6 +3975,8 @@
         "structured_output": "none"
       },
       "endpoint": "/api/v1/services/aigc/video-generation/video-synthesis (async, X-DashScope-Async: enable, poll /api/v1/tasks/{task_id})",
+      "last_verified": "2026-07-24",
+      "conflict": false,
       "cost": {
         "cache": {
           "state": "not_applicable",
@@ -4002,6 +4068,8 @@
         "structured_output": "none"
       },
       "endpoint": "/api/v1/services/aigc/video-generation/video-synthesis (async, X-DashScope-Async: enable, poll /api/v1/tasks/{task_id})",
+      "last_verified": "2026-07-20",
+      "conflict": false,
       "cost": {
         "cache": {
           "state": "not_applicable",
@@ -4093,6 +4161,8 @@
         "structured_output": "none"
       },
       "endpoint": "/api/v1/services/aigc/video-generation/video-synthesis (async, X-DashScope-Async: enable, poll /api/v1/tasks/{task_id})",
+      "last_verified": "2026-07-20",
+      "conflict": false,
       "cost": {
         "cache": {
           "state": "not_applicable",
@@ -4191,6 +4261,8 @@
         "note": "Native structured-decision protocol, not Chat Completions: POST {base}/compatible-mode/v1/systemone takes `state` plus typed `questions` (type choice | noul | score) and returns `answers` with choice, probabilities and confidence. The reply is a JSON document by design, so structured_output is recorded as native_json (a property of the model), not as an OpenAI response_format mode. No tool calling, no streaming and no thinking mode is documented for this id. The vendor's plan tables label it 'Text generation, visual understanding' - that is the capability-column prose, not a measured chat contract."
       },
       "endpoint": "POST https://token-plan.maas.qwencloudapi.com/compatible-mode/v1/systemone (Global) or https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1/systemone (CN) with Authorization: Bearer <sk-sp- plan key> and body {model, state, questions, image|images}. NOT on the Chat Completions surface. The EN integration table on cloud-en-token-plan-multimodal-gen still prints the pre-2026-09-23 region host token-plan.ap-southeast-1.maas.aliyuncs.com for this row while EN bp-multimodal and both CN pages print the canonical host - vendor doc inconsistency (mirror lag), canonical hosts are what downstream should use.",
+      "last_verified": "2026-12-03",
+      "conflict": false,
       "cost": {
         "currency": "credits",
         "credit_model": "metered",
@@ -4276,6 +4348,8 @@
         "responses_api": false
       },
       "endpoint": "POST {base}/chat/completions like any chat model. The response `model` field echoes 'auto' (10/10 completions, 2026-09-24) - the underlying model is NOT named in-band. Rejects temperature and thinking_budget with a 400 (invalid_parameter_error). Underlying selection is not observable from the response body.",
+      "last_verified": "2026-09-24",
+      "conflict": false,
       "cost": {
         "currency": "credits",
         "credit_model": "metered",
@@ -4344,6 +4418,8 @@
         "structured_output": "none"
       },
       "endpoint": "/api/v1/services/aigc/video-generation/video-synthesis (async, X-DashScope-Async: enable, poll /api/v1/tasks/{task_id})",
+      "last_verified": "2026-10-15",
+      "conflict": false,
       "cost": {
         "cache": {
           "state": "not_applicable",
@@ -4449,6 +4525,8 @@
         "structured_output": "none"
       },
       "endpoint": "/api/v1/services/aigc/video-generation/video-synthesis (async, X-DashScope-Async: enable, poll /api/v1/tasks/{task_id})",
+      "last_verified": "2026-12-08",
+      "conflict": false,
       "cost": {
         "cache": {
           "state": "not_applicable",
