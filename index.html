@@ -1,10 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Measured Alibaba Token Plan catalogue and credit pricing: search, filter and compare chat models, with dated evidence and Artificial Analysis attribution.">
+<meta name="color-scheme" content="light dark">
 <title>Alibaba Token Plan — what your credits actually buy</title>
 <style>
   :root {
-    --ink: #1c1c1e; --muted: #6f6f76; --hairline: #e4e2dd;
+    --ink: #1c1c1e; --muted: #59595f; --hairline: #e4e2dd;
     --bg: #fffefb; --surface: #f7f5f0; --sky: #7cb9e8;
-    --warn: #a8621f; --warn-bg: #fdf2e4;
+    --warn: #8a4f14; --warn-bg: #fdf2e4;
     --rmb: #b8433f; --rmb-bg: #fdf0ef; --sky-ink: #2a6fa8;
     --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -135,18 +141,57 @@
     .arrow { transform: rotate(90deg); margin-left: 14px; }
   }
   .scroll { overflow-x: auto; }
+  .scroll:focus-visible, a:focus-visible, button:focus-visible,
+  input:focus-visible, select:focus-visible { outline: 3px solid var(--sky-ink); outline-offset: 2px; }
+  .skip { position: absolute; left: -9999px; top: 0; background: var(--bg); color: var(--ink);
+          padding: 10px 16px; z-index: 20; }
+  .skip:focus { left: 8px; top: 8px; }
+  caption { text-align: left; font-size: 13px; color: var(--muted); padding: 6px 8px; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { padding: 0; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: flex-end; margin: 16px 0 4px; }
+  .toolbar .field { display: flex; flex-direction: column; gap: 6px; }
+  .toolbar label, .check { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .toolbar input[type="search"], .toolbar select { font: inherit; font-size: 14px; min-height: 40px;
+    padding: 7px 10px; border: 1px solid var(--hairline); border-radius: 8px;
+    background: var(--bg); color: var(--ink); }
+  .check { display: flex; align-items: center; gap: 8px; min-height: 40px; }
+  .check input, td input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--sky-ink); }
+  .seg button { min-height: 40px; }
+  .result-count { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .dot { border: 0; padding: 0; }
+  .dlabel.dim { opacity: 1; color: var(--muted); }
+  .dot.dominated { opacity: .5; }
+  .aa-attribution { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
+    padding: .75rem 1rem; font-size: 13px; color: var(--muted); }
+  .aa-attribution img { display: block; height: 22px; width: auto; }
+  .aa-dark { display: none !important; }
+  @media (prefers-color-scheme: dark) {
+    .aa-light { display: none !important; } .aa-dark { display: block !important; }
+  }
+  :root[data-theme="dark"] .aa-light { display: none !important; }
+  :root[data-theme="dark"] .aa-dark { display: block !important; }
+  :root[data-theme="light"] .aa-light { display: block !important; }
+  :root[data-theme="light"] .aa-dark { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .dot { transition: none; } }
   @media (max-width: 640px) { .plot { height: 400px; } .ylab { display: none; } }
 </style>
-
-<div class="wrap">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main class="wrap" id="main">
   <div class="eyebrow">Alibaba Cloud Model Studio · Token Plan · December 2026</div>
   <h1>What your credits buy, December 2026</h1>
   <p class="lede">
     This chart covers the <strong>23 chat models</strong> on the plan at 19 December 2026, priced from
-    their current mainland card rates. Only five of them have a score in the current Artificial Analysis
-    capture (16 December 2026, index v5.0.2, which is <strong>not comparable</strong> with the June 2026
-    scores the original July chart used), so dominance is only claimed among those five. The rest are
-    listed with sourced prices and an explicit no-score marker rather than a borrowed number.
+    mainland card rates reviewed that day. Only five carry a score in the chart's Artificial Analysis
+    review of 19 December 2026; their catalogue capture dates differ (5, 10 and 16 December 2026 at
+    index v5.0.2 for three of them, 17 November 2026 unlabelled for <code>qwen4-max</code>, and no
+    capture date recorded in the catalogue for <code>deepseek-v4-pro-0813</code>), and none is
+    comparable with the June 2026 scores the original July chart used. Dominance is therefore only
+    claimed, indicatively, among those five. The rest are listed with sourced prices and an explicit
+    no-score marker rather than a borrowed number; legacy unlabelled scores in
+    <code>data/models.json</code> are not plotted.
   </p>
 
   <div class="keybox">
@@ -154,7 +199,7 @@
     <div class="big">One credit is one Chinese fen. 0.01 RMB.</div>
     <p>
       Nothing documents this, but it decodes the entire plan. The Chinese Alibaba site prices these models in
-      round RMB per million tokens</b> — <code>deepseek-v4-flash-0731</code> is 1 in / 2 out,
+      round RMB per million tokens — <code>deepseek-v4-flash-0731</code> is 1 in / 2 out,
       <code>deepseek-v4-pro</code> is 12 / 24, <code>glm-5.4</code> is 8 / 28. <b>A model's standard credit
       price is its RMB card price times 100</b> under the July 2026 measured conversion. The card prices
       themselves are monetary pay-as-you-go rates, not measured Credits, and documented Credits
@@ -215,10 +260,21 @@
     machine-readable catalogue this repository maintains against the live gateway. The pricing
     analysis further down is a dated snapshot; this table is the current truth about what exists.</p>
   <div class="callout" id="cat-note" style="display:none"></div>
-  <div class="scroll">
+  <div class="toolbar" role="search" aria-label="Filter the catalogue">
+    <div class="field"><label for="cat-search">Search catalogue</label>
+      <input type="search" id="cat-search" placeholder="Model or vendor" autocomplete="off"></div>
+    <div class="field"><label for="cat-kind">Kind</label>
+      <select id="cat-kind"><option value="">All kinds</option></select></div>
+    <div class="field"><label for="cat-tier">Tier</label>
+      <select id="cat-tier"><option value="">All tiers</option>
+        <option value="team">Team</option><option value="personal">Personal</option></select></div>
+  </div>
+  <p class="result-count" id="cat-count" aria-live="polite"></p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Current catalogue table, scrollable">
     <table>
+      <caption>All catalogue models from <code>data/models.json</code>; use the filters above to narrow the list.</caption>
       <thead><tr>
-        <th>Model</th><th>Kind</th><th>Tiers</th><th>Context</th><th>Max out</th><th>Released</th><th>Notes</th>
+        <th scope="col">Model</th><th scope="col">Kind</th><th scope="col">Tiers</th><th scope="col">Context</th><th scope="col">Max out</th><th scope="col">Released</th><th scope="col">Notes</th>
       </tr></thead>
       <tbody id="catbody"><tr><td colspan="7" style="text-align:left;color:var(--muted)">
         Loading <code>data/models.json</code>… (needs to be served over HTTP; on a local
@@ -229,11 +285,12 @@
 
   <h2>What a seat actually buys</h2>
   <p class="sub">Seat prices as published 19 December 2026 (quotas unchanged from July; prices down). Max still buys the most credits per dollar, but the gap has narrowed.</p>
-  <div class="scroll">
+  <div class="scroll" tabindex="0" role="region" aria-label="Seat pricing table, scrollable">
     <table>
+      <caption>Team seat prices as published 19 December 2026; token counts assume a 75/25 input/output blend, uncached.</caption>
       <thead><tr>
-        <th>Seat</th><th>Price / mo</th><th>Credits / mo</th><th>Credits per $</th>
-        <th>API value</th><th>Effective</th><th>Tokens of v4.1-flash-1214</th><th>Tokens of glm-5.4</th>
+        <th scope="col">Seat</th><th scope="col">Price / mo</th><th scope="col">Credits / mo</th><th scope="col">Credits per $</th>
+        <th scope="col">API value</th><th scope="col">Effective</th><th scope="col">Tokens of v4.1-flash-1214</th><th scope="col">Tokens of glm-5.4</th>
       </tr></thead>
       <tbody id="seats"></tbody>
     </table>
@@ -341,38 +398,46 @@
   <div class="callout" id="chart-drift" style="display:none"></div>
 
   <div class="controls">
-    <div>
-      <span class="ctl-label">Input size (resolves each model's tier)</span>
+    <fieldset>
+      <legend class="ctl-label">Input size (resolves each model's tier)</legend>
       <div class="seg" id="seg-size">
         <button data-size="s" aria-pressed="true">under 32k</button>
         <button data-size="m" aria-pressed="false">32k&ndash;256k</button>
         <button data-size="l" aria-pressed="false">over 256k</button>
       </div>
-    </div>
+    </fieldset>
     <div>
-      <span class="ctl-label">Cost blend</span>
-      <input type="range" id="mix" min="0" max="100" step="5" value="75">
+      <label class="ctl-label" for="mix">Cost blend</label>
+      <input type="range" id="mix" min="0" max="100" step="5" value="75" aria-describedby="mixval">
       <div class="mixval" id="mixval"></div>
     </div>
-    <div>
-      <span class="ctl-label">Beaten models</span>
+    <fieldset>
+      <legend class="ctl-label">Beaten models</legend>
       <div class="seg" id="seg-dom">
         <button data-dom="show" aria-pressed="true">Show</button>
         <button data-dom="hide" aria-pressed="false">Hide</button>
       </div>
-    </div>
+    </fieldset>
   </div>
 
-  <p class="readout" id="readout"></p>
+  <p class="readout" id="readout" aria-live="polite"></p>
 
   <div class="chartwrap">
     <div class="ylab">Intelligence (AA index) &rarr;</div>
     <div style="flex:1; min-width:0">
-      <div class="plot" id="plot"></div>
+      <div class="plot" id="plot" role="group" aria-label="Scatter chart of scored models: intelligence against blended credits per million tokens. Each point is a button; the same data is in the pricing table below."></div>
       <div class="xlab">Credits per 1M tokens at this blend (log scale) &rarr; cheaper is left</div>
     </div>
   </div>
 
+  <div class="aa-attribution">
+    <span>Intelligence data:</span>
+    <a href="https://artificialanalysis.ai/" aria-label="Artificial Analysis">
+      <img class="aa-light" src="assets/artificial-analysis/aa_horizontal_purple.svg" alt="Artificial Analysis" width="201" height="22" loading="lazy">
+      <img class="aa-dark" src="assets/artificial-analysis/aa_horizontal_purple_white.svg" alt="" aria-hidden="true" width="201" height="22" loading="lazy">
+    </a>
+    <span>Data: <a href="https://artificialanalysis.ai/">Artificial Analysis</a> — capture dates and index versions as noted above; see <a href="NOTICE.md">NOTICE.md</a>.</span>
+  </div>
   <div class="cards" id="cards"></div>
 
   <h2>Frontier among the scored models</h2>
@@ -390,12 +455,29 @@
   </div>
 
   <h2>All 23 chat models</h2>
-  <p class="sub">Standard credits per 1M tokens at the selected input size, from mainland card rates (RMB x 100, July 2026 measured conversion; card prices are not measured Credits). Promotions excluded. Scored models sorted by intelligence per credit, then unscored by blended cost.</p>
-  <div class="scroll">
+  <p class="sub">Standard credits per 1M tokens at the selected input size, from mainland card rates reviewed 19 December 2026 (RMB x 100, July 2026 measured conversion; card prices are not measured Credits). Promotions excluded. Tick Compare on up to four models for a side-by-side panel.</p>
+  <div class="toolbar" role="search" aria-label="Filter and sort the pricing table">
+    <div class="field"><label for="price-search">Search models</label>
+      <input type="search" id="price-search" placeholder="Model or vendor" autocomplete="off"></div>
+    <div class="field"><label for="price-vendor">Vendor</label>
+      <select id="price-vendor"><option value="">All vendors</option></select></div>
+    <div class="field"><label for="price-sort">Sort by</label>
+      <select id="price-sort">
+        <option value="value">Intelligence per credit</option>
+        <option value="cost">Blended cost, cheapest first</option>
+        <option value="intel">Intelligence, highest first</option>
+        <option value="name">Model name</option>
+      </select></div>
+    <label class="check" for="price-scored"><input type="checkbox" id="price-scored"> Scored only</label>
+  </div>
+  <p class="result-count" id="price-count" aria-live="polite"></p>
+  <div class="callout" id="compare" style="display:none"></div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Chat model pricing table, scrollable">
     <table>
+      <caption>Standard-rate credits per 1M tokens for the 23 chat models at the selected input size and blend. Intelligence: Artificial Analysis, capture dates as noted at the top of this page.</caption>
       <thead><tr>
-        <th>Model</th><th>Intel</th><th>cr / 1M in</th><th>cr / 1M out</th>
-        <th>cr cached in</th><th>Blended</th><th>Intel per 1k cr</th><th>Context</th><th>Max out</th><th>RPM</th>
+        <th scope="col">Compare</th><th scope="col">Model</th><th scope="col">Intel</th><th scope="col">cr / 1M in</th><th scope="col">cr / 1M out</th>
+        <th scope="col">cr cached in</th><th scope="col">Blended</th><th scope="col">Intel per 1k cr</th><th scope="col">Context</th><th scope="col">Max out</th><th scope="col">RPM</th>
       </tr></thead>
       <tbody id="tbody"></tbody>
     </table>
@@ -410,7 +492,7 @@
       2 credits per 1M.
     </p>
     <p>
-      <b>Among scored models</b> (AA 16 December 2026): <code>kimi-k3.1-pro</code> scores highest (46.6)
+      <b>Among scored models</b> (AA review of 19 December 2026; capture dates differ, see top): <code>kimi-k3.1-pro</code> scores highest (46.6)
       but is also the most expensive model on the plan at 1,300 / 6,800 credits. <code>qwen4-max</code>
       (42.8) at 1,000 / 3,000 and <code>glm-5.4</code> (41.7, Max configuration) at 800 / 2,800 are the
       cheaper scored flagships. Eighteen models have no current score; absence of a score is not evidence
@@ -464,7 +546,7 @@
       ask whether credits-per-dollar is the same constant for every model. On mainland it is, to within 0.4%
       across two independent models. On international it varies by 13&ndash;27%, so it cannot be the basis.
       The docs example agrees: against mainland it gives 724, matching our API measurements; against
-      international it gives 400, matching nothing. Four of these fourteen priced models have no international
+      international it gives 400, matching nothing. In the July 2026 measurement set, four of the fourteen priced models had no international
       price at all, so it could not bill that way even in principle.
     </p>
     <p>
@@ -480,10 +562,14 @@
       i.e. what the same usage would cost at list. Token counts assume a 75/25 input:output blend, uncached.
     </p>
     <p>
-      <b>Intelligence:</b> Artificial Analysis Intelligence Index, capture of 16 December 2026
-      (index v5.0.2, rescaled and not comparable with June/July 2026 scores). Measured against each
-      vendor's own API, so it describes the model, not this gateway. Only five plan models have a score
-      in that capture; the other eighteen are listed but not plotted or scored.
+      <b>Intelligence:</b> Artificial Analysis Intelligence Index, reviewed 19 December 2026.
+      Catalogue capture dates for the five plotted scores are 5, 10 and 16 December 2026 at index
+      v5.0.2 (glm-5.4, kimi-k3.1-pro, deepseek-v4.1-flash-1214), 17 November 2026 unlabelled
+      (qwen4-max; catalogue value 42.9, chart 42.8), and unrecorded in the catalogue
+      (deepseek-v4-pro-0813, whose catalogue row still carries a legacy 36.3 for the base model).
+      The index was rescaled and is not comparable with June/July 2026 scores. Measured against each
+      vendor's own API, so it describes the model, not this gateway. The other eighteen models are
+      listed but not plotted or scored here, even where the catalogue holds a legacy unlabelled score.
       <b>Throughput is deliberately absent:</b> AA's tokens/sec is measured elsewhere and would say nothing
       true about Model Studio.
     </p>
@@ -502,10 +588,23 @@
     </p>
     <p>
       Full datasheets, the credit-rate experiment, and the metadata errors found along the way:
-      <code>data/</code> in this repository.
+      <code>data/</code> in this repository. Slim projections:
+      <a href="data/models-slim.json"><code>data/models-slim.json</code></a> and
+      <a href="data/models.csv"><code>data/models.csv</code></a>, generated from
+      <code>data/models.json</code> by <code>scripts/generate-projections.py</code>.
     </p>
   </div>
-</div>
+  <div class="aa-attribution">
+    <span>Data:</span>
+    <a href="https://artificialanalysis.ai/" aria-label="Artificial Analysis">
+      <img class="aa-light" src="assets/artificial-analysis/aa_horizontal_purple.svg" alt="Artificial Analysis" width="201" height="22" loading="lazy">
+      <img class="aa-dark" src="assets/artificial-analysis/aa_horizontal_purple_white.svg" alt="" aria-hidden="true" width="201" height="22" loading="lazy">
+    </a>
+    <span>Data: <a href="https://artificialanalysis.ai/">Artificial Analysis</a> — capture dates and index versions as noted above; see <a href="NOTICE.md">NOTICE.md</a>.</span>
+  </div>
+</main>
+</body>
+</html>
 
 <script>
 const CR_PER_USD = 727;  // MEASURED 2026-07-16: 4 models agree to 0.02%
@@ -514,8 +613,9 @@ const CR_PER_USD = 727;  // MEASURED 2026-07-16: 4 models agree to 0.02%
 // (card prices are monetary PAYG rates, not measured Credits; conversion measured
 // 2026-07-16, not re-measured per model). Card-verified dates and promo state:
 // data/model-studio-pricing-cn.md, reviewed 2026-12-19. Promotions excluded.
-// intel: Artificial Analysis capture 2026-12-16 (index v5.0.2) only; null = no
-// score in that capture. rpm: not re-verified for the current catalogue.
+// intel: Artificial Analysis scores as reviewed 2026-12-19; catalogue capture
+// dates differ per model (see lede/footer). null = not scored in the chart,
+// even where models.json holds a legacy unlabelled score. rpm: unverified.
 const M = [
  { id:"qwen4-max", v:"Qwen", intel:42.8, ctx:"1M", out:"128K", rpm:null,
    t:{ s:[1000,3000,50], m:[1000,3000,50], l:[1000,3000,50] } },
@@ -568,6 +668,30 @@ const VC = { "Qwen":"#7a5cf0", "DeepSeek":"#2f7fd4", "Moonshot":"#18916b", "Zhip
 const SIZEL = { s:"under 32k", m:"32k–256k", l:"over 256k" };
 
 let size="s", mixIn=75, domMode="show", hot=null;
+let priceQuery="", priceVendor="", priceSort="value", scoredOnly=false;
+const compareSet = new Set();
+function toggleCompare(id, box) {
+  if (box.checked && compareSet.size >= 4) { box.checked = false;
+    document.getElementById("price-count").textContent = "Compare holds up to four models; untick one first."; return; }
+  box.checked ? compareSet.add(id) : compareSet.delete(id);
+  renderCompare();
+}
+function renderCompare() {
+  const el = document.getElementById("compare");
+  const chosen = M.filter(m => compareSet.has(m.id));
+  if (!chosen.length) { el.style.display = "none"; el.innerHTML = ""; return; }
+  const dom = dominatedSet();
+  const cell = m => { const p = px(m); return p ?
+    "intel "+(m.intel ?? "no score")+" · "+f0(p[0])+" in / "+f0(p[1])+" out · blended <b>"+f0(blendC(p))+
+    "</b> cr/1M · cached "+(p[2]!=null?f1(p[2]):"—")+" · "+m.ctx+" ctx · "+m.out+" out"+
+    (m.intel!=null ? (dom.has(m.id) ? " · beaten among scored" : " · frontier among scored") : "")+
+    (m.disc ? " · "+m.disc : "") : "cannot serve this input band"; };
+  el.style.display = "";
+  el.innerHTML = "<h3>Comparing "+chosen.length+" model"+(chosen.length>1?"s":"")+
+    " at "+SIZEL[size]+", "+mixIn+"/"+(100-mixIn)+" blend</h3>"+
+    chosen.map(m=>"<p><b>"+m.id+"</b> ("+m.v+") — "+cell(m)+"</p>").join("")+
+    '<p>Intelligence data: <a href="https://artificialanalysis.ai/">Artificial Analysis</a>.</p>';
+}
 const px = (m) => m.t[size];
 const cr = (credits) => credits;  // M already holds standard credits per 1M
 const blendC = (p) => p ? cr((p[0]*mixIn + p[1]*(100-mixIn))/100) : null;
@@ -624,12 +748,15 @@ function render() {
   for (const m of shown) {
     const L = PAD + fx(blendC(px(m)))*(100-2*PAD), T = PAD + (1-fy(m.intel))*(100-2*PAD);
     const isDom = dom.has(m.id);
-    const d = document.createElement("div");
+    const d = document.createElement("button");
+    d.type = "button";
+    d.setAttribute("aria-label", m.id+", intelligence "+m.intel+", blended "+f0(blendC(px(m)))+" credits per 1M tokens"+(isDom?", beaten among scored models":", on the frontier"));
     d.className = "dot" + (isDom?" dominated":" frontier") + (hot===m.id?" hot":"");
     d.style.left=L+"%"; d.style.top=T+"%";
     d.style.width=d.style.height=(isDom?11:16)+"px";
     d.style.background=VC[m.v];
     d.onmouseenter=()=>{hot=m.id;render()}; d.onmouseleave=()=>{hot=null;render()};
+    d.onfocus=()=>{hot=m.id;}; d.onblur=()=>{hot=null;};
     plot.appendChild(d);
     const lab=document.createElement("div");
     lab.className="dlabel"+(isDom?" dim":" strong");
@@ -668,12 +795,23 @@ function render() {
     '<p><b>'+m.id+'</b> — intel '+m.intel+', <b>'+f0(blendC(px(m)))+'</b> credits per 1M blended, '+
     m.ctx+' context.</p>').join("");
 
-  const rows = [...M].sort((a,b)=>{
+  const q = priceQuery.trim().toLowerCase();
+  const rows = M.filter(m =>
+      (!q || m.id.toLowerCase().includes(q) || m.v.toLowerCase().includes(q)) &&
+      (!priceVendor || m.v === priceVendor) &&
+      (!scoredOnly || m.intel != null)
+    ).sort((a,b)=>{
     const pa=px(a), pb=px(b);
+    if (priceSort === "name") return a.id.localeCompare(b.id);
     if(!pa) return 1; if(!pb) return -1;
+    if (priceSort === "cost") return blendC(pa)-blendC(pb);
+    if (priceSort === "intel") return (b.intel ?? -1)-(a.intel ?? -1);
     const sa=a.intel!=null?a.intel/blendC(pa):-1, sb=b.intel!=null?b.intel/blendC(pb):-1;
     return sb-sa;
   });
+  document.getElementById("price-count").textContent =
+    rows.length+" of "+M.length+" chat models shown"+
+    (compareSet.size ? "; comparing "+compareSet.size+" of up to 4." : ".");
   document.getElementById("tbody").innerHTML = rows.map(m=>{
     const p=px(m), isDom=dom.has(m.id);
     const pills = (!p ? '<span class="pill na">context too small</span>' : "") +
@@ -683,8 +821,10 @@ function render() {
       (m.disc ? '<span class="pill front">'+m.disc+'</span>' : "") +
       (m.intel==null ? '<span class="pill na">no score</span>' : "");
     return '<tr class="'+(isDom?"dominated":"")+'" onmouseenter="hot=\''+m.id+'\';render()" onmouseleave="hot=null;render()">'+
-      '<td><span class="swatch" style="background:'+VC[m.v]+'"></span><span class="model">'+m.id+
-        '</span><span class="vendor">'+m.v+'</span>'+pills+'</td>'+
+      '<td><input type="checkbox" aria-label="Compare '+m.id+'" '+(compareSet.has(m.id)?"checked ":"")+
+        'onchange="toggleCompare(\''+m.id+'\', this)"></td>'+
+      '<th scope="row"><span class="swatch" aria-hidden="true" style="background:'+VC[m.v]+'"></span><span class="model">'+m.id+
+        '</span><span class="vendor">'+m.v+'</span>'+pills+'</th>'+
       '<td>'+(m.intel??"—")+'</td>'+
       '<td>'+(p?f0(cr(p[0])):"n/a")+'</td>'+
       '<td>'+(p?f0(cr(p[1])):"n/a")+'</td>'+
@@ -692,7 +832,8 @@ function render() {
       '<td>'+(p?"<b>"+f0(blendC(p))+"</b>":"n/a")+'</td>'+
       '<td>'+(p&&m.intel!=null?(m.intel/blendC(p)*1000).toFixed(1):"—")+'</td>'+
       '<td>'+m.ctx+'</td><td>'+m.out+'</td><td>'+(m.rpm?m.rpm.toLocaleString():"—")+'</td></tr>';
-  }).join("");
+  }).join("") || '<tr><td colspan="11" style="text-align:left">No models match these filters.</td></tr>';
+  renderCompare();
 }
 
 document.getElementById("seg-size").onclick = e => {
@@ -704,6 +845,13 @@ document.getElementById("seg-dom").onclick = e => {
   domMode=b.dataset.dom; [...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b)); render();
 };
 document.getElementById("mix").oninput = e => { mixIn=+e.target.value; render(); };
+const vendorSel = document.getElementById("price-vendor");
+[...new Set(M.map(m=>m.v))].sort().forEach(v=>{
+  const o=document.createElement("option"); o.value=v; o.textContent=v; vendorSel.appendChild(o); });
+document.getElementById("price-search").oninput = e => { priceQuery=e.target.value; render(); };
+vendorSel.onchange = e => { priceVendor=e.target.value; render(); };
+document.getElementById("price-sort").onchange = e => { priceSort=e.target.value; render(); };
+document.getElementById("price-scored").onchange = e => { scoredOnly=e.target.checked; render(); };
 
 // seat tiers — vendor Team overview captured 19 Dec 2026
 const SEATS = [["Standard",20,25000],["Pro",75,100000],["Max",180,250000]];
@@ -713,8 +861,8 @@ const SEATS = [["Standard",20,25000],["Pro",75,100000],["Max",180,250000]];
   const flash = bl("deepseek-v4.1-flash-1214"), glm = bl("glm-5.4");
   document.getElementById("seats").innerHTML = SEATS.map(([n,usd,c])=>{
     const val = c / CR_PER_USD, eff = val/usd;
-    return "<tr><td><span class='model'>"+n+" seat</span>"+
-      (n==="Max"?"<span class='pill front'>best value</span>":"")+"</td>"+
+    return "<tr><th scope='row'><span class='model'>"+n+" seat</span>"+
+      (n==="Max"?"<span class='pill front'>best value</span>":"")+"</th>"+
       "<td>$"+usd+"</td><td>"+c.toLocaleString()+"</td><td>"+Math.round(c/usd).toLocaleString()+"</td>"+
       "<td>$"+val.toFixed(2)+"</td><td><b>"+eff.toFixed(2)+"x</b></td>"+
       "<td>"+Math.round(c/flash)+"M</td><td>"+Math.round(c/glm)+"M</td></tr>";
@@ -739,7 +887,18 @@ render();
   const kindOrder = {chat:0, image:1, video:2, tts:3, realtime:4};
   models.sort((a,b)=>(kindOrder[a.kind]??9)-(kindOrder[b.kind]??9) || a.id.localeCompare(b.id));
   const fmtK = n => n==null ? "—" : (n>=1000000 ? (n/1000000)+"M" : n>=1024 ? Math.round(n/1024)+"K" : n);
-  document.getElementById("catbody").innerHTML = models.map(m=>{
+  const kindSel = document.getElementById("cat-kind");
+  [...new Set(models.map(m=>m.kind))].sort().forEach(k=>{
+    const o=document.createElement("option"); o.value=k; o.textContent=k; kindSel.appendChild(o); });
+  const renderCat = () => {
+    const q = document.getElementById("cat-search").value.trim().toLowerCase();
+    const kind = kindSel.value, tier = document.getElementById("cat-tier").value;
+    const shown = models.filter(m =>
+      (!q || m.id.toLowerCase().includes(q) || (m.vendor||"").toLowerCase().includes(q)) &&
+      (!kind || m.kind === kind) && (!tier || (m.tiers||[]).includes(tier)));
+    document.getElementById("cat-count").textContent =
+      shown.length+" of "+models.length+" catalogue models shown.";
+    document.getElementById("catbody").innerHTML = shown.map(m=>{
     const lim = m.limit||{};
     const notes = [
       m.status && m.status!=="active" ? esc(m.status) : "",
@@ -748,20 +907,26 @@ render();
       m.kind==="video" ? "async endpoint, not on /models" : "",
       (m.kind==="tts"||m.kind==="realtime") ? "DashScope surface" : "",
     ].filter(Boolean).join(" · ");
-    return "<tr><td><span class='model'>"+esc(m.id)+"</span><span class='vendor'>"+esc(m.vendor||"")+"</span></td>"+
+    return "<tr><th scope='row'><span class='model'>"+esc(m.id)+"</span><span class='vendor'>"+esc(m.vendor||"")+"</span></th>"+
       "<td>"+esc(m.kind)+"</td><td>"+esc((m.tiers||[]).join("+"))+"</td>"+
       "<td>"+fmtK(lim.context)+"</td><td>"+fmtK(lim.output)+"</td>"+
       "<td>"+esc(m.released||"—")+"</td><td style='text-align:left'>"+notes+"</td></tr>";
-  }).join("");
+    }).join("") || "<tr><td colspan='7' style='text-align:left'>No models match these filters.</td></tr>";
+  };
+  ["cat-search","cat-kind","cat-tier"].forEach(id=>{
+    document.getElementById(id).addEventListener("input", renderCat);
+    document.getElementById(id).addEventListener("change", renderCat);
+  });
+  renderCat();
   const note = document.getElementById("cat-note");
   note.style.display = "";
   const teams = cat.tiers||{};
   note.innerHTML = "<h3>Catalogue as of "+esc(cat.updated||"?")+"</h3><p>"+
-    models.length+" active models: Team sees <b>"+esc(teams.team?teams.team.chat_models:"?")+
+    models.filter(m=>m.status==="active").length+" active models ("+models.length+" listed): Team sees <b>"+esc(teams.team?teams.team.chat_models:"?")+
     "</b> chat models, Personal <b>"+esc(teams.personal?teams.personal.chat_models:"?")+
     "</b> (a strict subset). "+esc(cat.note||"")+"</p>";
 
-  // chart staleness banner: chat models the July analysis doesn't know about
+  // chart staleness banner: chat models the dated chart snapshot doesn't know about
   const chartIds = new Set(M.map(m=>m.id));
   const newSince = models.filter(m=>m.kind==="chat" && !chartIds.has(m.id)).map(m=>m.id);
   const gone = [...chartIds].filter(id => !models.some(m=>m.id===id));

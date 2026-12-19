@@ -24,6 +24,8 @@ catalogue-wide sweeps merely because a script supports them.
 
 ```bash
 python3 -m json.tool data/models.json >/dev/null
+python3 scripts/generate-projections.py --check
+python3 -m unittest discover -s tests -v
 python3 scripts/sync-readme.py --check
 python3 -m compileall -q probe-capabilities.py probe-credit-rate.py scripts/sync-readme.py
 git diff --check

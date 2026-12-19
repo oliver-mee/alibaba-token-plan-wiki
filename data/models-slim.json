@@ -1,0 +1,1143 @@
+{
+  "updated": "2026-12-19",
+  "source": "data/models.json",
+  "generated_by": "scripts/generate-projections.py",
+  "note": "Slim projection of the canonical catalogue; trust data/models.json where they disagree. AA scores without an index version are legacy/unlabelled and are not directly comparable across index versions.",
+  "attribution": {
+    "artificial_analysis": "Data: Artificial Analysis (https://artificialanalysis.ai/)",
+    "notice": "NOTICE.md"
+  },
+  "models": [
+    {
+      "id": "qwen4-max",
+      "kind": "chat",
+      "vendor": "Qwen",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-11-16",
+      "retires": null,
+      "context": 1000000,
+      "max_output": 131072,
+      "input_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tool_call": true,
+      "structured_output": "json_schema",
+      "aa_intelligence": 42.9,
+      "aa_captured_at": "2026-11-17",
+      "aa_index_version": "unlabelled in source",
+      "aa_url": "https://artificialanalysis.ai/models/qwen4-max",
+      "aa_attribution": "Data: Artificial Analysis (https://artificialanalysis.ai/)",
+      "last_verified": "2026-11-17"
+    },
+    {
+      "id": "qwen3.8-max",
+      "kind": "chat",
+      "vendor": "Qwen",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-08-03",
+      "retires": null,
+      "context": 1000000,
+      "max_output": 131072,
+      "input_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tool_call": true,
+      "structured_output": "json_schema",
+      "aa_intelligence": 45.4,
+      "aa_captured_at": null,
+      "aa_index_version": "unlabelled in source",
+      "aa_url": "https://artificialanalysis.ai/models/qwen3-8-max",
+      "aa_attribution": "Data: Artificial Analysis (https://artificialanalysis.ai/)",
+      "last_verified": "2026-08-05"
+    },
+    {
+      "id": "qwen3.8-flash",
+      "kind": "chat",
+      "vendor": "Qwen",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-08-26",
+      "retires": null,
+      "context": 1000000,
+      "max_output": 131072,
+      "input_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tool_call": true,
+      "structured_output": "json_schema",
+      "aa_intelligence": null,
+      "aa_captured_at": null,
+      "aa_index_version": null,
+      "aa_url": null,
+      "aa_attribution": null,
+      "last_verified": "2026-08-31"
+    },
+    {
+      "id": "qwen3.7-max",
+      "kind": "chat",
+      "vendor": "Qwen",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-05-21",
+      "retires": null,
+      "context": 1000000,
+      "max_output": 131072,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tool_call": true,
+      "structured_output": "json_schema",
+      "aa_intelligence": 29.9,
+      "aa_captured_at": null,
+      "aa_index_version": "unlabelled in source",
+      "aa_url": "https://artificialanalysis.ai/models/qwen3-7-max",
+      "aa_attribution": "Data: Artificial Analysis (https://artificialanalysis.ai/)",
+      "last_verified": "2026-07-17"
+    },
+    {
+      "id": "qwen3.7-plus",
+      "kind": "chat",
+      "vendor": "Qwen",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-06-02",
+      "retires": null,
+      "context": 1000000,
+      "max_output": 131072,
+      "input_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tool_call": true,
+      "structured_output": "json_schema",
+      "aa_intelligence": 25.8,
+      "aa_captured_at": null,
+      "aa_index_version": "unlabelled in source",
+      "aa_url": "https://artificialanalysis.ai/models/qwen3-7-plus",
+      "aa_attribution": "Data: Artificial Analysis (https://artificialanalysis.ai/)",
+      "last_verified": "2026-08-14"
+    },
+    {
+      "id": "qwen3.6-plus",
+      "kind": "chat",
+      "vendor": "Qwen",
+      "status": "active",
+      "tiers": [
+        "team"
+      ],
+      "released": "2026-04-02",
+      "retires": null,
+      "context": 1000000,
+      "max_output": 65536,
+      "input_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tool_call": true,
+      "structured_output": "json_schema",
+      "aa_intelligence": 27.0,
+      "aa_captured_at": null,
+      "aa_index_version": "unlabelled in source",
+      "aa_url": "https://artificialanalysis.ai/models/qwen3-6-plus",
+      "aa_attribution": "Data: Artificial Analysis (https://artificialanalysis.ai/)",
+      "last_verified": "2026-07-24"
+    },
+    {
+      "id": "qwen3.6-flash",
+      "kind": "chat",
+      "vendor": "Qwen",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-04-27",
+      "retires": null,
+      "context": 1000000,
+      "max_output": 65536,
+      "input_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tool_call": true,
+      "structured_output": "json_schema",
+      "aa_intelligence": 18.8,
+      "aa_captured_at": null,
+      "aa_index_version": "unlabelled in source",
+      "aa_url": "https://artificialanalysis.ai/models/qwen3-6-35b-a3b",
+      "aa_attribution": "Data: Artificial Analysis (https://artificialanalysis.ai/)",
+      "last_verified": "2026-07-24"
+    },
+    {
+      "id": "deepseek-v4-pro",
+      "kind": "chat",
+      "vendor": "DeepSeek",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-04-24",
+      "retires": null,
+      "context": 1000000,
+      "max_output": 393216,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tool_call": true,
+      "structured_output": "json_schema",
+      "aa_intelligence": 36.3,
+      "aa_captured_at": null,
+      "aa_index_version": "unlabelled in source",
+      "aa_url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+      "aa_attribution": "Data: Artificial Analysis (https://artificialanalysis.ai/)",
+      "last_verified": "2026-08-14"
+    },
+    {
+      "id": "deepseek-v4-pro-0813",
+      "kind": "chat",
+      "vendor": "DeepSeek",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-08-13",
+      "retires": null,
+      "context": 1000000,
+      "max_output": 393216,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tool_call": true,
+      "structured_output": "json_schema",
+      "aa_intelligence": 36.3,
+      "aa_captured_at": null,
+      "aa_index_version": "unlabelled in source",
+      "aa_url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+      "aa_attribution": "Data: Artificial Analysis (https://artificialanalysis.ai/)",
+      "last_verified": "2026-08-18"
+    },
+    {
+      "id": "deepseek-v4-flash-0731",
+      "kind": "chat",
+      "vendor": "DeepSeek",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-08-01",
+      "retires": null,
+      "context": 1000000,
+      "max_output": 393216,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tool_call": true,
+      "structured_output": "json_schema",
+      "aa_intelligence": 34.5,
+      "aa_captured_at": null,
+      "aa_index_version": "unlabelled in source",
+      "aa_url": "https://artificialanalysis.ai/models/deepseek-v4-flash",
+      "aa_attribution": "Data: Artificial Analysis (https://artificialanalysis.ai/)",
+      "last_verified": "2026-08-14"
+    },
+    {
+      "id": "deepseek-v4.1-flash",
+      "kind": "chat",
+      "vendor": "DeepSeek",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-09-10",
+      "retires": null,
+      "context": 1000000,
+      "max_output": null,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tool_call": true,
+      "structured_output": "json_object",
+      "aa_intelligence": 39.5,
+      "aa_captured_at": null,
+      "aa_index_version": "unlabelled in source",
+      "aa_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+      "aa_attribution": "Data: Artificial Analysis (https://artificialanalysis.ai/)",
+      "last_verified": "2026-09-15"
+    },
+    {
+      "id": "deepseek-v4.1-flash-1017",
+      "kind": "chat",
+      "vendor": "DeepSeek",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-10-17",
+      "retires": null,
+      "context": 1000000,
+      "max_output": 393216,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tool_call": true,
+      "structured_output": false,
+      "aa_intelligence": 45.1,
+      "aa_captured_at": "2026-10-20",
+      "aa_index_version": "unlabelled in source",
+      "aa_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
+      "aa_attribution": "Data: Artificial Analysis (https://artificialanalysis.ai/)",
+      "last_verified": "2026-10-20"
+    },
+    {
+      "id": "deepseek-v4.1-flash-1214",
+      "kind": "chat",
+      "vendor": "DeepSeek",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-12-15",
+      "retires": null,
+      "context": 1000000,
+      "max_output": 393216,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tool_call": true,
+      "structured_output": "json_schema",
+      "aa_intelligence": 40.6,
+      "aa_captured_at": "2026-12-16",
+      "aa_index_version": "v5.0.2",
+      "aa_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+      "aa_attribution": "Data: Artificial Analysis (https://artificialanalysis.ai/)",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "kimi-k2.7-code",
+      "kind": "chat",
+      "vendor": "Moonshot",
+      "status": "active",
+      "tiers": [
+        "team"
+      ],
+      "released": "2026-06-12",
+      "retires": null,
+      "context": 262144,
+      "max_output": 262144,
+      "input_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tool_call": true,
+      "structured_output": "json_schema",
+      "aa_intelligence": 26.3,
+      "aa_captured_at": null,
+      "aa_index_version": "unlabelled in source",
+      "aa_url": "https://artificialanalysis.ai/models/kimi-k2-7-code",
+      "aa_attribution": "Data: Artificial Analysis (https://artificialanalysis.ai/)",
+      "last_verified": "2026-07-24"
+    },
+    {
+      "id": "kimi-k3.1-pro",
+      "kind": "chat",
+      "vendor": "Moonshot",
+      "status": "active",
+      "tiers": [
+        "team"
+      ],
+      "released": "2026-10-23",
+      "retires": null,
+      "context": 1048576,
+      "max_output": 1048576,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tool_call": true,
+      "structured_output": "unverified",
+      "aa_intelligence": 46.6,
+      "aa_captured_at": "2026-12-10",
+      "aa_index_version": "v5.0.2",
+      "aa_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+      "aa_attribution": "Data: Artificial Analysis (https://artificialanalysis.ai/)",
+      "last_verified": "2026-12-10"
+    },
+    {
+      "id": "kimi-k2.6",
+      "kind": "chat",
+      "vendor": "Moonshot",
+      "status": "active",
+      "tiers": [
+        "team"
+      ],
+      "released": "2026-04-21",
+      "retires": null,
+      "context": 262144,
+      "max_output": 262144,
+      "input_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tool_call": true,
+      "structured_output": "json_schema",
+      "aa_intelligence": 27.5,
+      "aa_captured_at": null,
+      "aa_index_version": "unlabelled in source",
+      "aa_url": "https://artificialanalysis.ai/models/kimi-k2-6",
+      "aa_attribution": "Data: Artificial Analysis (https://artificialanalysis.ai/)",
+      "last_verified": "2026-07-24"
+    },
+    {
+      "id": "kimi-k2.5",
+      "kind": "chat",
+      "vendor": "Moonshot",
+      "status": "active",
+      "tiers": [
+        "team"
+      ],
+      "released": "2026-01-01",
+      "retires": null,
+      "context": 262144,
+      "max_output": 98304,
+      "input_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tool_call": true,
+      "structured_output": "json_schema",
+      "aa_intelligence": 23.5,
+      "aa_captured_at": null,
+      "aa_index_version": "unlabelled in source",
+      "aa_url": "https://artificialanalysis.ai/models/kimi-k2-5",
+      "aa_attribution": "Data: Artificial Analysis (https://artificialanalysis.ai/)",
+      "last_verified": "2026-07-17"
+    },
+    {
+      "id": "glm-5.2",
+      "kind": "chat",
+      "vendor": "Zhipu",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-06-13",
+      "retires": null,
+      "context": 1000000,
+      "max_output": 131072,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tool_call": true,
+      "structured_output": "json_schema",
+      "aa_intelligence": 34.0,
+      "aa_captured_at": null,
+      "aa_index_version": "unlabelled in source",
+      "aa_url": "https://artificialanalysis.ai/models/glm-5-2",
+      "aa_attribution": "Data: Artificial Analysis (https://artificialanalysis.ai/)",
+      "last_verified": "2026-07-17"
+    },
+    {
+      "id": "glm-5.3",
+      "kind": "chat",
+      "vendor": "Zhipu",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-08-14",
+      "retires": null,
+      "context": 1000000,
+      "max_output": 131072,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tool_call": true,
+      "structured_output": "json_schema",
+      "aa_intelligence": 44.9,
+      "aa_captured_at": null,
+      "aa_index_version": "unlabelled in source",
+      "aa_url": "https://artificialanalysis.ai/models/glm-5-3",
+      "aa_attribution": "Data: Artificial Analysis (https://artificialanalysis.ai/)",
+      "last_verified": "2026-09-18"
+    },
+    {
+      "id": "glm-5.4",
+      "kind": "chat",
+      "vendor": "Zhipu",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-11-23",
+      "retires": null,
+      "context": 1000000,
+      "max_output": 131072,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tool_call": true,
+      "structured_output": "json_schema",
+      "aa_intelligence": 41.7,
+      "aa_captured_at": "2026-12-05",
+      "aa_index_version": "v5.0.2",
+      "aa_url": "https://artificialanalysis.ai/models/glm-5-4",
+      "aa_attribution": "Data: Artificial Analysis (https://artificialanalysis.ai/)",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "glm-5.1",
+      "kind": "chat",
+      "vendor": "Zhipu",
+      "status": "active",
+      "tiers": [
+        "team"
+      ],
+      "released": "2026-04-07",
+      "retires": null,
+      "context": 202752,
+      "max_output": 128000,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tool_call": true,
+      "structured_output": "json_schema",
+      "aa_intelligence": 26.4,
+      "aa_captured_at": null,
+      "aa_index_version": "unlabelled in source",
+      "aa_url": "https://artificialanalysis.ai/models/glm-5-1",
+      "aa_attribution": "Data: Artificial Analysis (https://artificialanalysis.ai/)",
+      "last_verified": "2026-07-17"
+    },
+    {
+      "id": "glm-5",
+      "kind": "chat",
+      "vendor": "Zhipu",
+      "status": "active",
+      "tiers": [
+        "team"
+      ],
+      "released": "2026-02-12",
+      "retires": null,
+      "context": 202752,
+      "max_output": 16384,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tool_call": true,
+      "structured_output": "json_schema",
+      "aa_intelligence": 27.9,
+      "aa_captured_at": null,
+      "aa_index_version": "unlabelled in source",
+      "aa_url": "https://artificialanalysis.ai/models/glm-5",
+      "aa_attribution": "Data: Artificial Analysis (https://artificialanalysis.ai/)",
+      "last_verified": "2026-07-17"
+    },
+    {
+      "id": "MiniMax-M2.5",
+      "kind": "chat",
+      "vendor": "MiniMax",
+      "status": "active",
+      "tiers": [
+        "team"
+      ],
+      "released": "2026-02-12",
+      "retires": null,
+      "context": 196608,
+      "max_output": 32768,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tool_call": true,
+      "structured_output": "none",
+      "aa_intelligence": 22.8,
+      "aa_captured_at": null,
+      "aa_index_version": "unlabelled in source",
+      "aa_url": "https://artificialanalysis.ai/models/minimax-m2-5",
+      "aa_attribution": "Data: Artificial Analysis (https://artificialanalysis.ai/)",
+      "last_verified": "2026-07-17"
+    },
+    {
+      "id": "qwen-audio-3.0-tts-plus",
+      "kind": "tts",
+      "vendor": "Qwen",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-07-14",
+      "retires": null,
+      "context": null,
+      "max_output": null,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "audio"
+      ],
+      "reasoning": false,
+      "tool_call": false,
+      "structured_output": "none",
+      "aa_intelligence": null,
+      "aa_captured_at": null,
+      "aa_index_version": null,
+      "aa_url": null,
+      "aa_attribution": null,
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "qwen-audio-3.0-realtime-plus",
+      "kind": "realtime",
+      "vendor": "Qwen",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": null,
+      "retires": null,
+      "context": 40960,
+      "max_output": 8192,
+      "input_modalities": [
+        "audio",
+        "text"
+      ],
+      "output_modalities": [
+        "audio",
+        "text"
+      ],
+      "reasoning": false,
+      "tool_call": false,
+      "structured_output": "none",
+      "aa_intelligence": null,
+      "aa_captured_at": null,
+      "aa_index_version": null,
+      "aa_url": null,
+      "aa_attribution": null,
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "qwen-audio-3.0-asr-flash",
+      "kind": "asr",
+      "vendor": "Qwen",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": null,
+      "retires": null,
+      "context": null,
+      "max_output": null,
+      "input_modalities": [
+        "audio"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "reasoning": false,
+      "tool_call": false,
+      "structured_output": "none",
+      "aa_intelligence": null,
+      "aa_captured_at": null,
+      "aa_index_version": null,
+      "aa_url": null,
+      "aa_attribution": null,
+      "last_verified": "2026-09-25"
+    },
+    {
+      "id": "qwen-image-2.0",
+      "kind": "image",
+      "vendor": "Qwen",
+      "status": "active",
+      "tiers": [
+        "team"
+      ],
+      "released": "2026-03-03",
+      "retires": null,
+      "context": null,
+      "max_output": null,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "image"
+      ],
+      "reasoning": false,
+      "tool_call": false,
+      "structured_output": "none",
+      "aa_intelligence": null,
+      "aa_captured_at": null,
+      "aa_index_version": null,
+      "aa_url": null,
+      "aa_attribution": null,
+      "last_verified": "2026-07-20"
+    },
+    {
+      "id": "qwen-image-2.0-pro",
+      "kind": "image",
+      "vendor": "Qwen",
+      "status": "active",
+      "tiers": [
+        "team"
+      ],
+      "released": "2026-03-03",
+      "retires": null,
+      "context": null,
+      "max_output": null,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "image"
+      ],
+      "reasoning": false,
+      "tool_call": false,
+      "structured_output": "none",
+      "aa_intelligence": null,
+      "aa_captured_at": null,
+      "aa_index_version": null,
+      "aa_url": null,
+      "aa_attribution": null,
+      "last_verified": "2026-07-20"
+    },
+    {
+      "id": "wan2.7-image",
+      "kind": "image",
+      "vendor": "Wan",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-05-29",
+      "retires": null,
+      "context": null,
+      "max_output": null,
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "output_modalities": [
+        "image"
+      ],
+      "reasoning": false,
+      "tool_call": false,
+      "structured_output": "none",
+      "aa_intelligence": null,
+      "aa_captured_at": null,
+      "aa_index_version": null,
+      "aa_url": null,
+      "aa_attribution": null,
+      "last_verified": "2026-07-20"
+    },
+    {
+      "id": "wan2.7-image-pro",
+      "kind": "image",
+      "vendor": "Wan",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-05-29",
+      "retires": null,
+      "context": null,
+      "max_output": null,
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "output_modalities": [
+        "image"
+      ],
+      "reasoning": false,
+      "tool_call": false,
+      "structured_output": "none",
+      "aa_intelligence": null,
+      "aa_captured_at": null,
+      "aa_index_version": null,
+      "aa_url": null,
+      "aa_attribution": null,
+      "last_verified": "2026-07-20"
+    },
+    {
+      "id": "qwen-image-3.0-pro",
+      "kind": "image",
+      "vendor": "Qwen",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-08-04",
+      "retires": null,
+      "context": null,
+      "max_output": null,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "image"
+      ],
+      "reasoning": false,
+      "tool_call": false,
+      "structured_output": "none",
+      "aa_intelligence": null,
+      "aa_captured_at": null,
+      "aa_index_version": null,
+      "aa_url": null,
+      "aa_attribution": null,
+      "last_verified": "2026-10-23"
+    },
+    {
+      "id": "happyhorse-1.1-t2v",
+      "kind": "video",
+      "vendor": "HappyHorse",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-07-17",
+      "retires": null,
+      "context": null,
+      "max_output": null,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "video"
+      ],
+      "reasoning": false,
+      "tool_call": false,
+      "structured_output": "none",
+      "aa_intelligence": null,
+      "aa_captured_at": null,
+      "aa_index_version": null,
+      "aa_url": null,
+      "aa_attribution": null,
+      "last_verified": "2026-07-24"
+    },
+    {
+      "id": "happyhorse-1.1-i2v",
+      "kind": "video",
+      "vendor": "HappyHorse",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-07-17",
+      "retires": null,
+      "context": null,
+      "max_output": null,
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "output_modalities": [
+        "video"
+      ],
+      "reasoning": false,
+      "tool_call": false,
+      "structured_output": "none",
+      "aa_intelligence": null,
+      "aa_captured_at": null,
+      "aa_index_version": null,
+      "aa_url": null,
+      "aa_attribution": null,
+      "last_verified": "2026-07-20"
+    },
+    {
+      "id": "happyhorse-1.1-r2v",
+      "kind": "video",
+      "vendor": "HappyHorse",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-07-17",
+      "retires": null,
+      "context": null,
+      "max_output": null,
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "output_modalities": [
+        "video"
+      ],
+      "reasoning": false,
+      "tool_call": false,
+      "structured_output": "none",
+      "aa_intelligence": null,
+      "aa_captured_at": null,
+      "aa_index_version": null,
+      "aa_url": null,
+      "aa_attribution": null,
+      "last_verified": "2026-07-20"
+    },
+    {
+      "id": "decision-model",
+      "kind": "decision",
+      "vendor": "Alibaba",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-11-25",
+      "retires": null,
+      "context": null,
+      "max_output": null,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "reasoning": false,
+      "tool_call": false,
+      "structured_output": "native_json",
+      "aa_intelligence": null,
+      "aa_captured_at": null,
+      "aa_index_version": null,
+      "aa_url": null,
+      "aa_attribution": null,
+      "last_verified": "2026-12-03"
+    },
+    {
+      "id": "auto",
+      "kind": "router",
+      "vendor": "Qwen",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": null,
+      "retires": null,
+      "context": null,
+      "max_output": null,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tool_call": true,
+      "structured_output": "none",
+      "aa_intelligence": null,
+      "aa_captured_at": null,
+      "aa_index_version": null,
+      "aa_url": null,
+      "aa_attribution": null,
+      "last_verified": "2026-09-24"
+    },
+    {
+      "id": "wan3.0-video",
+      "kind": "video",
+      "vendor": "Alibaba",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-08-06",
+      "retires": null,
+      "context": null,
+      "max_output": null,
+      "input_modalities": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output_modalities": [
+        "video"
+      ],
+      "reasoning": false,
+      "tool_call": false,
+      "structured_output": "none",
+      "aa_intelligence": null,
+      "aa_captured_at": null,
+      "aa_index_version": null,
+      "aa_url": null,
+      "aa_attribution": null,
+      "last_verified": "2026-10-15"
+    },
+    {
+      "id": "happywan",
+      "kind": "video",
+      "vendor": "HappyWan",
+      "status": "active",
+      "tiers": [
+        "team",
+        "personal"
+      ],
+      "released": "2026-12-07",
+      "retires": null,
+      "context": null,
+      "max_output": null,
+      "input_modalities": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output_modalities": [
+        "video"
+      ],
+      "reasoning": false,
+      "tool_call": false,
+      "structured_output": "none",
+      "aa_intelligence": null,
+      "aa_captured_at": null,
+      "aa_index_version": null,
+      "aa_url": null,
+      "aa_attribution": null,
+      "last_verified": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+id,kind,vendor,status,tiers,released,retires,context,max_output,input_modalities,output_modalities,reasoning,tool_call,structured_output,aa_intelligence,aa_captured_at,aa_index_version,aa_url,aa_attribution,last_verified
+qwen4-max,chat,Qwen,active,team;personal,2026-11-16,,1000000,131072,text;image;video,text,true,true,json_schema,42.9,2026-11-17,unlabelled in source,https://artificialanalysis.ai/models/qwen4-max,Data: Artificial Analysis (https://artificialanalysis.ai/),2026-11-17
+qwen3.8-max,chat,Qwen,active,team;personal,2026-08-03,,1000000,131072,text;image;video,text,true,true,json_schema,45.4,,unlabelled in source,https://artificialanalysis.ai/models/qwen3-8-max,Data: Artificial Analysis (https://artificialanalysis.ai/),2026-08-05
+qwen3.8-flash,chat,Qwen,active,team;personal,2026-08-26,,1000000,131072,text;image;video,text,true,true,json_schema,,,,,,2026-08-31
+qwen3.7-max,chat,Qwen,active,team;personal,2026-05-21,,1000000,131072,text,text,true,true,json_schema,29.9,,unlabelled in source,https://artificialanalysis.ai/models/qwen3-7-max,Data: Artificial Analysis (https://artificialanalysis.ai/),2026-07-17
+qwen3.7-plus,chat,Qwen,active,team;personal,2026-06-02,,1000000,131072,text;image;video,text,true,true,json_schema,25.8,,unlabelled in source,https://artificialanalysis.ai/models/qwen3-7-plus,Data: Artificial Analysis (https://artificialanalysis.ai/),2026-08-14
+qwen3.6-plus,chat,Qwen,active,team,2026-04-02,,1000000,65536,text;image;video,text,true,true,json_schema,27.0,,unlabelled in source,https://artificialanalysis.ai/models/qwen3-6-plus,Data: Artificial Analysis (https://artificialanalysis.ai/),2026-07-24
+qwen3.6-flash,chat,Qwen,active,team;personal,2026-04-27,,1000000,65536,text;image;video,text,true,true,json_schema,18.8,,unlabelled in source,https://artificialanalysis.ai/models/qwen3-6-35b-a3b,Data: Artificial Analysis (https://artificialanalysis.ai/),2026-07-24
+deepseek-v4-pro,chat,DeepSeek,active,team;personal,2026-04-24,,1000000,393216,text,text,true,true,json_schema,36.3,,unlabelled in source,https://artificialanalysis.ai/models/deepseek-v4-pro,Data: Artificial Analysis (https://artificialanalysis.ai/),2026-08-14
+deepseek-v4-pro-0813,chat,DeepSeek,active,team;personal,2026-08-13,,1000000,393216,text,text,true,true,json_schema,36.3,,unlabelled in source,https://artificialanalysis.ai/models/deepseek-v4-pro,Data: Artificial Analysis (https://artificialanalysis.ai/),2026-08-18
+deepseek-v4-flash-0731,chat,DeepSeek,active,team;personal,2026-08-01,,1000000,393216,text,text,true,true,json_schema,34.5,,unlabelled in source,https://artificialanalysis.ai/models/deepseek-v4-flash,Data: Artificial Analysis (https://artificialanalysis.ai/),2026-08-14
+deepseek-v4.1-flash,chat,DeepSeek,active,team;personal,2026-09-10,,1000000,,text;image,text,true,true,json_object,39.5,,unlabelled in source,https://artificialanalysis.ai/models/deepseek-v4-1-flash,Data: Artificial Analysis (https://artificialanalysis.ai/),2026-09-15
+deepseek-v4.1-flash-1017,chat,DeepSeek,active,team;personal,2026-10-17,,1000000,393216,text;image,text,true,true,false,45.1,2026-10-20,unlabelled in source,https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017,Data: Artificial Analysis (https://artificialanalysis.ai/),2026-10-20
+deepseek-v4.1-flash-1214,chat,DeepSeek,active,team;personal,2026-12-15,,1000000,393216,text;image,text,true,true,json_schema,40.6,2026-12-16,v5.0.2,https://artificialanalysis.ai/models/deepseek-v4-1-flash,Data: Artificial Analysis (https://artificialanalysis.ai/),2026-12-19
+kimi-k2.7-code,chat,Moonshot,active,team,2026-06-12,,262144,262144,text;image;video,text,true,true,json_schema,26.3,,unlabelled in source,https://artificialanalysis.ai/models/kimi-k2-7-code,Data: Artificial Analysis (https://artificialanalysis.ai/),2026-07-24
+kimi-k3.1-pro,chat,Moonshot,active,team,2026-10-23,,1048576,1048576,text;image,text,true,true,unverified,46.6,2026-12-10,v5.0.2,https://artificialanalysis.ai/models/kimi-k3-1-pro,Data: Artificial Analysis (https://artificialanalysis.ai/),2026-12-10
+kimi-k2.6,chat,Moonshot,active,team,2026-04-21,,262144,262144,text;image;video,text,true,true,json_schema,27.5,,unlabelled in source,https://artificialanalysis.ai/models/kimi-k2-6,Data: Artificial Analysis (https://artificialanalysis.ai/),2026-07-24
+kimi-k2.5,chat,Moonshot,active,team,2026-01-01,,262144,98304,text;image;video,text,true,true,json_schema,23.5,,unlabelled in source,https://artificialanalysis.ai/models/kimi-k2-5,Data: Artificial Analysis (https://artificialanalysis.ai/),2026-07-17
+glm-5.2,chat,Zhipu,active,team;personal,2026-06-13,,1000000,131072,text,text,true,true,json_schema,34.0,,unlabelled in source,https://artificialanalysis.ai/models/glm-5-2,Data: Artificial Analysis (https://artificialanalysis.ai/),2026-07-17
+glm-5.3,chat,Zhipu,active,team;personal,2026-08-14,,1000000,131072,text,text,true,true,json_schema,44.9,,unlabelled in source,https://artificialanalysis.ai/models/glm-5-3,Data: Artificial Analysis (https://artificialanalysis.ai/),2026-09-18
+glm-5.4,chat,Zhipu,active,team;personal,2026-11-23,,1000000,131072,text;image,text,true,true,json_schema,41.7,2026-12-05,v5.0.2,https://artificialanalysis.ai/models/glm-5-4,Data: Artificial Analysis (https://artificialanalysis.ai/),2026-12-19
+glm-5.1,chat,Zhipu,active,team,2026-04-07,,202752,128000,text,text,true,true,json_schema,26.4,,unlabelled in source,https://artificialanalysis.ai/models/glm-5-1,Data: Artificial Analysis (https://artificialanalysis.ai/),2026-07-17
+glm-5,chat,Zhipu,active,team,2026-02-12,,202752,16384,text,text,true,true,json_schema,27.9,,unlabelled in source,https://artificialanalysis.ai/models/glm-5,Data: Artificial Analysis (https://artificialanalysis.ai/),2026-07-17
+MiniMax-M2.5,chat,MiniMax,active,team,2026-02-12,,196608,32768,text,text,true,true,none,22.8,,unlabelled in source,https://artificialanalysis.ai/models/minimax-m2-5,Data: Artificial Analysis (https://artificialanalysis.ai/),2026-07-17
+qwen-audio-3.0-tts-plus,tts,Qwen,active,team;personal,2026-07-14,,,,text,audio,false,false,none,,,,,,2026-12-19
+qwen-audio-3.0-realtime-plus,realtime,Qwen,active,team;personal,,,40960,8192,audio;text,audio;text,false,false,none,,,,,,2026-12-19
+qwen-audio-3.0-asr-flash,asr,Qwen,active,team;personal,,,,,audio,text,false,false,none,,,,,,2026-09-25
+qwen-image-2.0,image,Qwen,active,team,2026-03-03,,,,text;image,image,false,false,none,,,,,,2026-07-20
+qwen-image-2.0-pro,image,Qwen,active,team,2026-03-03,,,,text;image,image,false,false,none,,,,,,2026-07-20
+wan2.7-image,image,Wan,active,team;personal,2026-05-29,,,,image;text,image,false,false,none,,,,,,2026-07-20
+wan2.7-image-pro,image,Wan,active,team;personal,2026-05-29,,,,image;text,image,false,false,none,,,,,,2026-07-20
+qwen-image-3.0-pro,image,Qwen,active,team;personal,2026-08-04,,,,text;image,image,false,false,none,,,,,,2026-10-23
+happyhorse-1.1-t2v,video,HappyHorse,active,team;personal,2026-07-17,,,,text,video,false,false,none,,,,,,2026-07-24
+happyhorse-1.1-i2v,video,HappyHorse,active,team;personal,2026-07-17,,,,image;text,video,false,false,none,,,,,,2026-07-20
+happyhorse-1.1-r2v,video,HappyHorse,active,team;personal,2026-07-17,,,,image;text,video,false,false,none,,,,,,2026-07-20
+decision-model,decision,Alibaba,active,team;personal,2026-11-25,,,,text;image,text,false,false,native_json,,,,,,2026-12-03
+auto,router,Qwen,active,team;personal,,,,,text,text,true,true,none,,,,,,2026-09-24
+wan3.0-video,video,Alibaba,active,team;personal,2026-08-06,,,,text;image;audio;video,video,false,false,none,,,,,,2026-10-15
+happywan,video,HappyWan,active,team;personal,2026-12-07,,,,text;image;audio;video,video,false,false,none,,,,,,2026-12-08

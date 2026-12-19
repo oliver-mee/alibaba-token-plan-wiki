@@ -3,9 +3,9 @@
 Team 23 chat, Personal 15 chat (strict subset), 38 active models total.
 Endpoints: Global https://token-plan.maas.qwencloudapi.com/compatible-mode/v1 ; CN https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1
 Anthropic surface: Global https://token-plan.maas.qwencloudapi.com/apps/anthropic ; CN https://token-plan.maas.qianwenaiapi.com/apps/anthropic
-1 credit = 0.01 RMB (measured). Tier not derivable from sk-sp- key. /models listing != entitlement.
+1 credit = 0.01 RMB (measured July 2026). Tier not derivable from sk-sp- key. /models listing != entitlement.
 CN Personal mirrors Global Personal per vendor docs (docs-only, unkeyed in this project).
-Artificial Analysis scores © Artificial Analysis https://artificialanalysis.ai — non-commercial, attribution required, capture date/version per row; see NOTICE.md.
+Data: Artificial Analysis (https://artificialanalysis.ai/). Scores © Artificial Analysis — non-commercial, attribution required, capture date/version per row; logo in assets/artificial-analysis/, see NOTICE.md.
 
 ## Active models
 - qwen4-max | chat | tiers team,personal | vendor Qwen | context 1000000 | max output 131072 | structured_output json_schema | reasoning True | tool_call True | input text,image,video AA intelligence 42.9 (Artificial Analysis, captured 2026-11-17, index version unlabelled in source, https://artificialanalysis.ai/models/qwen4-max)

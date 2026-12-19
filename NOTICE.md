@@ -2,7 +2,22 @@
 
 ## Artificial Analysis
 Intelligence scores (`aa_intelligence`, `aa_evidence`, `aa_url`) are data from
-[Artificial Analysis](https://artificialanalysis.ai), © Artificial Analysis.
+[Artificial Analysis](https://artificialanalysis.ai/), © Artificial Analysis.
+Data: [Artificial Analysis](https://artificialanalysis.ai/)
+
+<p>
+  <a href="https://artificialanalysis.ai/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/artificial-analysis/aa_horizontal_purple_white.svg">
+      <img src="assets/artificial-analysis/aa_horizontal_purple.svg" alt="Artificial Analysis" width="201">
+    </picture>
+  </a>
+</p>
+
+Data: [Artificial Analysis](https://artificialanalysis.ai/)
+
+The logo files in `assets/artificial-analysis/` are unmodified copies from
+Artificial Analysis's brand kit; the MIT licence does not grant rights in them.
 This project is non-commercial. Scores are shown with attribution, capture
 date and index version where recorded; legacy scores without a version label
 are marked unlabelled and are not directly comparable across index versions.
