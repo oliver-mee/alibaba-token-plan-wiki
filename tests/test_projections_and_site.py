@@ -78,13 +78,22 @@ class SiteTest(unittest.TestCase):
     def test_aa_v51_chart_scores(self):
         for marker in ("AA Intelligence Index v5.1",
                        "captured 19 December 2026",
-                       '{model_id:"deepseek-v4.1-flash-1214", x:175, y:38, '
-                       'pareto:true,  effort:"max"',
-                       '{model_id:"kimi-k3.1-pro", x:2675, y:43, '
-                       'pareto:true,  effort:"unspecified"',
-                       "217.1 points per 1,000",
-                       "no AA Intelligence"):
+                       '{model_id:"deepseek-v4.1-flash-1214", x:10.83, y:38, '
+                       'pareto:true, effort:"max"',
+                       '{model_id:"kimi-k3.1-pro", x:254.62, y:43, '
+                       'pareto:true, effort:"none"',
+                       "3,508.8 points per 1,000",
+                       "no AA Intelligence Index v5.1 score",
+                       'id="cache"', 'id="legacy"',
+                       "99% input / 1% output", "95% of input cache-hit",
+                       "legacy, version not recorded",
+                       "excluded from Pareto"):
             self.assertIn(marker, self.html)
+
+    def test_backend_terms_not_in_headline_chips(self):
+        self.assertEqual(self.html.count("Not for backends"), 1)
+        self.assertGreater(self.html.index("Not for backends"),
+                           self.html.index('id="tbody"'))
 
     def test_no_undated_july_current_claims(self):
         self.assertNotIn("capture of 16 December 2026\n      (index v5.0.2",
