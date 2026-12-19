@@ -1887,10 +1887,7 @@
         "reasoning": true,
         "tool_call": true,
         "attachment": true,
-        "structured_output": {
-          "state": "unverified",
-          "reason": "Both cards advertise \u7ed3\u6784\u5316\u8f93\u51fa / Structured Output, but no approved gateway probe exists for this id. Family evidence is NOT inherited: the bare id accepted response_format json_object and rejected strict json_schema with 400 (2026-09-15), and the 1017 build rejected strict json_schema (2026-10-20). Level unmeasured here."
-        },
+        "structured_output": "json_schema",
         "tool_choice_documented": {
           "state": "documented",
           "values": [
@@ -1909,7 +1906,7 @@
         },
         "logprobs": {
           "state": "unverified",
-          "reason": "No approved probe; the bare id rejected logprobs with 400 (2026-09-15), which is not inherited."
+          "reason": "2026-12-19 probe: logprobs request returned HTTP 500 RuntimeError invalid/nonfinite raw engine logprobs; not a clean rejection, level unmeasured."
         },
         "vision_tool_result": {
           "state": "unverified",
@@ -1922,7 +1919,8 @@
         "max_tokens_range_validated": {
           "state": "unverified",
           "reason": "384K is card-published, not gateway-validated, and the bare id accepted 393,217 without error, so this family does not range-check max_tokens."
-        }
+        },
+        "structured_output_note": "Gateway-probed 2026-12-19 (Global Personal): strict json_schema accepted, returned {\"status\":\"ok\"}. Unlike bare id/1017 build which rejected it."
       },
       "endpoint": "/compatible-mode/v1/chat/completions",
       "aa_intelligence": 40.6424255197576,
@@ -2002,10 +2000,7 @@
       },
       "thinking": {
         "mode": "hybrid",
-        "can_disable": {
-          "state": "unverified",
-          "reason": "The reference states the DeepSeek-V4 series enables thinking by default and points to the Model List for per-model defaults. enable_thinking:false was measured on the bare id (2026-09-15) and the 1017 build (2026-10-20), not on this build."
-        },
+        "can_disable": true,
         "default": true,
         "returned_field": "reasoning_content",
         "returned_field_scope": "Vendor-documented OpenAI-compatible field; the Anthropic surface uses a thinking block, unprobed here.",
@@ -2028,7 +2023,8 @@
         "mutually_exclusive": {
           "state": "unverified",
           "reason": "The reference's 'ignores thinking_budget' carve-out names only the bare deepseek-v4.1-flash id, so it is not inherited; combined effort + budget was not tested on this build."
-        }
+        },
+        "gateway_note": "Probed 2026-12-19: enable_thinking:false accepted (200), reasoning_effort low accepted, tool_call OK, /responses OK, vision tool-result described (red) but vision user-message accepted without description, prompt_cache_key accepted with cached_tokens telemetry, output_ceiling probe: huge max_tokens accepted with no validation error (ceiling not gateway-validated). Gateway reasoning_effort enum in error: none/minimal/low/medium/high/xhigh/max/ultra (broader than documented low/high/max)."
       },
       "card": {
         "en": "https://www.qwencloud.com/models/deepseek-v4.1-flash-1214",
@@ -2866,16 +2862,10 @@
         "reasoning": true,
         "tool_call": true,
         "attachment": true,
-        "structured_output": {
-          "state": "unverified",
-          "reason": "Card and Z.ai docs list structured output/JSON, but no approved gateway json_schema probe exists for this id; level (json_object vs json_schema) unmeasured."
-        },
+        "structured_output": "json_schema",
         "responses_api": true,
-        "responses_api_note": "Documented: the card's API reference shows a Responses API sample for this exact id, and Zhipu's changelog names OpenAI Chat Completion / Response support (accessed 2026-12-05). Not probed on the gateway.",
-        "logprobs": {
-          "state": "unverified",
-          "reason": "No approved gateway probe for this id."
-        },
+        "responses_api_note": "Gateway-probed 2026-12-19: /responses 200, output present (supersedes documented-only note).",
+        "logprobs": true,
         "vision_tool_result": {
           "state": "unverified",
           "reason": "Image input is card-documented; image inside a tool result is unprobed."
@@ -2887,7 +2877,8 @@
         "max_tokens_range_validated": {
           "state": "unverified",
           "reason": "Output ceiling is card-published, not gateway-validated."
-        }
+        },
+        "structured_output_note": "Gateway-probed 2026-12-19 (Global Personal): strict json_schema accepted, returned {\"status\": \"ok\"}."
       },
       "endpoint": "/compatible-mode/v1/chat/completions",
       "aa_intelligence": 41.6819477980116,
@@ -2942,11 +2933,15 @@
         "default": true,
         "returned_field": "reasoning_content",
         "returned_field_scope": "Vendor describes OpenAI-compatible reasoning_content; Anthropic surface uses a thinking block (documented, unprobed here).",
-        "mode_note": "Z.ai guide (accessed 2026-12-05) publishes 'thinking.type only supports enabled' and Zhipu's changelog says the remaining protocol matches GLM-5.3 (always-on). The platform OpenAI-chat reference has NO glm-5.4 entry yet. Do not treat as gateway-measured.",
+        "mode_note": "Gateway-probed 2026-12-19: enable_thinking:false rejected 400 (restricted to True) \u2014 always-on confirmed on gateway, not just Z.ai docs. reasoning_effort low accepted; gateway enum low/high/max; output ceiling validated 131072.",
         "reasoning_effort": {
-          "unpublished": true,
-          "lab_claim": "Z.ai recommends reasoning_effort: max for this model.",
-          "note": "The QwenCloud OpenAI-chat reference (accessed 2026-12-05) lists effort ladders for glm-5.2/5.1/5 and glm-5.3 but names no glm-5.4 row, so the platform's accepted values and default are unpublished. The glm-5.3 ladder (low/high/max) is NOT assumed here."
+          "documented": [
+            "low",
+            "high",
+            "max"
+          ],
+          "gateway_measured": "2026-12-19",
+          "note": "Enum from gateway validation error 2026-12-19; previously unpublished in platform reference."
         },
         "budget_max": 131072,
         "budget_max_note": "Card max reasoning chain 128K (2026-12-05); published value, not a gateway-validated ceiling.",
@@ -3360,7 +3355,7 @@
         "structured_output": "none",
         "responses_api": false,
         "logprobs": false,
-        "note": "documented/unprobed (2026-08-13): describes the OpenAI-compatible surface, where this model is NOT servable at all  -  every flag is false by construction. The DashScope realtime surface has its own contract, unprobed under the spend gate.",
+        "note": "Re-probed 2026-12-19 (Global Personal, WS /api-ws/v1/inference, voice longxiaochun, text Hi.): handshake 101, task-started, then task-failed Engine error 411 TTS speak operation failed, 0 audio bytes \u2014 same defect as 2026-08-14, still not runnable end to end.",
         "task_runs_on_gateway": false
       },
       "endpoint": "wss://token-plan.<region>.maas.qwencloudapi.com/api-ws/v1/inference (Global) and wss://token-plan.<region>.maas.qianwenaiapi.com/api-ws/v1/inference (CN) per the 2026-09-23 doc sweep (formerly token-plan.ap-southeast-1/cn-beijing.maas.aliyuncs.com; DashScope WebSocket handshake verified live on the OLD hosts 2026-08-14, auth enforced). set dashscope.base_websocket_api_url per the vendor's Token Plan multimodal page. Handshake on the new hosts NOT yet probed.",
@@ -3444,8 +3439,8 @@
         "structured_output": "none",
         "responses_api": false,
         "logprobs": false,
-        "note": "documented/unprobed (2026-08-13): describes the OpenAI-compatible surface, where this model is NOT servable at all  -  every flag is false by construction. The DashScope realtime surface has its own contract, unprobed under the spend gate.",
-        "task_runs_on_gateway": false
+        "note": "Probed 2026-12-19 (Global Personal, WS /api-ws/v1/realtime, voice longanqian, text Hi.): full session completed, audio+transcript reply, 115200 bytes PCM (~2.4s), usage 366 tokens. Runnable end to end on DashScope realtime surface; OpenAI-compatible surface still not servable.",
+        "task_runs_on_gateway": true
       },
       "endpoint": "wss://token-plan.<region>.maas.aliyuncs.com/api-ws/v1/realtime (route handshakes 101, auth enforced; generic /inference path rejects this id with \"url error\" - it is NOT an inference-path model). 2026-09-23 doc sweep shows the realtime API page now publishing wss://maas.qwencloudapi.com/api-ws/v1/realtime (no token-plan subdomain; formerly dashscope-intl.aliyuncs.com). RESOLVED 2026-09-24 (handshake only, zero spend): the Token Plan key handshakes 101 on wss://token-plan.maas.qwencloudapi.com (Global) and wss://token-plan.maas.qianwenaiapi.com (CN) for /api-ws/v1/realtime, /realtime-inference and /inference, bad-key control 401 on each. The vendor-published bare hosts wss://maas.qwencloudapi.com and wss://maas.qianwenaiapi.com REJECT the Token Plan key (401 InvalidApiKey) on all three paths - that page documents the pay-as-you-go product, not Token Plan. Old token-plan.<region>.maas.aliyuncs.com hosts still 101 (positive control); public dashscope hosts 401 (negative control). The realtime routes now reply to a model-less connect with 'Required parameter \"model\" missing from request.' - the route answers, but a 101 still proves route + auth gate only, not runnability. Vendor Realtime API overview (accessed 2026-09-09) lists Token Plan: Supported for WebSocket/AOQ/WebRTC on this model. Runnability still unproven at task level. RUNNABLE 2026-09-25: a real session on wss://token-plan.maas.qwencloudapi.com/api-ws/v1/realtime?model=qwen-audio-3.0-realtime-plus completed end to end (audio + transcript returned). The model MUST be passed as the ?model= query param.",
       "status_note": {
