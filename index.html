@@ -79,6 +79,17 @@
   .sw{width:10px;height:10px;border-radius:50%;flex:none}
   .unplotted{font-size:13px;color:var(--muted);margin:12px 2px 0}
   .unplotted b{color:var(--ink)}
+  .live{font-weight:700;color:var(--warn)}
+  .live.on{color:#137a4a}
+  .seat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin-top:12px}
+  .seat-grid .stat{border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:var(--bg)}
+  .seat-grid .k{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .seat-grid .v{font-size:19px;font-weight:750;margin-top:3px;font-variant-numeric:tabular-nums}
+  .seat-grid .d{font-size:11.5px;color:var(--muted)}
+  .calc-ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .calc-ctl .field{display:flex;flex-direction:column;gap:5px;flex:1 1 200px;min-width:0}
+  .calc-ctl label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .calc-ctl select{font:inherit;font-size:14px;min-height:42px;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}
 
   /* table */
   .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:22px 0 8px}
@@ -198,6 +209,10 @@
           <input type="range" id="mix" min="50" max="100" step="1" value="99"></label>
         <label for="cache">Cache hit <span id="cacheval">95% of input</span>
           <input type="range" id="cache" min="0" max="100" step="1" value="95"></label>
+        <label for="pricing">Pricing
+          <select id="pricing"><option value="standard">Standard</option>
+          <option value="promo">Off-peak / promo</option></select></label>
+        <span class="live" id="promo-live" aria-live="polite"></span>
         <label for="legacy"><input type="checkbox" id="legacy"> Legacy scores</label>
         <label for="frontier-only"><input type="checkbox" id="frontier-only"> Frontier only</label>
       </div>
@@ -212,7 +227,18 @@
       rescaled, not comparable with v5.1, and never enter the Pareto line.</p>
   </section>
 
-  <div class="toolbar" role="search" aria-label="Filter and sort models">
+  <section class="card" aria-labelledby="seat-h" style="margin-top:18px">
+    <h2 id="seat-h">Seat economics</h2>
+    <p class="sub">Tasks are <b>AA-task equivalents</b> (heavy Intelligence Index eval tasks, not chat turns),
+      at the chart pricing mode above. PAYG value at measured 727 credits/USD.</p>
+    <div class="calc-ctl">
+      <div class="field"><label for="seat">Seat / tier</label><select id="seat"></select></div>
+      <div class="field"><label for="seat-model">Model (scored)</label><select id="seat-model"></select></div>
+    </div>
+    <div class="seat-grid" id="seat-out" aria-live="polite"></div>
+  </section>
+
+  <div class="toolbar" role="search"  aria-label="Filter and sort models">
     <div class="field grow"><label for="price-search">Search</label>
       <input type="search" id="price-search" placeholder="Model or vendor" autocomplete="off"></div>
     <div class="field"><label for="price-tier">Tier</label>
@@ -290,7 +316,7 @@
           <li><b>Qwen night, Personal only:</b> 60% off Credits 22:00–08:00 UTC+8 on
             <code>qwen3.8-max</code> / <code>qwen3.8-flash</code>.</li>
           <li>Vendor-documented, not re-measured, and they expire without notice — so they're
-            marked in the table, never baked into the rates. Plan on standard; treat the
+            marked in the table and shown as ghost points via the chart Pricing toggle (Off-peak / promo), never baked into standard rates. Plan on standard; treat the
             discount as a bonus.</li>
           <li>Why not infer from console badges: in July 2026 the plan honoured
             <code>qwen3.7-max</code>'s 50% card discount and ignored
@@ -454,6 +480,20 @@ const PROMO = {
   "deepseek-v4.1-flash-1017":"50% off Credits off-peak",
   "deepseek-v4.1-flash-1214":"50% off Credits off-peak"
 };
+const PROMO_RULES = {
+  "deepseek-v4-pro-0813":{factor:.5,label:"50% off-peak"},
+  "deepseek-v4-flash-0731":{factor:.5,label:"50% off-peak"},
+  "deepseek-v4.1-flash":{factor:.5,label:"50% off-peak"},
+  "deepseek-v4.1-flash-1017":{factor:.5,label:"50% off-peak"},
+  "deepseek-v4.1-flash-1214":{factor:.5,label:"50% off-peak"},
+  "qwen3.8-max":{factor:.4,label:"60% off night, Personal only",legacyOnly:true},
+  "qwen3.8-flash":{factor:.4,label:"60% off night, Personal only",legacyOnly:true}
+};
+const SEATS = [
+  ["Personal Lite",6,20000],["Personal Essential",10,45000],
+  ["Personal Standard",18,80000],["Personal Pro",43,200000],
+  ["Team Standard",20,25000],["Team Pro",75,100000],["Team Max",180,250000]
+];
 const VC = {Qwen:"#7a5cf0",DeepSeek:"#2f7fd4",Moonshot:"#18916b",Zhipu:"#cf7a26",MiniMax:"#ab4f5c"};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -463,7 +503,7 @@ const fmtK = n => n == null ? "—" : n >= 1e6 ? (n/1e6).toFixed(n % 1e6 ? 2 : 0
 
 let catalogue = new Map(), catalogueMeta = null;
 let points = [], legacyPoints = [], genModels = [];
-let blendIn = 99, cacheHit = 95, frontierOnly = false, showLegacy = false;
+let blendIn = 99, cacheHit = 95, frontierOnly = false, showLegacy = false, pricingMode = "standard";
 let query = "", tierFilter = "", vendorFilter = "", sortBy = "value", scoredOnly = false;
 
 function setFallbackCatalogue(){
@@ -486,7 +526,8 @@ const blended = m => {
   const effectiveIn = (1 - hit) * m.crIn + hit * (m.crCached || 0);
   return (effectiveIn * blendIn + m.crOut * (100 - blendIn)) / 100;
 };
-const pointX = p => p.x; /* credits per AA task, precomputed; blend sliders affect table rate only */
+const promoFactor = p => pricingMode === "promo" && PROMO_RULES[p.model_id] ? PROMO_RULES[p.model_id].factor : 1;
+const pointX = p => p.x * promoFactor(p); /* credits/task; promo mode discounts eligible models */
 
 /* Pareto on the axes drawn, at the current blend. */
 function paretoSet(pts){
@@ -568,6 +609,12 @@ function drawChart(){
     s += `<g class="pt${p.legacy ? " legacy" : ""}" tabindex="0" role="button" data-model="${esc(p.model_id)}" data-effort="${esc(effortOf(p))}" data-legacy="${p.legacy ? "1" : ""}" ` +
       `aria-label="${esc(name)}, ${p.legacy ? esc(p.legacy_label || "legacy") + " intelligence" : "AA v5.1 intelligence"} ${p.y}, ${f0(pointX(p))} credits per task${p.x_estimated ? " (estimated)" : ""}${isFront ? ", on the Pareto frontier" : ""}${p.legacy ? ", not comparable with v5.1 and excluded from Pareto" : ""}. Activate for details.">` +
       `<circle class="halo" cx="${cx}" cy="${cy}" r="15"/>`;
+    if (promoFactor(p) < 1){
+      const gx = X(p.x);
+      s += `<line x1="${gx}" y1="${cy}" x2="${cx+r+2}" y2="${cy}" stroke="${colour}" stroke-width="1.6" stroke-dasharray="4 3" opacity=".7"/>` +
+        `<path d="M${cx+r+2},${cy} l7,-3.5 v7 Z" fill="${colour}" opacity=".7"/>` +
+        `<circle cx="${gx}" cy="${cy}" r="${r}" fill="none" stroke="${colour}" stroke-width="1.6" opacity=".35"/>`;
+    }
     if (p.legacy)
       s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${colour}" stroke-width="1.8" stroke-dasharray="3 2" opacity=".45"/>`;
     else if (shape === null)
@@ -613,7 +660,7 @@ function showTip(p, g, isFront){
   const eff = effortLabel(effortOf(p));
   tip.innerHTML = `<b>${esc(p.model_id)}</b>${eff ? " · " + esc(eff) + " effort" : ""}` +
     `<div class="row"><span>${p.legacy ? esc(p.legacy_label || "Legacy") : "AA v5.1 intelligence"}</span><span>${p.y}</span></div>` +
-    `<div class="row"><span>Blended cr/1M</span><span>${f0(pointX(p))}</span></div>` +
+    `<div class="row"><span>Credits/task${promoFactor(p)<1 ? " ("+esc(PROMO_RULES[p.model_id].label)+")" : ""}</span><span>${f0(pointX(p))}${promoFactor(p)<1 ? " (was "+f0(p.x)+")" : ""}</span></div>` +
     `<div class="row"><span>per 1k cr</span><span>${(p.y/pointX(p)*1000).toFixed(1)}</span></div>` +
     `<div>${p.legacy ? "Legacy layer: not comparable with v5.1, excluded from Pareto" : isFront ? "On the frontier" : "Beaten on cost per task"}${model.vendor ? " · " + esc(model.vendor) : ""} — tap for detail</div>`;
   const gr = g.getBoundingClientRect(), br = box.getBoundingClientRect();
@@ -635,6 +682,7 @@ function drawLegend(pts, front){
     vendors.map(v => `<span><span class="sw" style="background:${VC[v]||"#888"}"></span>${esc(v)}</span>`).join("") +
     efforts.map(e => `<span>${shapeName(e)} ${esc(effortLabel(e) || "no effort suffix")}</span>`).join("") +
     `<span><span class="sw" style="background:var(--aa)"></span>Pareto frontier (${front.size})</span>` +
+    (pricingMode === "promo" ? `<span>◌→● Promo ghost: standard-rate position, arrow to discounted; Pareto recomputed discounted</span>` : "") +
     (showLegacy ? `<span>◌ Legacy score, faded hollow, version labelled in tooltip; excluded from Pareto</span>` : "");
 }
 
@@ -771,7 +819,47 @@ function openDrawer(modelId, effort, chartPoint){
 $("drawer-close").addEventListener("click", () => $("drawer").close());
 $("drawer").addEventListener("click", e => { if (e.target === $("drawer")) $("drawer").close(); });
 
-function render(){ drawChart(); renderTable(); }
+function promoLiveNow(){
+  const now = new Date(Date.now() + 8*3600e3);
+  const day = now.getUTCDay(), h = now.getUTCHours() + now.getUTCMinutes()/60;
+  const deepseek = day === 0 || day === 6 || h < 9 || (h >= 12 && h < 14) || h >= 18;
+  const qwen = h >= 22 || h < 8;
+  return {deepseek, qwen, label: now.toISOString().slice(11,16) + " UTC+8"};
+}
+function updateLive(){
+  const l = promoLiveNow(), el = $("promo-live");
+  const bits = [];
+  if (l.deepseek) bits.push("DeepSeek off-peak LIVE");
+  if (l.qwen) bits.push("Qwen night (Personal) LIVE");
+  el.textContent = (bits.length ? "\u25cf " + bits.join(" \u00b7 ") : "\u25cb No promo window") + " \u00b7 " + l.label;
+  el.classList.toggle("on", bits.length > 0);
+}
+function renderSeat(){
+  const seatSel = $("seat"), modelSel = $("seat-model");
+  if (!seatSel.options.length){
+    seatSel.innerHTML = SEATS.map(([n,price,cr],i) =>
+      `<option value="${i}">${n} \u2014 $${price}/mo \u00b7 ${f0(cr)} credits</option>`).join("");
+    seatSel.value = "4";
+  }
+  const scored = points.filter(p => isFinite(p.y)).sort((a,b) => pointX(a)-pointX(b));
+  const keep = modelSel.value;
+  modelSel.innerHTML = scored.map((p,i) =>
+    `<option value="${i}">${esc(p.model_id)}${effortLabel(effortOf(p)) ? " \u00b7 "+esc(effortLabel(effortOf(p))) : ""} \u2014 intel ${p.y}, ${f0(pointX(p))} cr/task</option>`).join("");
+  if (keep && +keep < scored.length) modelSel.value = keep;
+  const [name, price, credits] = SEATS[+seatSel.value || 0];
+  const p = scored[+modelSel.value || 0]; if (!p) return;
+  const perTask = pointX(p), tasks = credits / perTask;
+  const paygValue = credits / 727, multiple = paygValue / price;
+  const breakEvenTasks = price * 727 / perTask, breakEvenUse = price / paygValue * 100;
+  const stat = (k,v,d) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
+  $("seat-out").innerHTML =
+    stat("AA-task equivalents / month", f0(tasks), esc(p.model_id) + " at " + f0(perTask) + " credits/task" + (promoFactor(p)<1 ? " promo" : "")) +
+    stat("Seat cost / task", "$" + (price/tasks).toFixed(2), name + " $" + price + "/mo") +
+    stat("PAYG value of credits", "$" + f0(paygValue), f0(credits) + " credits \u00f7 727") +
+    stat("Value multiple", multiple.toFixed(2) + "x", "vs pay-as-you-go at list") +
+    stat("Break-even", f0(breakEvenTasks) + " tasks", "use " + breakEvenUse.toFixed(0) + "% of credits to beat PAYG");
+}
+function render(){ drawChart(); renderTable(); renderSeat(); updateLive(); }
 $("mix").addEventListener("input", e => {
   blendIn = +e.target.value;
   $("mixval").textContent = blendIn + "% in / " + (100 - blendIn) + "% out";
@@ -782,6 +870,10 @@ $("cache").addEventListener("input", e => {
   $("cacheval").textContent = cacheHit + "% of input";
   hideTip(); render();
 });
+$("pricing").addEventListener("change", e => { pricingMode = e.target.value; hideTip(); render(); });
+$("seat").addEventListener("change", renderSeat);
+$("seat-model").addEventListener("change", renderSeat);
+setInterval(updateLive, 60000);
 $("legacy").addEventListener("change", e => { showLegacy = e.target.checked; hideTip(); drawChart(); });
 $("frontier-only").addEventListener("change", e => { frontierOnly = e.target.checked; hideTip(); drawChart(); });
 $("price-search").addEventListener("input", e => { query = e.target.value; renderTable(); });
