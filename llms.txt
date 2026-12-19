@@ -17,4 +17,4 @@
 - Same sk-sp- key prefix for Personal and Team; tier is not derivable from the key.
 - /models listing is not proof of inference entitlement.
 - CN Personal mirrors Global Personal per vendor docs; gateway-checked plans are Global Personal, Global Team, CN Team.
-- Data: Artificial Analysis (https://artificialanalysis.ai/). Scores, where shown, are © Artificial Analysis, non-commercial use with attribution; logo in assets/artificial-analysis/, see NOTICE.md. Quote the credit line when reusing figures.
+- Data: Artificial Analysis (https://artificialanalysis.ai/). Scores, where shown, are © Artificial Analysis, published with attribution; logo in assets/artificial-analysis/, see NOTICE.md. Quote the credit line when reusing figures.

@@ -1,12 +1,25 @@
 #!/usr/bin/env python3
 """Single-capture Artificial Analysis refresh for the 23 Token Plan chat models.
 
+Every AA effort variant of each model is captured as its own row/point
+(aa_aliases.json variants[]: -low/-medium/-high/-xhigh/-max/-reasoning/
+-non-reasoning, audited by slug suffix and name-base grouping). Scored
+variants become chart points; unscored variants stay in models[] with
+intelligence_index null + reason. Different builds/distinct models are
+not variants (excluded_aa_rows in the alias table). Each capture is
+audited for undeclared variant candidates, reported in variant_audit
+rather than silently included or dropped. All variants of a model share
+its blended credit rate: effort changes output/thinking token volume,
+not the per-token rate, so variants share x and differ only in y.
+
 Official API only, no scraping: GET https://artificialanalysis.ai/api/v2/
 language/models/free (any valid key; Pro endpoint /language/models with
 --tier pro). Key comes ONLY from env AA_API_KEY, never argv/chat/files.
 MCP alternative for agents: https://mcp.artificialanalysis.ai/mcp (OAuth
-sign-in, or x-api-key for deployed agents) -- this script is the
-reproducible batch path; MCP is interactive and not used for captures.
+sign-in, or x-api-key for deployed agents). An MCP capture (all pages of
+aa_language_models_free, fields-projected) can be fed in with
+--capture-file {intelligence_index_version, data[], captured_at,
+data_origin}; it goes through the same build/audit path as a live fetch.
 
 One capture = all pages fetched in one run, one intelligence_index_version,
 score+evidence written atomically (tmp + os.replace) so a chart never mixes
@@ -17,12 +30,18 @@ measured plan coefficients -- labelled as such in output).
 
 AA no longer publishes a Coding Index (docs: coding/agentic indices are
 always null). coding_per_1k_credits therefore emits null + reason when the
-field is null; it never substitutes another benchmark silently.
+field is null; it never substitutes another benchmark silently. Free rows
+carry no legacy/older-version intelligence field (FreeEvaluations schema,
+checked 2026-12-19: intelligence + coding/agentic + six capability
+indices; the index version is response-level, not per-row), so a null
+intelligence_index is never backfilled from an older index or a
+capability score; non-null capability indices are recorded separately.
 
 Usage:
   AA_API_KEY=... ./aa_refresh.py --out generated/intelligence-vs-credits.json
   ./aa_refresh.py --fixture fixtures/aa_free_page.json --dry-run
-Exit: 0 ok, 2 cannot run (incl. AA_API_KEY absent), 1 unresolved models.
+  ./aa_refresh.py --capture-file /tmp/aa-capture.json
+Exit: 0 ok, 2 cannot run (incl. AA_API_KEY absent), 1 unresolved variants.
 """
 import argparse
 import json
@@ -49,14 +68,58 @@ def default_models_json():
     return str(HERE.parent / "data" / "models.json")
 BASE = "https://artificialanalysis.ai/api/v2/language/models"
 EFFORT_RE = re.compile(r"\(([^)]+)\)\s*$")
+# Parentheticals that are efforts. Anything else (e.g. the 0902 build date
+# in "Qwen3.8 Max (0902)") is not an effort.
+EFFORTS = {"none", "minimal", "low", "medium", "high", "xhigh", "max",
+           "reasoning", "non-reasoning"}
+EFFORT_RANK = {"non-reasoning": 0, "minimal": 1, "low": 2, "medium": 3,
+               "high": 4, "xhigh": 5, "max": 6, "reasoning": 7, "none": 8}
+CAPABILITY_FIELDS = ["finance_and_accounting", "strategy_and_ops", "legal",
+                     "healthcare_and_medical", "engineering", "economics"]
 WORKLOAD = {"input_share": 0.75, "output_share": 0.25,
             "basis": "credits per 1M blended tokens, 3:1 input:output, "
-                     "1 credit = 0.01 RMB, RMB/1M card rates from models.json"}
+                     "1 credit = 0.01 RMB, RMB/1M card rates from models.json",
+            "effort_note": "same blended credit rate for every effort "
+                           "variant of a model: effort changes output/"
+                           "thinking token volume, not the per-token "
+                           "credit rate, so variants share x and differ "
+                           "only in intelligence"}
 
 
 def effort_of(name):
     m = EFFORT_RE.search(name or "")
-    return m.group(1).strip().lower() if m else "unspecified"
+    if not m:
+        return "none"
+    effort = m.group(1).strip().lower()
+    return effort if effort in EFFORTS else "none"
+
+
+def name_base(name):
+    """Name minus trailing parenthetical: effort variants of one build
+    share a base (GLM-5.4 (Max)/(High)/(Low)); different builds usually
+    differ in the base (DeepSeek V4 Pro 0813 vs 0424)."""
+    return EFFORT_RE.sub("", name or "").strip().lower()
+
+
+def variant_candidates(rows, canonical_slug):
+    """Rows that look like effort variants of the canonical row: same
+    name base, or slug = canonical + '-' + an effort token. Callers
+    subtract declared variants and excluded_aa_rows; what remains is an
+    undeclared candidate to audit, never auto-included."""
+    idx = {r["slug"]: r for r in rows}
+    canonical = idx.get(canonical_slug)
+    if canonical is None:
+        return []
+    base = name_base(canonical["name"])
+    out = []
+    for r in rows:
+        if r["slug"] == canonical_slug:
+            continue
+        suffix = r["slug"][len(canonical_slug) + 1:] \
+            if r["slug"].startswith(canonical_slug + "-") else None
+        if name_base(r["name"]) == base or suffix in EFFORTS:
+            out.append(r)
+    return out
 
 
 def fetch_all(key, tier="free"):
@@ -117,70 +180,137 @@ def build(version, rows, aliases, catalogue, captured_at, origin):
     if missing:
         raise Fail(f"alias models absent from catalogue: {sorted(missing)}")
     extra_chat = sorted(set(costs) - alias_ids)  # retired/router on omevps
-    out, unresolved = [], []
+    out, unresolved, undeclared = [], [], []
     for a in aliases["models"]:
-        mid, slug, effort = a["model_id"], a["aa_slug"], a["aa_effort"]
-        row = idx.get(slug) if slug else None
+        mid = a["model_id"]
+        variants = a.get("variants") or [
+            {"aa_slug": a["aa_slug"], "aa_effort": a["aa_effort"]}]
+        declared = {v["aa_slug"] for v in variants}
+        excluded = {x["aa_slug"] for x in a.get("excluded_aa_rows", [])}
+        for cand in variant_candidates(rows, a["aa_slug"]):
+            if cand["slug"] not in declared | excluded:
+                undeclared.append({"model_id": mid, "aa_slug": cand["slug"],
+                                   "aa_name": cand["name"],
+                                   "aa_effort": effort_of(cand["name"])})
         credits = blended_credits(costs.get(mid))
-        if row is None:
-            unresolved.append(mid)
-            out.append({"model_id": mid, "aa_slug": slug, "aa_effort": effort,
-                        "status": "unresolved",
-                        "reason": a["resolution"],
-                        "credits_per_1m_blended": credits,
-                        "attribution": ATTRIBUTION})
-            continue
-        ev = row["evaluations"]
-        require_keys(ev, ["artificial_analysis_intelligence_index"],
-                     f"AA evaluations {slug}")
-        intel = ev["artificial_analysis_intelligence_index"]
-        coding = ev.get("artificial_analysis_coding_index")
-        per = (lambda v: round(v / credits * 1000, 4)
-               if v is not None and credits else None)
-        out.append({
-            "model_id": mid, "status": "resolved",
-            "aa_slug": slug, "aa_effort": effort_of(row["name"]),
-            "aa_id": row["id"], "aa_name": row["name"],
-            "aa_url": f"https://artificialanalysis.ai/models/{slug}",
-            "intelligence_index": intel,
-            "intelligence_index_version": version,
-            "coding_index": coding,
-            "coding_index_note": None if coding is not None else
-                "AA publishes no Coding Index (field null upstream); "
-                "not substituted",
-            "credits_per_1m_blended": credits,
-            "intelligence_per_1k_credits": per(intel),
-            "coding_per_1k_credits": per(coding),
-            "shared_slug": a["shared_slug"],
-            "evidence": {"captured_at": captured_at, "origin": origin,
-                         "source": BASE + "/free",
-                         "index_version": version,
-                         "scope": "AA configuration as named; not proof of "
-                                  "gateway reasoning parity, not a measured "
-                                  "Token Plan charge"},
-            "attribution": ATTRIBUTION})
+        for v in variants:
+            slug = v["aa_slug"]
+            row = idx.get(slug) if slug else None
+            if row is None:
+                unresolved.append({"model_id": mid, "aa_slug": slug,
+                                   "aa_effort": v["aa_effort"]})
+                out.append({"model_id": mid, "aa_slug": slug,
+                            "aa_effort": v["aa_effort"],
+                            "effort": v["aa_effort"],
+                            "status": "unresolved",
+                            "reason": a["resolution"],
+                            "intelligence_index": None,
+                            "intelligence_index_version": version,
+                            "intelligence_index_note":
+                                "declared AA variant slug absent from "
+                                "this capture; no score emitted",
+                            "credits_per_1m_blended": credits,
+                            "pareto": False,
+                            "attribution": ATTRIBUTION})
+                continue
+            ev = row["evaluations"]
+            require_keys(ev, ["artificial_analysis_intelligence_index"],
+                         f"AA evaluations {slug}")
+            intel = ev["artificial_analysis_intelligence_index"]
+            coding = ev.get("artificial_analysis_coding_index")
+            # Capability indices are recorded as evidence only; they are
+            # not the Intelligence Index and never substitute for it.
+            capability = {f: ev[f"artificial_analysis_{f}_index"]
+                          for f in CAPABILITY_FIELDS
+                          if ev.get(f"artificial_analysis_{f}_index")
+                          is not None}
+            per = (lambda val: round(val / credits * 1000, 4)
+                   if val is not None and credits else None)
+            effort = effort_of(row["name"])
+            out.append({
+                "model_id": mid, "status": "resolved",
+                "aa_slug": slug, "aa_effort": effort, "effort": effort,
+                "canonical": slug == a["aa_slug"],
+                "aa_id": row["id"], "aa_name": row["name"],
+                "aa_release_date": row.get("release_date"),
+                "aa_url": f"https://artificialanalysis.ai/models/{slug}",
+                "intelligence_index": intel,
+                "intelligence_index_version": version,
+                "intelligence_index_note": None if intel is not None else
+                    f"no AA Intelligence Index v{version} score published "
+                    "for this row (field null upstream in this capture); "
+                    "free rows carry no legacy/older-version index field, "
+                    "so nothing is substituted -- older-index scores "
+                    "elsewhere are not comparable and are not mixed in",
+                "capability_indices": capability,
+                "coding_index": coding,
+                "coding_index_note": None if coding is not None else
+                    "AA publishes no Coding Index (field null upstream); "
+                    "not substituted",
+                "credits_per_1m_blended": credits,
+                "intelligence_per_1k_credits": per(intel),
+                "coding_per_1k_credits": per(coding),
+                "shared_slug": a["shared_slug"],
+                "evidence": {"captured_at": captured_at, "origin": origin,
+                             "source": BASE + "/free",
+                             "index_version": version,
+                             "scope": "AA configuration as named; not proof "
+                                      "of gateway reasoning parity, not a "
+                                      "measured Token Plan charge"},
+                "attribution": ATTRIBUTION})
+    out.sort(key=lambda r: (r["model_id"],
+                            EFFORT_RANK.get(r["aa_effort"], 9),
+                            r["aa_slug"] or ""))
     scored = [r for r in out if r["status"] == "resolved"
               and r["intelligence_index"] is not None
               and r["credits_per_1m_blended"]]
-    pareto = [r["model_id"] for r in scored if not any(
-        o is not r and o["credits_per_1m_blended"] <= r["credits_per_1m_blended"]
-        and o["intelligence_index"] >= r["intelligence_index"]
-        and (o["credits_per_1m_blended"] < r["credits_per_1m_blended"]
-             or o["intelligence_index"] > r["intelligence_index"])
-        for o in scored)]
+    for r in scored:
+        r["pareto"] = not any(
+            o is not r
+            and o["credits_per_1m_blended"] <= r["credits_per_1m_blended"]
+            and o["intelligence_index"] >= r["intelligence_index"]
+            and (o["credits_per_1m_blended"] < r["credits_per_1m_blended"]
+                 or o["intelligence_index"] > r["intelligence_index"])
+            for o in scored)
+    for r in out:
+        r.setdefault("pareto", False)
+    pareto = sorted({r["model_id"] for r in scored if r["pareto"]})
     return {"attribution": ATTRIBUTION, "data_origin": origin,
             "captured_at": captured_at,
             "intelligence_index_version": version,
             "version_label": f"AA Intelligence Index v{version}",
-            "workload": WORKLOAD, "model_count": len(out),
-            "unresolved": unresolved, "catalogue_extra_chat": extra_chat,
-            "pareto_frontier": sorted(pareto),
+            "legacy_index_note":
+                "AA free rows carry no legacy/older-version intelligence "
+                "field (FreeEvaluations: intelligence, coding/agentic "
+                "always-null, six capability indices; version is "
+                "response-level intelligence_index_version, not per-row, "
+                "schema checked 2026-12-19). Null intelligence_index "
+                "values are therefore left null with a reason, never "
+                "backfilled from an older index version.",
+            "workload": WORKLOAD,
+            "model_count": len(alias_ids), "variant_count": len(out),
+            "scored_variant_count": len(scored),
+            "unscored_variant_count": len(out) - len(scored),
+            "unresolved": unresolved,
+            "variant_audit": {
+                "undeclared_candidates": undeclared,
+                "note": "rows matching a canonical row by name base or "
+                        "effort slug suffix that are neither declared "
+                        "variants nor excluded_aa_rows; audit and declare "
+                        "or exclude them in aa_aliases.json -- they are "
+                        "not included in models[]/chart until declared"},
+            "catalogue_extra_chat": extra_chat,
+            "pareto_frontier": pareto,
             "chart": {"x": "credits_per_1m_blended (log)",
                       "y": "intelligence_index",
                       "points": [{"model_id": r["model_id"],
+                                  "aa_slug": r["aa_slug"],
+                                  "aa_name": r["aa_name"],
+                                  "effort": r["aa_effort"],
+                                  "aa_effort": r["aa_effort"],
                                   "x": r["credits_per_1m_blended"],
                                   "y": r["intelligence_index"],
-                                  "pareto": r["model_id"] in pareto}
+                                  "pareto": r["pareto"]}
                                  for r in scored]},
             "models": out}
 
@@ -198,6 +328,10 @@ def run():
     ap.add_argument("--out", default=str(HERE / "generated" /
                                          "intelligence-vs-credits.json"))
     ap.add_argument("--fixture", help="offline AA page JSON (dry-run)")
+    ap.add_argument("--capture-file",
+                    help="captured AA rows JSON {intelligence_index_version,"
+                         " data[], captured_at, data_origin}, e.g. from "
+                         "the AA MCP aa_language_models_free tool")
     ap.add_argument("--dry-run", action="store_true",
                     help="print, write nothing")
     ap.add_argument("--tier", choices=["free", "pro"], default="free")
@@ -205,18 +339,21 @@ def run():
     args = ap.parse_args()
     aliases = json.loads((HERE / "aa_aliases.json").read_text())
     catalogue = json.loads(Path(args.models_json).read_text())
-    if args.fixture:
-        body = json.loads(Path(args.fixture).read_text())
+    if args.fixture or args.capture_file:
+        body = json.loads(Path(args.fixture or args.capture_file)
+                          .read_text())
         require_keys(body, ["intelligence_index_version", "data"], "fixture")
-        version, rows, origin = (body["intelligence_index_version"],
-                                 body["data"], "fixture (not live AA data)")
+        version, rows = body["intelligence_index_version"], body["data"]
+        origin = (body.get("data_origin", "live AA API via capture file")
+                  if args.capture_file else "fixture (not live AA data)")
         captured = body.get("captured_at", "fixture")
     else:
         key = os.environ.get("AA_API_KEY")
         if not key:
             raise Fail("AA_API_KEY absent. Set it in the environment from "
                        "1Password (never paste in chat/argv); or use "
-                       "--fixture for a dry run. Nothing fetched/written.")
+                       "--fixture/--capture-file offline. Nothing "
+                       "fetched/written.")
         version, rows = fetch_all(key, args.tier)
         origin = "live AA API"
         captured = datetime.now(timezone.utc).isoformat()
@@ -227,7 +364,12 @@ def run():
         atomic_write(args.out, result)
         emit({"ok": True, "wrote": args.out,
               "version_label": result["version_label"],
+              "model_count": result["model_count"],
+              "variant_count": result["variant_count"],
+              "chart_points": len(result["chart"]["points"]),
               "unresolved": result["unresolved"],
+              "undeclared_candidates":
+                  result["variant_audit"]["undeclared_candidates"],
               "pareto_frontier": result["pareto_frontier"],
               "attribution": ATTRIBUTION})
     return 1 if result["unresolved"] else 0

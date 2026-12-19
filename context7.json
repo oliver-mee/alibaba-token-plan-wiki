@@ -10,7 +10,7 @@
     "Dated model ids (e.g. deepseek-v4.1-flash-1214) need their own card/probe evidence; do not inherit capability or price from the undated alias.",
     "Promotions and discounts are per-model with end dates; check the dated record before quoting a discount as live.",
     "1 Token Plan credit = 0.01 RMB measured; monetary card prices are not themselves measured credits.",
-    "Artificial Analysis scores are © Artificial Analysis (artificialanalysis.ai), non-commercial with attribution; always cite capture date and index version where shown, and note unlabelled legacy scores are not directly comparable.",
+    "Artificial Analysis scores are © Artificial Analysis (artificialanalysis.ai), published with attribution; always cite capture date and index version where shown, and note unlabelled legacy scores are not directly comparable.",
     "Prefer llms-full.txt and data/models.json for current model ids, tiers and limits over dated prose in pricing sheets."
   ]
 }

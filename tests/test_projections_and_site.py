@@ -43,15 +43,24 @@ class SiteTest(unittest.TestCase):
         for marker in ('<!DOCTYPE html>', '<html lang="en">',
                        'name="viewport"', 'name="description"',
                        'class="skip"', '<main', 'for="mix"',
-                       'for="cat-search"', 'for="price-search"',
+                       'for="price-search"', 'for="price-tier"',
                        'for="price-vendor"', 'for="price-sort"',
                        '<caption>', 'scope="col"', 'aria-live="polite"',
-                       ':focus-visible'):
+                       ':focus-visible', 'overflow-x:hidden',
+                       '@media (max-width:640px)'):
             self.assertIn(marker, self.html)
+        # script belongs inside the document, not after </html>
+        self.assertLess(self.html.index("<script>"),
+                        self.html.index("</body>"))
 
-    def test_search_filter_compare_hooks(self):
-        for marker in ('id="cat-kind"', 'id="cat-tier"', 'id="price-scored"',
-                       'id="compare"', "toggleCompare", "renderCat"):
+    def test_search_filter_drawer_hooks(self):
+        for marker in ('id="price-tier"', 'id="price-scored"',
+                       'id="frontier-only"', '<dialog id="drawer"',
+                       "openDrawer", "buildRows", "<details>",
+                       'fetchJSON("data/models.json")',
+                       'fetchJSON("integrations/generated/'
+                       'intelligence-vs-credits.json")',
+                       "FALLBACK_POINTS", "markerPath"):
             self.assertIn(marker, self.html)
 
     def test_aa_attribution_with_logo(self):
@@ -65,6 +74,17 @@ class SiteTest(unittest.TestCase):
                      "aa_horizontal_purple_white.svg"):
             self.assertTrue(
                 (ROOT / "assets/artificial-analysis" / name).exists())
+
+    def test_aa_v51_chart_scores(self):
+        for marker in ("AA Intelligence Index v5.1",
+                       "captured 19 December 2026",
+                       '{model_id:"deepseek-v4.1-flash-1214", x:175, y:38, '
+                       'pareto:true,  effort:"max"',
+                       '{model_id:"kimi-k3.1-pro", x:2675, y:43, '
+                       'pareto:true,  effort:"unspecified"',
+                       "217.1 points per 1,000",
+                       "no AA Intelligence"):
+            self.assertIn(marker, self.html)
 
     def test_no_undated_july_current_claims(self):
         self.assertNotIn("capture of 16 December 2026\n      (index v5.0.2",

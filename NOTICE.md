@@ -18,8 +18,8 @@ Data: [Artificial Analysis](https://artificialanalysis.ai/)
 
 The logo files in `assets/artificial-analysis/` are unmodified copies from
 Artificial Analysis's brand kit; the MIT licence does not grant rights in them.
-This project is non-commercial. Scores are shown with attribution, capture
-date and index version where recorded; legacy scores without a version label
+Scores are public Artificial Analysis data, published here with attribution,
+capture date, index version and effort variant; legacy scores without a version label
 are marked unlabelled and are not directly comparable across index versions.
 The MIT licence in `LICENSE` covers this project's own work and does **not**
 grant rights in Artificial Analysis data. Going forward scores are refreshed
