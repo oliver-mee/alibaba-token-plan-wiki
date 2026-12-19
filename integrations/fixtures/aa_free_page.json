@@ -1,0 +1,392 @@
+{
+  "_fixture": "SYNTHETIC dry-run data. Scores invented for pipeline tests; never publish as AA data.",
+  "tier": "free",
+  "intelligence_index_version": 5.1,
+  "captured_at": "fixture",
+  "pagination": {
+    "page": 1,
+    "page_size": 200,
+    "total_pages": 1,
+    "has_more": false
+  },
+  "data": [
+    {
+      "id": "fixture-0",
+      "name": "qwen4-max",
+      "slug": "qwen4-max",
+      "release_date": null,
+      "model_creator": {
+        "name": "fixture"
+      },
+      "evaluations": {
+        "artificial_analysis_intelligence_index": 20,
+        "artificial_analysis_coding_index": null,
+        "artificial_analysis_agentic_index": null
+      },
+      "pricing": {},
+      "performance": {},
+      "performance_v3": null,
+      "artificial_analysis_intelligence_index_cost": {}
+    },
+    {
+      "id": "fixture-1",
+      "name": "qwen3-8-max",
+      "slug": "qwen3-8-max",
+      "release_date": null,
+      "model_creator": {
+        "name": "fixture"
+      },
+      "evaluations": {
+        "artificial_analysis_intelligence_index": 21,
+        "artificial_analysis_coding_index": null,
+        "artificial_analysis_agentic_index": null
+      },
+      "pricing": {},
+      "performance": {},
+      "performance_v3": null,
+      "artificial_analysis_intelligence_index_cost": {}
+    },
+    {
+      "id": "fixture-3",
+      "name": "qwen3-7-max",
+      "slug": "qwen3-7-max",
+      "release_date": null,
+      "model_creator": {
+        "name": "fixture"
+      },
+      "evaluations": {
+        "artificial_analysis_intelligence_index": 23,
+        "artificial_analysis_coding_index": null,
+        "artificial_analysis_agentic_index": null
+      },
+      "pricing": {},
+      "performance": {},
+      "performance_v3": null,
+      "artificial_analysis_intelligence_index_cost": {}
+    },
+    {
+      "id": "fixture-4",
+      "name": "qwen3-7-plus",
+      "slug": "qwen3-7-plus",
+      "release_date": null,
+      "model_creator": {
+        "name": "fixture"
+      },
+      "evaluations": {
+        "artificial_analysis_intelligence_index": 24,
+        "artificial_analysis_coding_index": null,
+        "artificial_analysis_agentic_index": null
+      },
+      "pricing": {},
+      "performance": {},
+      "performance_v3": null,
+      "artificial_analysis_intelligence_index_cost": {}
+    },
+    {
+      "id": "fixture-5",
+      "name": "qwen3-6-plus",
+      "slug": "qwen3-6-plus",
+      "release_date": null,
+      "model_creator": {
+        "name": "fixture"
+      },
+      "evaluations": {
+        "artificial_analysis_intelligence_index": 25,
+        "artificial_analysis_coding_index": null,
+        "artificial_analysis_agentic_index": null
+      },
+      "pricing": {},
+      "performance": {},
+      "performance_v3": null,
+      "artificial_analysis_intelligence_index_cost": {}
+    },
+    {
+      "id": "fixture-6",
+      "name": "qwen3-6-35b-a3b",
+      "slug": "qwen3-6-35b-a3b",
+      "release_date": null,
+      "model_creator": {
+        "name": "fixture"
+      },
+      "evaluations": {
+        "artificial_analysis_intelligence_index": 26,
+        "artificial_analysis_coding_index": null,
+        "artificial_analysis_agentic_index": null
+      },
+      "pricing": {},
+      "performance": {},
+      "performance_v3": null,
+      "artificial_analysis_intelligence_index_cost": {}
+    },
+    {
+      "id": "fixture-7",
+      "name": "deepseek-v4-pro",
+      "slug": "deepseek-v4-pro",
+      "release_date": null,
+      "model_creator": {
+        "name": "fixture"
+      },
+      "evaluations": {
+        "artificial_analysis_intelligence_index": 27,
+        "artificial_analysis_coding_index": null,
+        "artificial_analysis_agentic_index": null
+      },
+      "pricing": {},
+      "performance": {},
+      "performance_v3": null,
+      "artificial_analysis_intelligence_index_cost": {}
+    },
+    {
+      "id": "fixture-9",
+      "name": "deepseek-v4-flash",
+      "slug": "deepseek-v4-flash",
+      "release_date": null,
+      "model_creator": {
+        "name": "fixture"
+      },
+      "evaluations": {
+        "artificial_analysis_intelligence_index": 29,
+        "artificial_analysis_coding_index": null,
+        "artificial_analysis_agentic_index": null
+      },
+      "pricing": {},
+      "performance": {},
+      "performance_v3": null,
+      "artificial_analysis_intelligence_index_cost": {}
+    },
+    {
+      "id": "fixture-10",
+      "name": "deepseek-v4-1-flash",
+      "slug": "deepseek-v4-1-flash",
+      "release_date": null,
+      "model_creator": {
+        "name": "fixture"
+      },
+      "evaluations": {
+        "artificial_analysis_intelligence_index": 30,
+        "artificial_analysis_coding_index": null,
+        "artificial_analysis_agentic_index": null
+      },
+      "pricing": {},
+      "performance": {},
+      "performance_v3": null,
+      "artificial_analysis_intelligence_index_cost": {}
+    },
+    {
+      "id": "fixture-11",
+      "name": "deepseek-v4-1-flash-1017 (Max)",
+      "slug": "deepseek-v4-1-flash-1017",
+      "release_date": null,
+      "model_creator": {
+        "name": "fixture"
+      },
+      "evaluations": {
+        "artificial_analysis_intelligence_index": 31,
+        "artificial_analysis_coding_index": null,
+        "artificial_analysis_agentic_index": null
+      },
+      "pricing": {},
+      "performance": {},
+      "performance_v3": null,
+      "artificial_analysis_intelligence_index_cost": {}
+    },
+    {
+      "id": "fixture-12",
+      "name": "deepseek-v4-1-flash (Max)",
+      "slug": "deepseek-v4-1-flash",
+      "release_date": null,
+      "model_creator": {
+        "name": "fixture"
+      },
+      "evaluations": {
+        "artificial_analysis_intelligence_index": 32,
+        "artificial_analysis_coding_index": null,
+        "artificial_analysis_agentic_index": null
+      },
+      "pricing": {},
+      "performance": {},
+      "performance_v3": null,
+      "artificial_analysis_intelligence_index_cost": {}
+    },
+    {
+      "id": "fixture-13",
+      "name": "kimi-k2-7-code",
+      "slug": "kimi-k2-7-code",
+      "release_date": null,
+      "model_creator": {
+        "name": "fixture"
+      },
+      "evaluations": {
+        "artificial_analysis_intelligence_index": 33,
+        "artificial_analysis_coding_index": null,
+        "artificial_analysis_agentic_index": null
+      },
+      "pricing": {},
+      "performance": {},
+      "performance_v3": null,
+      "artificial_analysis_intelligence_index_cost": {}
+    },
+    {
+      "id": "fixture-14",
+      "name": "kimi-k3-1-pro",
+      "slug": "kimi-k3-1-pro",
+      "release_date": null,
+      "model_creator": {
+        "name": "fixture"
+      },
+      "evaluations": {
+        "artificial_analysis_intelligence_index": 34,
+        "artificial_analysis_coding_index": null,
+        "artificial_analysis_agentic_index": null
+      },
+      "pricing": {},
+      "performance": {},
+      "performance_v3": null,
+      "artificial_analysis_intelligence_index_cost": {}
+    },
+    {
+      "id": "fixture-15",
+      "name": "kimi-k2-6",
+      "slug": "kimi-k2-6",
+      "release_date": null,
+      "model_creator": {
+        "name": "fixture"
+      },
+      "evaluations": {
+        "artificial_analysis_intelligence_index": 35,
+        "artificial_analysis_coding_index": null,
+        "artificial_analysis_agentic_index": null
+      },
+      "pricing": {},
+      "performance": {},
+      "performance_v3": null,
+      "artificial_analysis_intelligence_index_cost": {}
+    },
+    {
+      "id": "fixture-16",
+      "name": "kimi-k2-5",
+      "slug": "kimi-k2-5",
+      "release_date": null,
+      "model_creator": {
+        "name": "fixture"
+      },
+      "evaluations": {
+        "artificial_analysis_intelligence_index": 36,
+        "artificial_analysis_coding_index": null,
+        "artificial_analysis_agentic_index": null
+      },
+      "pricing": {},
+      "performance": {},
+      "performance_v3": null,
+      "artificial_analysis_intelligence_index_cost": {}
+    },
+    {
+      "id": "fixture-17",
+      "name": "glm-5-2",
+      "slug": "glm-5-2",
+      "release_date": null,
+      "model_creator": {
+        "name": "fixture"
+      },
+      "evaluations": {
+        "artificial_analysis_intelligence_index": 37,
+        "artificial_analysis_coding_index": null,
+        "artificial_analysis_agentic_index": null
+      },
+      "pricing": {},
+      "performance": {},
+      "performance_v3": null,
+      "artificial_analysis_intelligence_index_cost": {}
+    },
+    {
+      "id": "fixture-18",
+      "name": "glm-5-3",
+      "slug": "glm-5-3",
+      "release_date": null,
+      "model_creator": {
+        "name": "fixture"
+      },
+      "evaluations": {
+        "artificial_analysis_intelligence_index": 38,
+        "artificial_analysis_coding_index": null,
+        "artificial_analysis_agentic_index": null
+      },
+      "pricing": {},
+      "performance": {},
+      "performance_v3": null,
+      "artificial_analysis_intelligence_index_cost": {}
+    },
+    {
+      "id": "fixture-19",
+      "name": "glm-5-4 (Max)",
+      "slug": "glm-5-4",
+      "release_date": null,
+      "model_creator": {
+        "name": "fixture"
+      },
+      "evaluations": {
+        "artificial_analysis_intelligence_index": 39,
+        "artificial_analysis_coding_index": null,
+        "artificial_analysis_agentic_index": null
+      },
+      "pricing": {},
+      "performance": {},
+      "performance_v3": null,
+      "artificial_analysis_intelligence_index_cost": {}
+    },
+    {
+      "id": "fixture-20",
+      "name": "glm-5-1",
+      "slug": "glm-5-1",
+      "release_date": null,
+      "model_creator": {
+        "name": "fixture"
+      },
+      "evaluations": {
+        "artificial_analysis_intelligence_index": 40,
+        "artificial_analysis_coding_index": null,
+        "artificial_analysis_agentic_index": null
+      },
+      "pricing": {},
+      "performance": {},
+      "performance_v3": null,
+      "artificial_analysis_intelligence_index_cost": {}
+    },
+    {
+      "id": "fixture-21",
+      "name": "glm-5",
+      "slug": "glm-5",
+      "release_date": null,
+      "model_creator": {
+        "name": "fixture"
+      },
+      "evaluations": {
+        "artificial_analysis_intelligence_index": 41,
+        "artificial_analysis_coding_index": null,
+        "artificial_analysis_agentic_index": null
+      },
+      "pricing": {},
+      "performance": {},
+      "performance_v3": null,
+      "artificial_analysis_intelligence_index_cost": {}
+    },
+    {
+      "id": "fixture-22",
+      "name": "minimax-m2-5",
+      "slug": "minimax-m2-5",
+      "release_date": null,
+      "model_creator": {
+        "name": "fixture"
+      },
+      "evaluations": {
+        "artificial_analysis_intelligence_index": 42,
+        "artificial_analysis_coding_index": null,
+        "artificial_analysis_agentic_index": null
+      },
+      "pricing": {},
+      "performance": {},
+      "performance_v3": null,
+      "artificial_analysis_intelligence_index_cost": {}
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{"_fixture":"synthetic values, live shape from bl 2.25.0 usage token-plan + model list detail 2026-12-19",
+ "auth":{"authenticated":true,"config":"default"},
+ "usage":{"per1MonthPercentage":0.125,"per1MonthResetTime":1798761600000,"hasQuotaData":true},
+ "details":{"qwen3.7-max":{"model":"group-qwen3.7-max","items":[
+   {"model":"qwen3.7-max","features":["cache","function-calling","prefix-completion","web-search"],
+    "prices":[{"type":"input_token","price":"18.736","priceUnit":"per 1M tokens"}]}]}}}
