@@ -21,20 +21,43 @@ purpose: >
   International reference datasheet + the record of capability/limit
   discrepancies against our shipped metadata. Costing moved to the mainland sheet.
 supersedes_note: cost tables below are International rates — NOT what the plan bills.
-status: complete — all 14 chat models captured, all tiers.
+status: July 2026 capture of the then-14 chat models; current-status box below, reviewed 2026-12-19
 pricing_complications:
   - Qwen models use TIERED pricing by input length (<=256k, 256k<input<=1m).
     Tier 2 is 2.4x-4x tier 1. DeepSeek models are flat.
-  - Some models carry LIMITED-TIME discounts (qwen3.7-plus 20% off,
-    qwen3.7-max 50% off) that will expire. Both original and effective
-    rates are recorded per model.
+  - July 2026 LIMITED-TIME discounts (qwen3.7-plus 20% off,
+    qwen3.7-max 50% off) are historical: the qwen3.7-max campaign ended
+    by 2026-09-15 and the qwen3.7-plus campaign's current state is
+    unverified. See the current-status box below.
   - Qwen models expose EXPLICIT cache (creation + read) as well as implicit;
     DeepSeek exposes implicit only. Not a like-for-like cache comparison.
-updated: 2026-07-16
+updated: 2026-12-19 (status review); original capture 2026-07-16
 related: [token-plan-reference.md, global-models.md]
 ---
 
 # Model Studio per-model pricing + specs (INTERNATIONAL)
+
+> ## Current status — reviewed 2026-12-19
+>
+> The capture below is **2026-07-16 historical evidence**, not a current
+> International price list. Since then: `deepseek-v3.2` retired
+> (2026-10-10), bare `deepseek-v4-flash` left the catalogue, the
+> `qwen3.7-max` 50%-off campaign ended by the 2026-09-15 card re-check,
+> and the `qwen3.7-plus` 20%-off card campaign (still shown 2026-09-15,
+> current state unverified) was measured in July 2026 not to reach the
+> credit bill. Eleven current chat models have no July International
+> capture here. EN-twin card figures held in this project, monetary
+> pay-as-you-go prices and **not measured Credits**: `qwen4-max`
+> USD 1.5/4.5 (Singapore) verified 2026-11-17; `qwen3.8-flash`
+> 0.15/0.47 (2026-08-30); `deepseek-v4.1-flash-1017` and
+> `deepseek-v4.1-flash-1214` 0.15/0.6 (2026-10-20 / 2026-12-16);
+> `kimi-k3.1-pro` 2/10 (2026-12-10); `glm-5.3` and `glm-5.4` 1.4/4.4
+> (2026-09-18 / 2026-12-05). For `qwen3.8-max`, `deepseek-v4-pro-0813`,
+> `deepseek-v4-flash-0731` and `deepseek-v4.1-flash` no International
+> figure is held: **no data**, do not infer one from the mainland sheet.
+> Current mainland card rates for all 23 chat models are in
+> `model-studio-pricing-cn.md`.
+
 
 Captured from each model's console details page. The console is the only place
 these values exist: the public `/help/en/model-studio/models` page carries

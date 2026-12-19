@@ -13,9 +13,9 @@ relation_to_token_plan: >
   rates — inference region and billing basis are decoupled.
 approx_constant: ~745 credits per USD (provisional; from input-dominated readings)
 purpose: the costing basis for model-value.html and any credit-burn question
-status: COMPLETE — all 14 chat models captured on the mainland sheet
+status: current 23-model card-rate table reviewed 2026-12-19; July 2026 capture below is historical
 credit_conversion: 1 credit = 0.01 CNY; credits per 1M = CNY price x 100. See credit-rate-experiment.md
-updated: 2026-07-16
+updated: 2026-12-19 (card-rate table); original capture 2026-07-16
 related: [credit-rate-experiment.md, model-studio-pricing.md, token-plan-reference (not published — internal)]
 ---
 
@@ -30,7 +30,55 @@ why the error went unnoticed).
 the metadata discrepancies live in `model-studio-pricing.md` and are not
 re-captured here unless the mainland sheet contradicts them.
 
-## Price summary (USD per 1M tokens)
+
+## Current card-rate table — reviewed 2026-12-19 (23 chat models)
+
+Monetary pay-as-you-go **card prices in RMB per 1M tokens** from the vendor
+marketplace cards (qianwenai.com, EN twin where noted), with the date each
+card was last verified in this project. **These are not measured Token Plan
+Credits.** Under the July 2026 measured conversion (1 credit = 0.01 RMB,
+see `credit-rate-experiment.md`) the implied standard charge would be the
+RMB figure x 100, but that conversion has not been re-measured per model,
+and documented Credits promotions (DeepSeek off-peak, Qwen3.8 night) are
+not included below. Base/list rates are shown; card promotions are noted
+separately and never folded in silently.
+
+| Model | Input | Output | Cache hit | Card verified | Notes |
+|---|---:|---:|---:|---|---|
+| `qwen4-max` | 10 | 30 | 0.5 | 2026-11-17 | EN twin USD 1.5/4.5 Singapore, 1.413/4.24 Beijing+Global. "As low as 50% off" launch claim: no period/scope/mechanics published, not a measured coefficient |
+| `qwen3.8-max` | 12 | 36 | 1.5 | 2026-08-04 | Personal night 60% off Credits 22:00-08:00 UTC+8 (docs, 2026-12-19) |
+| `qwen3.8-flash` | 0.8 | 2.7 | 0.1 | 2026-08-30 | EN twin USD 0.15/0.47. Personal night 60% off Credits as above |
+| `qwen3.7-max` | 12 | 36 | 2.4 | 2026-09-15 re-check | 50%-off card campaign **ended** by 2026-09-15; base rates only. July discounted figures below are historical |
+| `qwen3.7-plus` | 2 | 8 | 0.4 | 2026-09-15 re-check | 20%-off card campaign still shown 2026-09-15 (1.6/6.4/0.32); measured July 2026 **not honoured** in Credits; current state unverified. Tier-2 (>256k) 3x is a July figure, unverified since |
+| `qwen3.6-plus` | 2 | 12 | n/a (explicit 0.2 read) | 2026-08-18 | Tier-2 8/48 is a July figure, unverified since |
+| `qwen3.6-flash` | 1.2 | 7.2 | n/a (explicit 0.12 read) | 2026-08-18 | Tier-2 4.8/28.8 is a July figure, unverified since |
+| `deepseek-v4-pro` | 12 | 24 | 1 | 2026-08-18 | Base id; the -0813 variant has its own lower rate |
+| `deepseek-v4-pro-0813` | 4.5 | 13.5 | 0.45 | 2026-08-18 | Tier-2 band 9/27/0.9 (threshold not in the public record held). 50% off Credits off-peak from 2026-12-18 (docs) |
+| `deepseek-v4-flash-0731` | 1 | 2 | 0.2 | 2026-08-05 | 50% off Credits off-peak as above. Bare `deepseek-v4-flash` is no longer listed |
+| `deepseek-v4.1-flash` | 1 | 4 | 0.1 | 2026-09-15 | 50% off Credits off-peak as above |
+| `deepseek-v4.1-flash-1017` | 1 | 4 | 0.1 | 2026-10-20 | Own card, not inherited. EN twin USD 0.15/0.6. Off-peak as above |
+| `deepseek-v4.1-flash-1214` | 1 | 4 | 0.02 | 2026-12-16 | Own card; cache hit 5x lower than base/1017. EN twin USD 0.15/0.6, cache 0.003. Off-peak as above |
+| `kimi-k2.7-code` | 6.5 | 27 | 1.3 | 2026-08-18 | |
+| `kimi-k3.1-pro` | 13 | 68 | 1.3 | 2026-12-10 | EN twin USD 2/10, cache 0.2 |
+| `kimi-k2.6` | 6.5 | 27 | 1.3 | 2026-08-18 | CN-only card |
+| `kimi-k2.5` | 4 | 21 | 0.8 | 2026-08-18 | CN-only card |
+| `glm-5.2` | 8 | 28 | 2 | 2026-08-18 | |
+| `glm-5.3` | 8 | 28 | 2 | 2026-09-18 | EN twin USD 1.4/4.4/0.28 |
+| `glm-5.4` | 8 | 28 | 2 | 2026-12-05 | EN twin USD 1.4/4.4/0.28 |
+| `glm-5.1` | 6 | 24 | 1.2 | 2026-08-18 | July tiered-at-32k structure superseded/unverified against this single-rate card |
+| `glm-5` | 4 | 18 | 0.8 | 2026-08-18 | CN-only card. July tiered structure superseded/unverified as above |
+| `MiniMax-M2.5` | 2.1 | 8.4 | 0.42 | 2026-08-18 | CN-only card |
+
+Retired and removed from the current table: `deepseek-v3.2` (retired
+2026-10-10) and bare `deepseek-v4-flash` (replaced by dated variants).
+Their July figures below are retained as dated historical evidence only.
+
+Everything below this section is the original 2026-07-16 capture,
+**superseded as a current price list** by the table above. It remains the
+evidence record for the July measurement and for capability/limit
+discrepancies found then.
+
+## July 2026 price summary (USD per 1M tokens) — historical, superseded
 
 Tiered models show tier 1 (`input<=32k`). CN/INTL = the mainland price as a
 fraction of the international one (lower = cheaper on mainland).
