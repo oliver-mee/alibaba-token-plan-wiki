@@ -27,7 +27,7 @@ llms = f"""# Alibaba Token Plan Wiki
 - Same sk-sp- key prefix for Personal and Team; tier is not derivable from the key.
 - /models listing is not proof of inference entitlement.
 - CN Personal mirrors Global Personal per vendor docs; gateway-checked plans are Global Personal, Global Team, CN Team.
-- Data: Artificial Analysis (https://artificialanalysis.ai/). Scores, where shown, are © Artificial Analysis, non-commercial use with attribution; logo in assets/artificial-analysis/, see NOTICE.md. Quote the credit line when reusing figures.
+- Data: Artificial Analysis (https://artificialanalysis.ai/). Scores, where shown, are © Artificial Analysis, published with attribution; logo in assets/artificial-analysis/, see NOTICE.md. Quote the credit line when reusing figures.
 """
 def row(m):
     lim=m.get("limit") or {}; cap=m.get("capabilities") or {}
@@ -45,7 +45,7 @@ full = [f"# Alibaba Token Plan — full catalogue ({d['updated']})","",
  "Anthropic surface: Global https://token-plan.maas.qwencloudapi.com/apps/anthropic ; CN https://token-plan.maas.qianwenaiapi.com/apps/anthropic",
  "1 credit = 0.01 RMB (measured July 2026). Tier not derivable from sk-sp- key. /models listing != entitlement.",
  "CN Personal mirrors Global Personal per vendor docs (docs-only, unkeyed in this project).",
- "Data: Artificial Analysis (https://artificialanalysis.ai/). Scores © Artificial Analysis — non-commercial, attribution required, capture date/version per row; logo in assets/artificial-analysis/, see NOTICE.md.","",
+ "Data: Artificial Analysis (https://artificialanalysis.ai/). Scores © Artificial Analysis — attribution required, capture date/version per row; logo in assets/artificial-analysis/, see NOTICE.md.","",
  "## Active models"] + [row(m) for m in models] + [""]
 (ROOT/"llms.txt").write_text(llms)
 (ROOT/"llms-full.txt").write_text("\n".join(full))

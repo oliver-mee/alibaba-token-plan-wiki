@@ -13,7 +13,7 @@ refresh overwrites the generated file atomically.
   `intelligence_index_version`); `--tier pro` uses `/language/models`.
 - Key only from env `AA_API_KEY`. Absent key = exit 2, nothing written.
 - Join key is `aa_slug` alone (`aa_aliases.json`, 23 chat models): AA slugs are unique per effort variant, canonical slug = highest/default effort, lower efforts suffixed. `aa_effort` records the row's named effort for comparability.
-  `qwen3.8-flash` is unresolved (no recorded AA row) and exits 1.
+  `qwen3.8-flash` maps to candidate slug `qwen3-8-flash-next` (score null on v5.1; identity not proven).
   `deepseek-v4-pro`/`-0813` and `deepseek-v4.1-flash`/`-1214` share slugs.
 - Derived: intelligence and coding per 1k credits at a stated 3:1
   input:output workload, 1 credit = 0.01 RMB, card RMB/1M rates.
@@ -70,10 +70,10 @@ Live-verified 2026-12-19 (omevps, both CLIs authenticated):
 1. AA key: on omevps, inject from 1Password into the environment only,
    e.g. `AA_API_KEY=$(op read 'op://<vault>/<item>/<field>') python3
    integrations/aa_refresh.py`. Never paste the key in chat or argv.
-   Confirm the key's tier covers the free endpoint (any valid key does)
-   and that external publication of AA-derived chart data is within the
-   key's licence (free tier is internal use with attribution;
-   redistribution needs a commercial agreement).
+   AA scores are public on artificialanalysis.ai and via the official
+   API/MCP; publish them with attribution (logo + credit line, capture
+   date, index version, effort variant), per Oliver's direction
+   2026-12-19. Fixture/synthetic scores must never be published as AA data.
 2. QwenCloud: DONE 2026-12-19 — device-flow login, `server_verified:
    true`. The token expires 2026-12-21; confirm renewal/refresh then.
    Re-login if needed: `qwencloud auth login` on omevps.

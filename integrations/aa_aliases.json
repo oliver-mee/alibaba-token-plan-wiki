@@ -1,25 +1,50 @@
 {
   "attribution": "Data provided by Artificial Analysis (https://artificialanalysis.ai/). Attribution required for all use.",
-  "join_rule": "aa_slug alone: AA slugs are unique per effort variant (verified 2026-12-19, 812 free rows, 0 duplicate slugs; lower efforts get suffixed slugs e.g. glm-5-4-low, canonical slug carries highest/default effort e.g. GLM-5.4 (Max)=glm-5-4). aa_effort records the effort named in the AA row for that slug, for comparability only, not part of join. 'none' = AA row name carries no effort suffix.",
+  "join_rule": "aa_slug alone: AA slugs are unique per effort variant (verified 2026-12-19, 812 free rows, 0 duplicate slugs; lower efforts get suffixed slugs e.g. glm-5-4-low, canonical slug carries highest/default effort e.g. GLM-5.4 (Max)=glm-5-4). aa_effort records the effort named in the AA row for that slug, for comparability only, not part of join. 'none' = AA row name carries no effort suffix (a parenthetical build date such as Qwen3.8 Max (0902) is not an effort).",
+  "variant_rule": "variants[] lists EVERY AA effort variant of the same model/build as the canonical aa_slug, audited 2026-12-19 against all 812 free rows by slug suffix (-low/-medium/-high/-xhigh/-max/-reasoning/-non-reasoning) and by name-base grouping (name minus trailing parenthetical). Different builds (0424/0420/0803) and distinct models (GLM-5.3-Flash, GLM-5-Turbo, DeepSeek V4 Flash Vision) are NOT variants; they are recorded in excluded_aa_rows so the refresh audit does not re-add them. aa_refresh.py audits each capture for undeclared candidates and reports them instead of silently including or dropping them.",
   "models": [
     {
       "model_id": "qwen4-max",
       "aa_slug": "qwen4-max",
       "aa_effort": "none",
+      "variants": [
+        {
+          "aa_slug": "qwen4-max",
+          "aa_effort": "none"
+        }
+      ],
       "resolution": "exact-slug",
       "shared_slug": false
     },
     {
       "model_id": "qwen3.8-max",
       "aa_slug": "qwen3-8-max",
-      "aa_effort": "none (0902 build)",
+      "aa_effort": "none",
+      "variants": [
+        {
+          "aa_slug": "qwen3-8-max",
+          "aa_effort": "none"
+        }
+      ],
       "resolution": "aa_url in data/models.json",
-      "shared_slug": false
+      "shared_slug": false,
+      "excluded_aa_rows": [
+        {
+          "aa_slug": "qwen3-8-max-0803",
+          "reason": "older 0803 build, not an effort variant; canonical slug is the 0902 build"
+        }
+      ]
     },
     {
       "model_id": "qwen3.8-flash",
       "aa_slug": "qwen3-8-flash-next",
       "aa_effort": "none",
+      "variants": [
+        {
+          "aa_slug": "qwen3-8-flash-next",
+          "aa_effort": "none"
+        }
+      ],
       "resolution": "candidate identity: AA Qwen3.8-Flash-Next; OpenRouter maps Flash route to Flash-Next weights, Token Plan weights not proven (OpenViking 2026-11-04); AA score N/A on v5 index, 39.8 on earlier index Oct snapshot, not comparable",
       "shared_slug": false,
       "note": "Identity candidate, not proven; score may be null upstream. Distinct from qwen3.6-flash=qwen3.6-35b-a3b MoE resolution (2026-08-18)."
@@ -28,6 +53,12 @@
       "model_id": "qwen3.7-max",
       "aa_slug": "qwen3-7-max",
       "aa_effort": "none",
+      "variants": [
+        {
+          "aa_slug": "qwen3-7-max",
+          "aa_effort": "none"
+        }
+      ],
       "resolution": "aa_url in data/models.json",
       "shared_slug": false
     },
@@ -35,6 +66,12 @@
       "model_id": "qwen3.7-plus",
       "aa_slug": "qwen3-7-plus",
       "aa_effort": "none",
+      "variants": [
+        {
+          "aa_slug": "qwen3-7-plus",
+          "aa_effort": "none"
+        }
+      ],
       "resolution": "aa_url in data/models.json",
       "shared_slug": false
     },
@@ -42,6 +79,12 @@
       "model_id": "qwen3.6-plus",
       "aa_slug": "qwen3-6-plus",
       "aa_effort": "none",
+      "variants": [
+        {
+          "aa_slug": "qwen3-6-plus",
+          "aa_effort": "none"
+        }
+      ],
       "resolution": "aa_url in data/models.json",
       "shared_slug": false
     },
@@ -49,6 +92,16 @@
       "model_id": "qwen3.6-flash",
       "aa_slug": "qwen3-6-35b-a3b",
       "aa_effort": "reasoning",
+      "variants": [
+        {
+          "aa_slug": "qwen3-6-35b-a3b",
+          "aa_effort": "reasoning"
+        },
+        {
+          "aa_slug": "qwen3-6-35b-a3b-non-reasoning",
+          "aa_effort": "non-reasoning"
+        }
+      ],
       "resolution": "aa_url in data/models.json",
       "shared_slug": false
     },
@@ -56,14 +109,56 @@
       "model_id": "deepseek-v4-pro",
       "aa_slug": "deepseek-v4-pro",
       "aa_effort": "max",
+      "variants": [
+        {
+          "aa_slug": "deepseek-v4-pro",
+          "aa_effort": "max"
+        },
+        {
+          "aa_slug": "deepseek-v4-pro-high",
+          "aa_effort": "high"
+        },
+        {
+          "aa_slug": "deepseek-v4-pro-non-reasoning",
+          "aa_effort": "non-reasoning"
+        }
+      ],
       "resolution": "aa_url in data/models.json",
       "shared_slug": true,
-      "note": "Shared slug: distinct Token Plan ids map to one AA row; score is not id-specific."
+      "note": "Shared slug: distinct Token Plan ids map to one AA row; score is not id-specific.",
+      "excluded_aa_rows": [
+        {
+          "aa_slug": "deepseek-v4-pro-0424",
+          "reason": "0424 build (Max); undated id currently aliased to the 0813 build, shared with deepseek-v4-pro-0813 -- pre-existing identity decision, not changed by variant capture"
+        },
+        {
+          "aa_slug": "deepseek-v4-pro-0424-high",
+          "reason": "0424 build (High), see deepseek-v4-pro-0424"
+        },
+        {
+          "aa_slug": "deepseek-v4-pro-0424-non-reasoning",
+          "reason": "0424 build (Non-reasoning), see deepseek-v4-pro-0424"
+        }
+      ]
     },
     {
       "model_id": "deepseek-v4-pro-0813",
       "aa_slug": "deepseek-v4-pro",
       "aa_effort": "max",
+      "variants": [
+        {
+          "aa_slug": "deepseek-v4-pro",
+          "aa_effort": "max"
+        },
+        {
+          "aa_slug": "deepseek-v4-pro-high",
+          "aa_effort": "high"
+        },
+        {
+          "aa_slug": "deepseek-v4-pro-non-reasoning",
+          "aa_effort": "non-reasoning"
+        }
+      ],
       "resolution": "aa_url in data/models.json",
       "shared_slug": true,
       "note": "Shared slug: distinct Token Plan ids map to one AA row; score is not id-specific."
@@ -72,13 +167,47 @@
       "model_id": "deepseek-v4-flash-0731",
       "aa_slug": "deepseek-v4-flash",
       "aa_effort": "max",
+      "variants": [
+        {
+          "aa_slug": "deepseek-v4-flash",
+          "aa_effort": "max"
+        }
+      ],
       "resolution": "aa_url in data/models.json",
-      "shared_slug": false
+      "shared_slug": false,
+      "excluded_aa_rows": [
+        {
+          "aa_slug": "deepseek-v4-flash-0420",
+          "reason": "older 0420 build (Max), not the 0731 build"
+        },
+        {
+          "aa_slug": "deepseek-v4-flash-0420-high",
+          "reason": "older 0420 build (High)"
+        },
+        {
+          "aa_slug": "deepseek-v4-flash-0420-non-reasoning",
+          "reason": "older 0420 build (Non-reasoning)"
+        },
+        {
+          "aa_slug": "deepseek-v4-flash-vision",
+          "reason": "distinct Vision model, not an effort variant"
+        }
+      ]
     },
     {
       "model_id": "deepseek-v4.1-flash",
       "aa_slug": "deepseek-v4-1-flash-0910",
       "aa_effort": "max",
+      "variants": [
+        {
+          "aa_slug": "deepseek-v4-1-flash-0910",
+          "aa_effort": "max"
+        },
+        {
+          "aa_slug": "deepseek-v4-1-flash-non-reasoning",
+          "aa_effort": "non-reasoning"
+        }
+      ],
       "resolution": "AA DeepSeek V4.1 Flash (Max), slug deepseek-v4-1-flash-0910; bare slug deepseek-v4-1-flash is the 1214 build",
       "shared_slug": false
     },
@@ -86,6 +215,20 @@
       "model_id": "deepseek-v4.1-flash-1017",
       "aa_slug": "deepseek-v4-1-flash-1017",
       "aa_effort": "max",
+      "variants": [
+        {
+          "aa_slug": "deepseek-v4-1-flash-1017",
+          "aa_effort": "max"
+        },
+        {
+          "aa_slug": "deepseek-v4-1-flash-1017-high",
+          "aa_effort": "high"
+        },
+        {
+          "aa_slug": "deepseek-v4-1-flash-1017-non-reasoning",
+          "aa_effort": "non-reasoning"
+        }
+      ],
       "resolution": "exact-slug",
       "shared_slug": false
     },
@@ -93,13 +236,35 @@
       "model_id": "deepseek-v4.1-flash-1214",
       "aa_slug": "deepseek-v4-1-flash",
       "aa_effort": "max",
+      "variants": [
+        {
+          "aa_slug": "deepseek-v4-1-flash",
+          "aa_effort": "max"
+        },
+        {
+          "aa_slug": "deepseek-v4-1-flash-1214-high",
+          "aa_effort": "high"
+        }
+      ],
       "resolution": "AA DeepSeek V4.1 Flash 1214 (Max), canonical slug deepseek-v4-1-flash",
-      "shared_slug": false
+      "shared_slug": false,
+      "excluded_aa_rows": [
+        {
+          "aa_slug": "deepseek-v4-1-flash-non-reasoning",
+          "reason": "0910 build non-reasoning row (name has no build date, release_date 2026-09-10); belongs to deepseek-v4.1-flash, not 1214. No 1214 non-reasoning row exists"
+        }
+      ]
     },
     {
       "model_id": "kimi-k2.7-code",
       "aa_slug": "kimi-k2-7-code",
       "aa_effort": "none",
+      "variants": [
+        {
+          "aa_slug": "kimi-k2-7-code",
+          "aa_effort": "none"
+        }
+      ],
       "resolution": "aa_url in data/models.json",
       "shared_slug": false
     },
@@ -107,6 +272,16 @@
       "model_id": "kimi-k3.1-pro",
       "aa_slug": "kimi-k3-1-pro",
       "aa_effort": "none",
+      "variants": [
+        {
+          "aa_slug": "kimi-k3-1-pro",
+          "aa_effort": "none"
+        },
+        {
+          "aa_slug": "kimi-k3-1-pro-high",
+          "aa_effort": "high"
+        }
+      ],
       "resolution": "exact-slug",
       "shared_slug": false
     },
@@ -114,6 +289,16 @@
       "model_id": "kimi-k2.6",
       "aa_slug": "kimi-k2-6",
       "aa_effort": "reasoning",
+      "variants": [
+        {
+          "aa_slug": "kimi-k2-6",
+          "aa_effort": "reasoning"
+        },
+        {
+          "aa_slug": "kimi-k2-6-non-reasoning",
+          "aa_effort": "non-reasoning"
+        }
+      ],
       "resolution": "aa_url in data/models.json",
       "shared_slug": false
     },
@@ -121,6 +306,16 @@
       "model_id": "kimi-k2.5",
       "aa_slug": "kimi-k2-5",
       "aa_effort": "reasoning",
+      "variants": [
+        {
+          "aa_slug": "kimi-k2-5",
+          "aa_effort": "reasoning"
+        },
+        {
+          "aa_slug": "kimi-k2-5-non-reasoning",
+          "aa_effort": "non-reasoning"
+        }
+      ],
       "resolution": "aa_url in data/models.json",
       "shared_slug": false
     },
@@ -128,6 +323,16 @@
       "model_id": "glm-5.2",
       "aa_slug": "glm-5-2",
       "aa_effort": "max",
+      "variants": [
+        {
+          "aa_slug": "glm-5-2",
+          "aa_effort": "max"
+        },
+        {
+          "aa_slug": "glm-5-2-non-reasoning",
+          "aa_effort": "non-reasoning"
+        }
+      ],
       "resolution": "aa_url in data/models.json",
       "shared_slug": false
     },
@@ -135,13 +340,43 @@
       "model_id": "glm-5.3",
       "aa_slug": "glm-5-3",
       "aa_effort": "max",
+      "variants": [
+        {
+          "aa_slug": "glm-5-3",
+          "aa_effort": "max"
+        },
+        {
+          "aa_slug": "glm-5-3-low",
+          "aa_effort": "low"
+        }
+      ],
       "resolution": "aa_url in data/models.json",
-      "shared_slug": false
+      "shared_slug": false,
+      "excluded_aa_rows": [
+        {
+          "aa_slug": "glm-5-3-flash",
+          "reason": "distinct GLM-5.3-Flash model, not an effort variant"
+        }
+      ]
     },
     {
       "model_id": "glm-5.4",
       "aa_slug": "glm-5-4",
       "aa_effort": "max",
+      "variants": [
+        {
+          "aa_slug": "glm-5-4",
+          "aa_effort": "max"
+        },
+        {
+          "aa_slug": "glm-5-4-high",
+          "aa_effort": "high"
+        },
+        {
+          "aa_slug": "glm-5-4-low",
+          "aa_effort": "low"
+        }
+      ],
       "resolution": "exact-slug",
       "shared_slug": false
     },
@@ -149,6 +384,16 @@
       "model_id": "glm-5.1",
       "aa_slug": "glm-5-1",
       "aa_effort": "reasoning",
+      "variants": [
+        {
+          "aa_slug": "glm-5-1",
+          "aa_effort": "reasoning"
+        },
+        {
+          "aa_slug": "glm-5-1-non-reasoning",
+          "aa_effort": "non-reasoning"
+        }
+      ],
       "resolution": "aa_url in data/models.json",
       "shared_slug": false
     },
@@ -156,13 +401,35 @@
       "model_id": "glm-5",
       "aa_slug": "glm-5",
       "aa_effort": "reasoning",
+      "variants": [
+        {
+          "aa_slug": "glm-5",
+          "aa_effort": "reasoning"
+        },
+        {
+          "aa_slug": "glm-5-non-reasoning",
+          "aa_effort": "non-reasoning"
+        }
+      ],
       "resolution": "aa_url in data/models.json",
-      "shared_slug": false
+      "shared_slug": false,
+      "excluded_aa_rows": [
+        {
+          "aa_slug": "glm-5-turbo",
+          "reason": "distinct GLM-5-Turbo model, not an effort variant"
+        }
+      ]
     },
     {
       "model_id": "MiniMax-M2.5",
       "aa_slug": "minimax-m2-5",
       "aa_effort": "none",
+      "variants": [
+        {
+          "aa_slug": "minimax-m2-5",
+          "aa_effort": "none"
+        }
+      ],
       "resolution": "aa_url in data/models.json",
       "shared_slug": false
     }
