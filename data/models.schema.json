@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Token Plan catalogue",
+  "type": "object",
+  "required": [
+    "updated",
+    "models"
+  ],
+  "properties": {
+    "updated": {
+      "type": "string"
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "tiers",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "tiers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string"
+          },
+          "aa_intelligence": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "aa_url": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

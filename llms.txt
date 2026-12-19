@@ -1,0 +1,19 @@
+# Alibaba Token Plan Wiki
+
+> Measured reference for Alibaba Cloud / Qwen Cloud Token Plan: model catalogue, tier entitlements, capability probes and credit pricing. Catalogue updated 2026-12-19; trust data/models.json over prose. Team 23 chat models, Personal 15 (strict subset). 1 credit = 0.01 RMB (measured).
+
+## Docs
+- [Full catalogue for agents](llms-full.txt): every active model id, tier, limits, capabilities
+- [Machine-readable catalogue](data/models.json): canonical JSON
+- [Quickstart](docs/quickstart.md): endpoints, key types, first call
+- [Choosing a model](docs/choosing-a-model.md): tier and capability guidance
+- [Errors and traps](docs/errors.md): listing vs entitlement, tier inference, dated ids
+- [Policy](POLICY.md): subscription and Credit Pack policy
+- [Learnings](LEARNINGS.md): evidence and catalogue hygiene lessons
+- [Context7](https://context7.com/oliver-mee/alibaba-token-plan-wiki): library /oliver-mee/alibaba-token-plan-wiki
+
+## Notes
+- Same sk-sp- key prefix for Personal and Team; tier is not derivable from the key.
+- /models listing is not proof of inference entitlement.
+- CN Personal mirrors Global Personal per vendor docs; gateway-checked plans are Global Personal, Global Team, CN Team.
+- Artificial Analysis scores, where shown, are © Artificial Analysis (https://artificialanalysis.ai), non-commercial use with attribution; see NOTICE.md.
