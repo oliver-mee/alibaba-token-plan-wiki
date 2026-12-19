@@ -29,7 +29,9 @@ TELEMETRY_NOTE = ("telemetry: DO_NOT_TRACK/ALIBABA_CLOUD_CLI_TELEMETRY_DISABLE/"
 
 PII_KEYS = re.compile(
     r"(email|phone|mobile|account_?id|account_?name|member_?id|user_?id|"
-    r"^uid$|org_?id|workspace_?id|seat_?id|instance_?code|session_?ref|"
+    r"^uid$|^id$|aliyun_?id|subscription_?id|commodity_?code|spec_?code|"
+    r"org_?id|workspace_?id|workspace_?name|seat_?id|instance_?code|"
+    r"session_?ref|display_?name|nick_?name|"
     r"access_?token|refresh_?token|security_?token|secret|access_?key|"
     r"api_?key|password|credential|owner|assignee|member_?name|real_?name)",
     re.I)

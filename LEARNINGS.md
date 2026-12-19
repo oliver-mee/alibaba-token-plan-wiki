@@ -29,6 +29,24 @@ probe or a dated observation recorded in [`data/models.json`](data/models.json).
   need their own probe and their own card; never inherit the base model's
   rates or behaviour.
 
+## The subscription catalogue can run ahead of the gateway
+
+- On 2026-12-19 the vendor's own subscription supported-models list
+  (`qwencloud subscription tokenplan list --edition all --include-models`:
+  Individual 29 / Team 39) was exactly the active catalogue plus
+  `qwen4-35b-a3b` in both editions — while the free `GET /models` matrix
+  the same day was unchanged (Team 35 / Personal 25 / CN Team 35) with no
+  `qwen4-35b-a3b` on any keyed plan. A chat model entitled on either
+  edition would list, so the model is watchlisted as
+  subscription-listed-not-on-gateway: no row, no tier claim, no price.
+- The same list correctly omitted exactly the four retired catalogue
+  rows, so it is a real signal — just not an entitlement authority.
+  Promotion still requires a `/models` listing.
+- The two vendor CLIs cross-check quota: `qwencloud` subscription status
+  and `bl usage token-plan` reported the same monthly percentage and
+  reset instant. Seat/member payloads are reduced to counts before
+  anything is recorded; account and subscription ids are never emitted.
+
 ## Promotions are time-sensitive and inconsistently applied
 
 - Advertised discounts are honoured unevenly: one model's 50% off applied to

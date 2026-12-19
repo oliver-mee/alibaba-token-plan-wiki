@@ -107,6 +107,25 @@ class CliTests(unittest.TestCase):
         self.assertNotIn("Fake Person", blob)
         self.assertEqual(summary["seat_count"], 2)
 
+    def test_empty_seats_is_zero_not_schema_error(self):
+        # Live 2026-12-19 shape for an account with no Team seats.
+        s = cli.summarise_seats({"items": [], "filter": {"status": "all"},
+                                 "pagination": {"totalCount": 0}})
+        self.assertEqual(s["seat_count"], 0)
+        self.assertEqual(s["pagination_total"], 0)
+
+    def test_redact_account_and_subscription_ids(self):
+        out = common.redact({"user": {"aliyunId": "1234567890"},
+                             "subscriptionId": "sub-1",
+                             "commodityCode": "c", "specCode": "s",
+                             "scope": {"id": "ws-1", "region": "ap-southeast-1"},
+                             "status": "active", "usedPct": 70.9})
+        blob = json.dumps(out)
+        for leaked in ("1234567890", "sub-1", "ws-1"):
+            self.assertNotIn(leaked, blob)
+        self.assertEqual(out["status"], "active")
+        self.assertEqual(out["usedPct"], 70.9)
+
     def test_redact_keeps_token_counts(self):
         out = common.redact({"max_tokens": 16, "tokenPlan": {"x": 1},
                              "email": "a@b.co", "api_key": "FAKEKEYVALUE"})

@@ -9,10 +9,12 @@ Subcommands (all read-only; --fixture for offline dry-run):
                     listed-but-unpurchased when --purchased is given.
   qwencloud-status  auth status + subscription tokenplan status/seats +
                     usage summary, seat PII redacted to counts only.
-  bailian-cn        bl auth status + bl usage token-plan (CN/domestic) +
-                    bl model list detail per model: features/prices
-                    replacing the camofox console-flag audit. Absent
-                    feature = ABSENT, never NO.
+  bailian-cn        bl auth status + bl usage token-plan (domestic by
+                    default; --console-site international
+                    --console-region ap-southeast-1 for the Global
+                    profile) + bl model list detail per model:
+                    features/prices replacing the camofox console-flag
+                    audit. Absent feature = ABSENT, never NO.
   modelstudio-openapi  read-only RAM prep: prints required policies +
                     ACS3 signing skeleton. No credentials read or sent.
   anthropic-bare    Anthropic Messages bare probe for parity battery.
@@ -113,9 +115,17 @@ def cmd_tokenplan_models(args):
 
 
 def summarise_seats(body):
-    """Counts only. Seat rows carry member PII; never emit them."""
-    rows = body if isinstance(body, list) else \
-        body.get("seats") or body.get("items") or body.get("data")
+    """Counts only. Seat rows carry member PII; never emit them.
+
+    Live shape 2026-12-19: {items: [], pagination: {totalCount: 0}, ...}
+    for an account with no Team seats -- an empty list is a valid answer,
+    not a schema error (the old `or` chain treated [] as missing).
+    """
+    if isinstance(body, list):
+        rows = body
+    else:
+        rows = next((body[k] for k in ("seats", "items", "data")
+                     if isinstance(body.get(k), list)), None)
     if rows is None:
         raise Fail(f"seats: no seat list in keys {sorted(body)[:15]}")
     by = {}
@@ -124,7 +134,12 @@ def summarise_seats(body):
                r.get("status") or "?", bool(r.get("assigned") or
                                             r.get("memberId")))
         by[str(key)] = by.get(str(key), 0) + 1
-    return {"seat_count": len(rows), "by_type_status_assigned": by}
+    out = {"seat_count": len(rows), "by_type_status_assigned": by}
+    if isinstance(body, dict):
+        page = body.get("pagination") or {}
+        if "totalCount" in page:
+            out["pagination_total"] = page["totalCount"]
+    return out
 
 
 def cmd_qwencloud_status(args):
@@ -145,8 +160,14 @@ def cmd_qwencloud_status(args):
                          "--page-size", "100", "--format", "json"])
         usage = run_cli(["qwencloud", "usage", "summary", "--period",
                          "week", "--format", "json"])
+    # Auth payload carries the account id; whitelist, never redact-and-hope.
+    auth_out = {k: auth.get(k) for k in
+                ("authenticated", "server_verified", "auth_mode")}
+    tok = auth.get("token") or {}
+    auth_out["token_expires_at"] = tok.get("expires_at")
+    auth_out["token_scopes"] = tok.get("scopes")
     emit({"ok": True, "cli": f"qwencloud {PINNED['qwencloud']}",
-          "telemetry": TELEMETRY_NOTE, "auth": redact(auth),
+          "telemetry": TELEMETRY_NOTE, "auth": auth_out,
           "status": redact(status), "seats": summarise_seats(seats),
           "usage": redact(usage),
           "privacy": "seat rows reduced to counts; PII keys/values redacted"})
@@ -170,6 +191,11 @@ def parse_bl_detail(body):
             "flags": {k: ("YES" if v in feats else "ABSENT")
                       for k, v in FLAG_FEATURES.items()},
             "features": sorted(feats),
+            "capabilities": it.get("capabilities"),
+            "modalities": it.get("modalities"),
+            "context_window": it.get("contextWindow"),
+            "max_output_tokens": it.get("maxOutputTokens"),
+            "max_input_tokens": it.get("maxInputTokens"),
             "prices": [{"type": p.get("type"), "price": p.get("price"),
                         "unit": p.get("priceUnit")}
                        for p in it.get("prices", [])],
@@ -186,19 +212,32 @@ def cmd_bailian_cn(args):
     else:
         prof = ["--config", args.bl_profile] if args.bl_profile else []
         auth = run_cli(["bl", *prof, "auth", "status", "--output", "json"])
-        # CN plan usage: domestic site, cn-beijing. Fails loud if the
-        # saved OAuth is international-only / stale.
-        usage = run_cli(["bl", *prof, "usage", "token-plan", "--console-site",
-                         "domestic", "--console-region", "cn-beijing",
-                         "--output", "json"])
+        # Plan usage for the profile's console site. Domestic needs a
+        # domestic OAuth profile: the international profile is refused
+        # with "Console target differs from the OAuth profile"
+        # (verified 2026-12-19; no cn profile exists on omevps yet, so
+        # CN quota is still unread -- the international profile reads
+        # the Global Individual quota fine). A stale console session
+        # exits 3 once and renews on the retry (also 2026-12-19).
+        argv = ["bl", *prof, "usage", "token-plan", "--console-site",
+                args.console_site, "--console-region", args.console_region,
+                "--output", "json"]
+        try:
+            usage = run_cli(argv)
+        except Fail as e:
+            if "Console session" not in str(e):
+                raise
+            usage = run_cli(argv)
         details = {}
         for mid in args.models:
             details[mid] = run_cli(["bl", "model", "list", "--model", mid,  # public, no profile
                                     "--output", "json"])
     emit({"ok": True, "cli": f"bl {PINNED['bl']}",
           "telemetry": TELEMETRY_NOTE,
+          "console_site": args.console_site,
+          "console_region": args.console_region,
           "auth": {k: auth.get(k) for k in ("authenticated", "config")},
-          "cn_token_plan_usage": redact(usage),
+          "token_plan_usage": redact(usage),
           "model_details": {m: parse_bl_detail(d)
                             for m, d in details.items()},
           "replaces": "tools/audit-console-flags.py (camofox): features "
@@ -318,6 +357,11 @@ def run():
     p.add_argument("--fixture")
     p.add_argument("--bl-profile", help="bl config profile holding the "
                                          "domestic OAuth login, e.g. cn")
+    p.add_argument("--console-site", choices=["domestic", "international"],
+                   default="domestic")
+    p.add_argument("--console-region", default="cn-beijing",
+                   help="cn-beijing (domestic) or ap-southeast-1 "
+                        "(international)")
     p.add_argument("models", nargs="*", default=["qwen3.7-max"])
     p.set_defaults(fn=cmd_bailian_cn)
     p = sub.add_parser("modelstudio-openapi")
