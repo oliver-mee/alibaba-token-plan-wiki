@@ -1,0 +1,6 @@
+{"_fixture":"synthetic shape from bl 2.25.0 model list detail 2026-12-19",
+ "auth":{"authenticated":true,"config":"default"},
+ "usage":{"monthlyQuota":100000,"usedPct":12.5,"resetAt":"2027-01-01"},
+ "details":{"qwen3.7-max":{"model":"group-qwen3.7-max","items":[
+   {"model":"qwen3.7-max","features":["cache","function-calling","prefix-completion","web-search"],
+    "prices":[{"type":"input_token","price":"18.736","priceUnit":"per 1M tokens"}]}]}}}

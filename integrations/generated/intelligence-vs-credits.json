@@ -1,0 +1,721 @@
+{
+  "attribution": "Data provided by Artificial Analysis (https://artificialanalysis.ai/). Attribution required for all use.",
+  "data_origin": "fixture (not live AA data)",
+  "captured_at": "fixture",
+  "intelligence_index_version": 5.1,
+  "version_label": "AA Intelligence Index v5.1",
+  "workload": {
+    "input_share": 0.75,
+    "output_share": 0.25,
+    "basis": "credits per 1M blended tokens, 3:1 input:output, 1 credit = 0.01 RMB, RMB/1M card rates from models.json"
+  },
+  "model_count": 23,
+  "unresolved": [
+    "qwen3.8-flash"
+  ],
+  "catalogue_extra_chat": [],
+  "pareto_frontier": [
+    "MiniMax-M2.5",
+    "deepseek-v4-flash-0731",
+    "deepseek-v4.1-flash-1214"
+  ],
+  "chart": {
+    "x": "credits_per_1m_blended (log)",
+    "y": "intelligence_index",
+    "points": [
+      {
+        "model_id": "qwen4-max",
+        "x": 1500.0,
+        "y": 20,
+        "pareto": false
+      },
+      {
+        "model_id": "qwen3.8-max",
+        "x": 1800.0,
+        "y": 21,
+        "pareto": false
+      },
+      {
+        "model_id": "qwen3.7-max",
+        "x": 1800.0,
+        "y": 23,
+        "pareto": false
+      },
+      {
+        "model_id": "qwen3.7-plus",
+        "x": 350.0,
+        "y": 24,
+        "pareto": false
+      },
+      {
+        "model_id": "qwen3.6-plus",
+        "x": 450.0,
+        "y": 25,
+        "pareto": false
+      },
+      {
+        "model_id": "qwen3.6-flash",
+        "x": 270.0,
+        "y": 26,
+        "pareto": false
+      },
+      {
+        "model_id": "deepseek-v4-pro",
+        "x": 1500.0,
+        "y": 27,
+        "pareto": false
+      },
+      {
+        "model_id": "deepseek-v4-pro-0813",
+        "x": 675.0,
+        "y": 27,
+        "pareto": false
+      },
+      {
+        "model_id": "deepseek-v4-flash-0731",
+        "x": 125.0,
+        "y": 29,
+        "pareto": true
+      },
+      {
+        "model_id": "deepseek-v4.1-flash",
+        "x": 175.0,
+        "y": 30,
+        "pareto": false
+      },
+      {
+        "model_id": "deepseek-v4.1-flash-1017",
+        "x": 175.0,
+        "y": 31,
+        "pareto": false
+      },
+      {
+        "model_id": "deepseek-v4.1-flash-1214",
+        "x": 175.0,
+        "y": 32,
+        "pareto": true
+      },
+      {
+        "model_id": "kimi-k2.7-code",
+        "x": 1162.5,
+        "y": 33,
+        "pareto": false
+      },
+      {
+        "model_id": "kimi-k3.1-pro",
+        "x": 2675.0,
+        "y": 34,
+        "pareto": false
+      },
+      {
+        "model_id": "kimi-k2.6",
+        "x": 1162.5,
+        "y": 35,
+        "pareto": false
+      },
+      {
+        "model_id": "kimi-k2.5",
+        "x": 825.0,
+        "y": 36,
+        "pareto": false
+      },
+      {
+        "model_id": "glm-5.2",
+        "x": 1300.0,
+        "y": 37,
+        "pareto": false
+      },
+      {
+        "model_id": "glm-5.3",
+        "x": 1300.0,
+        "y": 38,
+        "pareto": false
+      },
+      {
+        "model_id": "glm-5.4",
+        "x": 1300.0,
+        "y": 39,
+        "pareto": false
+      },
+      {
+        "model_id": "glm-5.1",
+        "x": 1050.0,
+        "y": 40,
+        "pareto": false
+      },
+      {
+        "model_id": "glm-5",
+        "x": 750.0,
+        "y": 41,
+        "pareto": false
+      },
+      {
+        "model_id": "MiniMax-M2.5",
+        "x": 367.5,
+        "y": 42,
+        "pareto": true
+      }
+    ]
+  },
+  "models": [
+    {
+      "model_id": "qwen4-max",
+      "status": "resolved",
+      "aa_slug": "qwen4-max",
+      "aa_effort": "unspecified",
+      "aa_id": "fixture-0",
+      "aa_name": "qwen4-max",
+      "aa_url": "https://artificialanalysis.ai/models/qwen4-max",
+      "intelligence_index": 20,
+      "intelligence_index_version": 5.1,
+      "coding_index": null,
+      "coding_index_note": "AA publishes no Coding Index (field null upstream); not substituted",
+      "credits_per_1m_blended": 1500.0,
+      "intelligence_per_1k_credits": 13.3333,
+      "coding_per_1k_credits": null,
+      "shared_slug": false,
+      "evidence": {
+        "captured_at": "fixture",
+        "origin": "fixture (not live AA data)",
+        "source": "https://artificialanalysis.ai/api/v2/language/models/free",
+        "index_version": 5.1,
+        "scope": "AA configuration as named; not proof of gateway reasoning parity, not a measured Token Plan charge"
+      },
+      "attribution": "Data provided by Artificial Analysis (https://artificialanalysis.ai/). Attribution required for all use."
+    },
+    {
+      "model_id": "qwen3.8-max",
+      "status": "resolved",
+      "aa_slug": "qwen3-8-max",
+      "aa_effort": "unspecified",
+      "aa_id": "fixture-1",
+      "aa_name": "qwen3-8-max",
+      "aa_url": "https://artificialanalysis.ai/models/qwen3-8-max",
+      "intelligence_index": 21,
+      "intelligence_index_version": 5.1,
+      "coding_index": null,
+      "coding_index_note": "AA publishes no Coding Index (field null upstream); not substituted",
+      "credits_per_1m_blended": 1800.0,
+      "intelligence_per_1k_credits": 11.6667,
+      "coding_per_1k_credits": null,
+      "shared_slug": false,
+      "evidence": {
+        "captured_at": "fixture",
+        "origin": "fixture (not live AA data)",
+        "source": "https://artificialanalysis.ai/api/v2/language/models/free",
+        "index_version": 5.1,
+        "scope": "AA configuration as named; not proof of gateway reasoning parity, not a measured Token Plan charge"
+      },
+      "attribution": "Data provided by Artificial Analysis (https://artificialanalysis.ai/). Attribution required for all use."
+    },
+    {
+      "model_id": "qwen3.8-flash",
+      "aa_slug": null,
+      "aa_effort": "unspecified",
+      "status": "unresolved",
+      "reason": "unresolved: no aa_url in data/models.json; do not guess",
+      "credits_per_1m_blended": 127.5,
+      "attribution": "Data provided by Artificial Analysis (https://artificialanalysis.ai/). Attribution required for all use."
+    },
+    {
+      "model_id": "qwen3.7-max",
+      "status": "resolved",
+      "aa_slug": "qwen3-7-max",
+      "aa_effort": "unspecified",
+      "aa_id": "fixture-3",
+      "aa_name": "qwen3-7-max",
+      "aa_url": "https://artificialanalysis.ai/models/qwen3-7-max",
+      "intelligence_index": 23,
+      "intelligence_index_version": 5.1,
+      "coding_index": null,
+      "coding_index_note": "AA publishes no Coding Index (field null upstream); not substituted",
+      "credits_per_1m_blended": 1800.0,
+      "intelligence_per_1k_credits": 12.7778,
+      "coding_per_1k_credits": null,
+      "shared_slug": false,
+      "evidence": {
+        "captured_at": "fixture",
+        "origin": "fixture (not live AA data)",
+        "source": "https://artificialanalysis.ai/api/v2/language/models/free",
+        "index_version": 5.1,
+        "scope": "AA configuration as named; not proof of gateway reasoning parity, not a measured Token Plan charge"
+      },
+      "attribution": "Data provided by Artificial Analysis (https://artificialanalysis.ai/). Attribution required for all use."
+    },
+    {
+      "model_id": "qwen3.7-plus",
+      "status": "resolved",
+      "aa_slug": "qwen3-7-plus",
+      "aa_effort": "unspecified",
+      "aa_id": "fixture-4",
+      "aa_name": "qwen3-7-plus",
+      "aa_url": "https://artificialanalysis.ai/models/qwen3-7-plus",
+      "intelligence_index": 24,
+      "intelligence_index_version": 5.1,
+      "coding_index": null,
+      "coding_index_note": "AA publishes no Coding Index (field null upstream); not substituted",
+      "credits_per_1m_blended": 350.0,
+      "intelligence_per_1k_credits": 68.5714,
+      "coding_per_1k_credits": null,
+      "shared_slug": false,
+      "evidence": {
+        "captured_at": "fixture",
+        "origin": "fixture (not live AA data)",
+        "source": "https://artificialanalysis.ai/api/v2/language/models/free",
+        "index_version": 5.1,
+        "scope": "AA configuration as named; not proof of gateway reasoning parity, not a measured Token Plan charge"
+      },
+      "attribution": "Data provided by Artificial Analysis (https://artificialanalysis.ai/). Attribution required for all use."
+    },
+    {
+      "model_id": "qwen3.6-plus",
+      "status": "resolved",
+      "aa_slug": "qwen3-6-plus",
+      "aa_effort": "unspecified",
+      "aa_id": "fixture-5",
+      "aa_name": "qwen3-6-plus",
+      "aa_url": "https://artificialanalysis.ai/models/qwen3-6-plus",
+      "intelligence_index": 25,
+      "intelligence_index_version": 5.1,
+      "coding_index": null,
+      "coding_index_note": "AA publishes no Coding Index (field null upstream); not substituted",
+      "credits_per_1m_blended": 450.0,
+      "intelligence_per_1k_credits": 55.5556,
+      "coding_per_1k_credits": null,
+      "shared_slug": false,
+      "evidence": {
+        "captured_at": "fixture",
+        "origin": "fixture (not live AA data)",
+        "source": "https://artificialanalysis.ai/api/v2/language/models/free",
+        "index_version": 5.1,
+        "scope": "AA configuration as named; not proof of gateway reasoning parity, not a measured Token Plan charge"
+      },
+      "attribution": "Data provided by Artificial Analysis (https://artificialanalysis.ai/). Attribution required for all use."
+    },
+    {
+      "model_id": "qwen3.6-flash",
+      "status": "resolved",
+      "aa_slug": "qwen3-6-35b-a3b",
+      "aa_effort": "unspecified",
+      "aa_id": "fixture-6",
+      "aa_name": "qwen3-6-35b-a3b",
+      "aa_url": "https://artificialanalysis.ai/models/qwen3-6-35b-a3b",
+      "intelligence_index": 26,
+      "intelligence_index_version": 5.1,
+      "coding_index": null,
+      "coding_index_note": "AA publishes no Coding Index (field null upstream); not substituted",
+      "credits_per_1m_blended": 270.0,
+      "intelligence_per_1k_credits": 96.2963,
+      "coding_per_1k_credits": null,
+      "shared_slug": false,
+      "evidence": {
+        "captured_at": "fixture",
+        "origin": "fixture (not live AA data)",
+        "source": "https://artificialanalysis.ai/api/v2/language/models/free",
+        "index_version": 5.1,
+        "scope": "AA configuration as named; not proof of gateway reasoning parity, not a measured Token Plan charge"
+      },
+      "attribution": "Data provided by Artificial Analysis (https://artificialanalysis.ai/). Attribution required for all use."
+    },
+    {
+      "model_id": "deepseek-v4-pro",
+      "status": "resolved",
+      "aa_slug": "deepseek-v4-pro",
+      "aa_effort": "unspecified",
+      "aa_id": "fixture-7",
+      "aa_name": "deepseek-v4-pro",
+      "aa_url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+      "intelligence_index": 27,
+      "intelligence_index_version": 5.1,
+      "coding_index": null,
+      "coding_index_note": "AA publishes no Coding Index (field null upstream); not substituted",
+      "credits_per_1m_blended": 1500.0,
+      "intelligence_per_1k_credits": 18.0,
+      "coding_per_1k_credits": null,
+      "shared_slug": true,
+      "evidence": {
+        "captured_at": "fixture",
+        "origin": "fixture (not live AA data)",
+        "source": "https://artificialanalysis.ai/api/v2/language/models/free",
+        "index_version": 5.1,
+        "scope": "AA configuration as named; not proof of gateway reasoning parity, not a measured Token Plan charge"
+      },
+      "attribution": "Data provided by Artificial Analysis (https://artificialanalysis.ai/). Attribution required for all use."
+    },
+    {
+      "model_id": "deepseek-v4-pro-0813",
+      "status": "resolved",
+      "aa_slug": "deepseek-v4-pro",
+      "aa_effort": "unspecified",
+      "aa_id": "fixture-7",
+      "aa_name": "deepseek-v4-pro",
+      "aa_url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+      "intelligence_index": 27,
+      "intelligence_index_version": 5.1,
+      "coding_index": null,
+      "coding_index_note": "AA publishes no Coding Index (field null upstream); not substituted",
+      "credits_per_1m_blended": 675.0,
+      "intelligence_per_1k_credits": 40.0,
+      "coding_per_1k_credits": null,
+      "shared_slug": true,
+      "evidence": {
+        "captured_at": "fixture",
+        "origin": "fixture (not live AA data)",
+        "source": "https://artificialanalysis.ai/api/v2/language/models/free",
+        "index_version": 5.1,
+        "scope": "AA configuration as named; not proof of gateway reasoning parity, not a measured Token Plan charge"
+      },
+      "attribution": "Data provided by Artificial Analysis (https://artificialanalysis.ai/). Attribution required for all use."
+    },
+    {
+      "model_id": "deepseek-v4-flash-0731",
+      "status": "resolved",
+      "aa_slug": "deepseek-v4-flash",
+      "aa_effort": "unspecified",
+      "aa_id": "fixture-9",
+      "aa_name": "deepseek-v4-flash",
+      "aa_url": "https://artificialanalysis.ai/models/deepseek-v4-flash",
+      "intelligence_index": 29,
+      "intelligence_index_version": 5.1,
+      "coding_index": null,
+      "coding_index_note": "AA publishes no Coding Index (field null upstream); not substituted",
+      "credits_per_1m_blended": 125.0,
+      "intelligence_per_1k_credits": 232.0,
+      "coding_per_1k_credits": null,
+      "shared_slug": false,
+      "evidence": {
+        "captured_at": "fixture",
+        "origin": "fixture (not live AA data)",
+        "source": "https://artificialanalysis.ai/api/v2/language/models/free",
+        "index_version": 5.1,
+        "scope": "AA configuration as named; not proof of gateway reasoning parity, not a measured Token Plan charge"
+      },
+      "attribution": "Data provided by Artificial Analysis (https://artificialanalysis.ai/). Attribution required for all use."
+    },
+    {
+      "model_id": "deepseek-v4.1-flash",
+      "status": "resolved",
+      "aa_slug": "deepseek-v4-1-flash",
+      "aa_effort": "unspecified",
+      "aa_id": "fixture-10",
+      "aa_name": "deepseek-v4-1-flash",
+      "aa_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+      "intelligence_index": 30,
+      "intelligence_index_version": 5.1,
+      "coding_index": null,
+      "coding_index_note": "AA publishes no Coding Index (field null upstream); not substituted",
+      "credits_per_1m_blended": 175.0,
+      "intelligence_per_1k_credits": 171.4286,
+      "coding_per_1k_credits": null,
+      "shared_slug": true,
+      "evidence": {
+        "captured_at": "fixture",
+        "origin": "fixture (not live AA data)",
+        "source": "https://artificialanalysis.ai/api/v2/language/models/free",
+        "index_version": 5.1,
+        "scope": "AA configuration as named; not proof of gateway reasoning parity, not a measured Token Plan charge"
+      },
+      "attribution": "Data provided by Artificial Analysis (https://artificialanalysis.ai/). Attribution required for all use."
+    },
+    {
+      "model_id": "deepseek-v4.1-flash-1017",
+      "status": "resolved",
+      "aa_slug": "deepseek-v4-1-flash-1017",
+      "aa_effort": "max",
+      "aa_id": "fixture-11",
+      "aa_name": "deepseek-v4-1-flash-1017 (Max)",
+      "aa_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
+      "intelligence_index": 31,
+      "intelligence_index_version": 5.1,
+      "coding_index": null,
+      "coding_index_note": "AA publishes no Coding Index (field null upstream); not substituted",
+      "credits_per_1m_blended": 175.0,
+      "intelligence_per_1k_credits": 177.1429,
+      "coding_per_1k_credits": null,
+      "shared_slug": false,
+      "evidence": {
+        "captured_at": "fixture",
+        "origin": "fixture (not live AA data)",
+        "source": "https://artificialanalysis.ai/api/v2/language/models/free",
+        "index_version": 5.1,
+        "scope": "AA configuration as named; not proof of gateway reasoning parity, not a measured Token Plan charge"
+      },
+      "attribution": "Data provided by Artificial Analysis (https://artificialanalysis.ai/). Attribution required for all use."
+    },
+    {
+      "model_id": "deepseek-v4.1-flash-1214",
+      "status": "resolved",
+      "aa_slug": "deepseek-v4-1-flash",
+      "aa_effort": "max",
+      "aa_id": "fixture-12",
+      "aa_name": "deepseek-v4-1-flash (Max)",
+      "aa_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+      "intelligence_index": 32,
+      "intelligence_index_version": 5.1,
+      "coding_index": null,
+      "coding_index_note": "AA publishes no Coding Index (field null upstream); not substituted",
+      "credits_per_1m_blended": 175.0,
+      "intelligence_per_1k_credits": 182.8571,
+      "coding_per_1k_credits": null,
+      "shared_slug": true,
+      "evidence": {
+        "captured_at": "fixture",
+        "origin": "fixture (not live AA data)",
+        "source": "https://artificialanalysis.ai/api/v2/language/models/free",
+        "index_version": 5.1,
+        "scope": "AA configuration as named; not proof of gateway reasoning parity, not a measured Token Plan charge"
+      },
+      "attribution": "Data provided by Artificial Analysis (https://artificialanalysis.ai/). Attribution required for all use."
+    },
+    {
+      "model_id": "kimi-k2.7-code",
+      "status": "resolved",
+      "aa_slug": "kimi-k2-7-code",
+      "aa_effort": "unspecified",
+      "aa_id": "fixture-13",
+      "aa_name": "kimi-k2-7-code",
+      "aa_url": "https://artificialanalysis.ai/models/kimi-k2-7-code",
+      "intelligence_index": 33,
+      "intelligence_index_version": 5.1,
+      "coding_index": null,
+      "coding_index_note": "AA publishes no Coding Index (field null upstream); not substituted",
+      "credits_per_1m_blended": 1162.5,
+      "intelligence_per_1k_credits": 28.3871,
+      "coding_per_1k_credits": null,
+      "shared_slug": false,
+      "evidence": {
+        "captured_at": "fixture",
+        "origin": "fixture (not live AA data)",
+        "source": "https://artificialanalysis.ai/api/v2/language/models/free",
+        "index_version": 5.1,
+        "scope": "AA configuration as named; not proof of gateway reasoning parity, not a measured Token Plan charge"
+      },
+      "attribution": "Data provided by Artificial Analysis (https://artificialanalysis.ai/). Attribution required for all use."
+    },
+    {
+      "model_id": "kimi-k3.1-pro",
+      "status": "resolved",
+      "aa_slug": "kimi-k3-1-pro",
+      "aa_effort": "unspecified",
+      "aa_id": "fixture-14",
+      "aa_name": "kimi-k3-1-pro",
+      "aa_url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+      "intelligence_index": 34,
+      "intelligence_index_version": 5.1,
+      "coding_index": null,
+      "coding_index_note": "AA publishes no Coding Index (field null upstream); not substituted",
+      "credits_per_1m_blended": 2675.0,
+      "intelligence_per_1k_credits": 12.7103,
+      "coding_per_1k_credits": null,
+      "shared_slug": false,
+      "evidence": {
+        "captured_at": "fixture",
+        "origin": "fixture (not live AA data)",
+        "source": "https://artificialanalysis.ai/api/v2/language/models/free",
+        "index_version": 5.1,
+        "scope": "AA configuration as named; not proof of gateway reasoning parity, not a measured Token Plan charge"
+      },
+      "attribution": "Data provided by Artificial Analysis (https://artificialanalysis.ai/). Attribution required for all use."
+    },
+    {
+      "model_id": "kimi-k2.6",
+      "status": "resolved",
+      "aa_slug": "kimi-k2-6",
+      "aa_effort": "unspecified",
+      "aa_id": "fixture-15",
+      "aa_name": "kimi-k2-6",
+      "aa_url": "https://artificialanalysis.ai/models/kimi-k2-6",
+      "intelligence_index": 35,
+      "intelligence_index_version": 5.1,
+      "coding_index": null,
+      "coding_index_note": "AA publishes no Coding Index (field null upstream); not substituted",
+      "credits_per_1m_blended": 1162.5,
+      "intelligence_per_1k_credits": 30.1075,
+      "coding_per_1k_credits": null,
+      "shared_slug": false,
+      "evidence": {
+        "captured_at": "fixture",
+        "origin": "fixture (not live AA data)",
+        "source": "https://artificialanalysis.ai/api/v2/language/models/free",
+        "index_version": 5.1,
+        "scope": "AA configuration as named; not proof of gateway reasoning parity, not a measured Token Plan charge"
+      },
+      "attribution": "Data provided by Artificial Analysis (https://artificialanalysis.ai/). Attribution required for all use."
+    },
+    {
+      "model_id": "kimi-k2.5",
+      "status": "resolved",
+      "aa_slug": "kimi-k2-5",
+      "aa_effort": "unspecified",
+      "aa_id": "fixture-16",
+      "aa_name": "kimi-k2-5",
+      "aa_url": "https://artificialanalysis.ai/models/kimi-k2-5",
+      "intelligence_index": 36,
+      "intelligence_index_version": 5.1,
+      "coding_index": null,
+      "coding_index_note": "AA publishes no Coding Index (field null upstream); not substituted",
+      "credits_per_1m_blended": 825.0,
+      "intelligence_per_1k_credits": 43.6364,
+      "coding_per_1k_credits": null,
+      "shared_slug": false,
+      "evidence": {
+        "captured_at": "fixture",
+        "origin": "fixture (not live AA data)",
+        "source": "https://artificialanalysis.ai/api/v2/language/models/free",
+        "index_version": 5.1,
+        "scope": "AA configuration as named; not proof of gateway reasoning parity, not a measured Token Plan charge"
+      },
+      "attribution": "Data provided by Artificial Analysis (https://artificialanalysis.ai/). Attribution required for all use."
+    },
+    {
+      "model_id": "glm-5.2",
+      "status": "resolved",
+      "aa_slug": "glm-5-2",
+      "aa_effort": "unspecified",
+      "aa_id": "fixture-17",
+      "aa_name": "glm-5-2",
+      "aa_url": "https://artificialanalysis.ai/models/glm-5-2",
+      "intelligence_index": 37,
+      "intelligence_index_version": 5.1,
+      "coding_index": null,
+      "coding_index_note": "AA publishes no Coding Index (field null upstream); not substituted",
+      "credits_per_1m_blended": 1300.0,
+      "intelligence_per_1k_credits": 28.4615,
+      "coding_per_1k_credits": null,
+      "shared_slug": false,
+      "evidence": {
+        "captured_at": "fixture",
+        "origin": "fixture (not live AA data)",
+        "source": "https://artificialanalysis.ai/api/v2/language/models/free",
+        "index_version": 5.1,
+        "scope": "AA configuration as named; not proof of gateway reasoning parity, not a measured Token Plan charge"
+      },
+      "attribution": "Data provided by Artificial Analysis (https://artificialanalysis.ai/). Attribution required for all use."
+    },
+    {
+      "model_id": "glm-5.3",
+      "status": "resolved",
+      "aa_slug": "glm-5-3",
+      "aa_effort": "unspecified",
+      "aa_id": "fixture-18",
+      "aa_name": "glm-5-3",
+      "aa_url": "https://artificialanalysis.ai/models/glm-5-3",
+      "intelligence_index": 38,
+      "intelligence_index_version": 5.1,
+      "coding_index": null,
+      "coding_index_note": "AA publishes no Coding Index (field null upstream); not substituted",
+      "credits_per_1m_blended": 1300.0,
+      "intelligence_per_1k_credits": 29.2308,
+      "coding_per_1k_credits": null,
+      "shared_slug": false,
+      "evidence": {
+        "captured_at": "fixture",
+        "origin": "fixture (not live AA data)",
+        "source": "https://artificialanalysis.ai/api/v2/language/models/free",
+        "index_version": 5.1,
+        "scope": "AA configuration as named; not proof of gateway reasoning parity, not a measured Token Plan charge"
+      },
+      "attribution": "Data provided by Artificial Analysis (https://artificialanalysis.ai/). Attribution required for all use."
+    },
+    {
+      "model_id": "glm-5.4",
+      "status": "resolved",
+      "aa_slug": "glm-5-4",
+      "aa_effort": "max",
+      "aa_id": "fixture-19",
+      "aa_name": "glm-5-4 (Max)",
+      "aa_url": "https://artificialanalysis.ai/models/glm-5-4",
+      "intelligence_index": 39,
+      "intelligence_index_version": 5.1,
+      "coding_index": null,
+      "coding_index_note": "AA publishes no Coding Index (field null upstream); not substituted",
+      "credits_per_1m_blended": 1300.0,
+      "intelligence_per_1k_credits": 30.0,
+      "coding_per_1k_credits": null,
+      "shared_slug": false,
+      "evidence": {
+        "captured_at": "fixture",
+        "origin": "fixture (not live AA data)",
+        "source": "https://artificialanalysis.ai/api/v2/language/models/free",
+        "index_version": 5.1,
+        "scope": "AA configuration as named; not proof of gateway reasoning parity, not a measured Token Plan charge"
+      },
+      "attribution": "Data provided by Artificial Analysis (https://artificialanalysis.ai/). Attribution required for all use."
+    },
+    {
+      "model_id": "glm-5.1",
+      "status": "resolved",
+      "aa_slug": "glm-5-1",
+      "aa_effort": "unspecified",
+      "aa_id": "fixture-20",
+      "aa_name": "glm-5-1",
+      "aa_url": "https://artificialanalysis.ai/models/glm-5-1",
+      "intelligence_index": 40,
+      "intelligence_index_version": 5.1,
+      "coding_index": null,
+      "coding_index_note": "AA publishes no Coding Index (field null upstream); not substituted",
+      "credits_per_1m_blended": 1050.0,
+      "intelligence_per_1k_credits": 38.0952,
+      "coding_per_1k_credits": null,
+      "shared_slug": false,
+      "evidence": {
+        "captured_at": "fixture",
+        "origin": "fixture (not live AA data)",
+        "source": "https://artificialanalysis.ai/api/v2/language/models/free",
+        "index_version": 5.1,
+        "scope": "AA configuration as named; not proof of gateway reasoning parity, not a measured Token Plan charge"
+      },
+      "attribution": "Data provided by Artificial Analysis (https://artificialanalysis.ai/). Attribution required for all use."
+    },
+    {
+      "model_id": "glm-5",
+      "status": "resolved",
+      "aa_slug": "glm-5",
+      "aa_effort": "unspecified",
+      "aa_id": "fixture-21",
+      "aa_name": "glm-5",
+      "aa_url": "https://artificialanalysis.ai/models/glm-5",
+      "intelligence_index": 41,
+      "intelligence_index_version": 5.1,
+      "coding_index": null,
+      "coding_index_note": "AA publishes no Coding Index (field null upstream); not substituted",
+      "credits_per_1m_blended": 750.0,
+      "intelligence_per_1k_credits": 54.6667,
+      "coding_per_1k_credits": null,
+      "shared_slug": false,
+      "evidence": {
+        "captured_at": "fixture",
+        "origin": "fixture (not live AA data)",
+        "source": "https://artificialanalysis.ai/api/v2/language/models/free",
+        "index_version": 5.1,
+        "scope": "AA configuration as named; not proof of gateway reasoning parity, not a measured Token Plan charge"
+      },
+      "attribution": "Data provided by Artificial Analysis (https://artificialanalysis.ai/). Attribution required for all use."
+    },
+    {
+      "model_id": "MiniMax-M2.5",
+      "status": "resolved",
+      "aa_slug": "minimax-m2-5",
+      "aa_effort": "unspecified",
+      "aa_id": "fixture-22",
+      "aa_name": "minimax-m2-5",
+      "aa_url": "https://artificialanalysis.ai/models/minimax-m2-5",
+      "intelligence_index": 42,
+      "intelligence_index_version": 5.1,
+      "coding_index": null,
+      "coding_index_note": "AA publishes no Coding Index (field null upstream); not substituted",
+      "credits_per_1m_blended": 367.5,
+      "intelligence_per_1k_credits": 114.2857,
+      "coding_per_1k_credits": null,
+      "shared_slug": false,
+      "evidence": {
+        "captured_at": "fixture",
+        "origin": "fixture (not live AA data)",
+        "source": "https://artificialanalysis.ai/api/v2/language/models/free",
+        "index_version": 5.1,
+        "scope": "AA configuration as named; not proof of gateway reasoning parity, not a measured Token Plan charge"
+      },
+      "attribution": "Data provided by Artificial Analysis (https://artificialanalysis.ai/). Attribution required for all use."
+    }
+  ]
+}
