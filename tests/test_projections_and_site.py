@@ -90,6 +90,15 @@ class SiteTest(unittest.TestCase):
                        "excluded from Pareto"):
             self.assertIn(marker, self.html)
 
+    def test_promo_ghosts_and_seat_calculator(self):
+        for marker in ('id="pricing"', 'id="promo-live"', "PROMO_RULES",
+                       "promoFactor", "Promo ghost", "promoLiveNow",
+                       "DeepSeek off-peak LIVE", 'id="seat"', 'id="seat-model"',
+                       "AA-task equivalents", "Break-even",
+                       '["Team Standard",20,25000]', '["Team Max",180,250000]',
+                       '["Personal Pro",43,200000]'):
+            self.assertIn(marker, self.html)
+
     def test_backend_terms_not_in_headline_chips(self):
         self.assertEqual(self.html.count("Not for backends"), 1)
         self.assertGreater(self.html.index("Not for backends"),
