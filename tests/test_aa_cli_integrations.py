@@ -39,10 +39,13 @@ class AaTests(unittest.TestCase):
                         json.loads(Path(aa.default_models_json()).read_text()),
                         "fixture", "fixture")
 
-    def test_23_models_one_unresolved_attribution_everywhere(self):
+    def test_23_models_all_resolved_attribution_everywhere(self):
         r = self.build()
         self.assertEqual(r["model_count"], 23)
-        self.assertEqual(r["unresolved"], ["qwen3.8-flash"])
+        self.assertEqual(r["unresolved"], [])
+        flash = next(x for x in r["models"] if x["model_id"] == "qwen3.8-flash")
+        self.assertEqual(flash["aa_slug"], "qwen3-8-flash-next")
+        self.assertIsNone(flash["intelligence_index"])
         self.assertIn("Artificial Analysis", r["attribution"])
         self.assertTrue(all("Artificial Analysis" in m["attribution"]
                             for m in r["models"]))

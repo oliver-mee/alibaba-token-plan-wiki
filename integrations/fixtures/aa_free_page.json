@@ -156,8 +156,8 @@
     },
     {
       "id": "fixture-10",
-      "name": "deepseek-v4-1-flash",
-      "slug": "deepseek-v4-1-flash",
+      "name": "DeepSeek V4.1 Flash (Max)",
+      "slug": "deepseek-v4-1-flash-0910",
       "release_date": null,
       "model_creator": {
         "name": "fixture"
@@ -192,7 +192,7 @@
     },
     {
       "id": "fixture-12",
-      "name": "deepseek-v4-1-flash (Max)",
+      "name": "DeepSeek V4.1 Flash 1214 (Max)",
       "slug": "deepseek-v4-1-flash",
       "release_date": null,
       "model_creator": {
@@ -387,6 +387,15 @@
       "performance": {},
       "performance_v3": null,
       "artificial_analysis_intelligence_index_cost": {}
+    },
+    {
+      "id": "fixture-flash-next",
+      "name": "Qwen3.8-Flash-Next",
+      "slug": "qwen3-8-flash-next",
+      "evaluations": {
+        "artificial_analysis_intelligence_index": null,
+        "artificial_analysis_coding_index": null
+      }
     }
   ]
 }
