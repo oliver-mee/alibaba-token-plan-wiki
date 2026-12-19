@@ -63,6 +63,12 @@ def shape(d):
 
 
 def main():
+    if "--yes" not in sys.argv:
+        print(f"DRY RUN: would probe {len(MODELS)} models x 3 calls "
+              f"({len(MODELS)*3} gateway requests, spends Token Plan credits).")
+        print("Models:", ", ".join(MODELS))
+        print("Re-run with --yes to execute. Refresh MODELS from data/models.json first; this list is historical.")
+        return
     k = key()
     print(f"{'model':19s} {'no-thinking':12s} {'schema':16s} {'control':8s} -> verdict")
     for m in MODELS:

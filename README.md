@@ -139,3 +139,11 @@ processor, load-testing service, or shared key pool.
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
+
+## For agents / Context7
+Context7 library `/oliver-mee/alibaba-token-plan-wiki`. Agent entry points:
+[`llms.txt`](llms.txt), [`llms-full.txt`](llms-full.txt),
+[`data/models.json`](data/models.json) (stable raw URL via GitHub), quickstart in
+[`docs/quickstart.md`](docs/quickstart.md). Monthly snapshot tags `vYYYY.MM`;
+cite a tag or commit. Artificial Analysis scores © Artificial Analysis,
+attribution in [`NOTICE.md`](NOTICE.md).

@@ -1,0 +1,16 @@
+{
+  "title": "Alibaba Token Plan Wiki",
+  "description": "Measured Alibaba Cloud / Qwen Cloud Token Plan catalogue: model ids, Personal/Team entitlements, capability probes, credit pricing. Trust data/models.json updated date over prose.",
+  "excludeFolders": [".git", ".github", "scripts", "tests", "node_modules", "dist", "build"],
+  "excludeFiles": ["index.html", "CHANGELOG.md", "LICENSE.md", "CODE_OF_CONDUCT.md", "NEWS.md"],
+  "rules": [
+    "Tier (Personal vs Team) cannot be inferred from the sk-sp- key prefix; both tiers share it.",
+    "A model appearing in GET /models is catalogue evidence only, not proof of inference entitlement; calls can still 403 AccessDenied.Unpurchased.",
+    "CN Personal mirrors Global Personal per vendor documentation and is docs-only in this project; gateway-checked plans are Global Personal, Global Team and CN Team.",
+    "Dated model ids (e.g. deepseek-v4.1-flash-1214) need their own card/probe evidence; do not inherit capability or price from the undated alias.",
+    "Promotions and discounts are per-model with end dates; check the dated record before quoting a discount as live.",
+    "1 Token Plan credit = 0.01 RMB measured; monetary card prices are not themselves measured credits.",
+    "Artificial Analysis scores are © Artificial Analysis (artificialanalysis.ai), non-commercial with attribution; always cite capture date and index version where shown, and note unlabelled legacy scores are not directly comparable.",
+    "Prefer llms-full.txt and data/models.json for current model ids, tiers and limits over dated prose in pricing sheets."
+  ]
+}
