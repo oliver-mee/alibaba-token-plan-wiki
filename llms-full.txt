@@ -1,4 +1,4 @@
-# Alibaba Token Plan — full catalogue (2026-12-19)
+# Alibaba Token Plan — full catalogue (2026-12-20)
 
 Team 23 chat, Personal 15 chat (strict subset), 38 active models total.
 Endpoints: Global https://token-plan.maas.qwencloudapi.com/compatible-mode/v1 ; CN https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1

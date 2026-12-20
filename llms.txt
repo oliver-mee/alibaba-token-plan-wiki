@@ -1,6 +1,6 @@
 # Alibaba Token Plan Wiki
 
-> Measured reference for Alibaba Cloud / Qwen Cloud Token Plan: model catalogue, tier entitlements, capability probes and credit pricing. Catalogue updated 2026-12-19; trust data/models.json over prose. Team 23 chat models, Personal 15 (strict subset). 1 credit = 0.01 RMB (measured July 2026).
+> Measured reference for Alibaba Cloud / Qwen Cloud Token Plan: model catalogue, tier entitlements, capability probes and credit pricing. Catalogue updated 2026-12-20; trust data/models.json over prose. Team 23 chat models, Personal 15 (strict subset). 1 credit = 0.01 RMB (measured July 2026).
 
 ## Docs
 - [Full catalogue for agents](llms-full.txt): every active model id, tier, limits, capabilities

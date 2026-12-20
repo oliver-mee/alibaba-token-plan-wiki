@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "source": "data/models.json",
   "generated_by": "scripts/generate-projections.py",
   "note": "Slim projection of the canonical catalogue; trust data/models.json where they disagree. AA scores without an index version are legacy/unlabelled and are not directly comparable across index versions.",
@@ -337,7 +337,7 @@
       "aa_index_version": "unlabelled in source",
       "aa_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
       "aa_attribution": "Data: Artificial Analysis (https://artificialanalysis.ai/)",
-      "last_verified": "2026-09-15"
+      "last_verified": "2026-12-20"
     },
     {
       "id": "deepseek-v4.1-flash-1017",
@@ -367,7 +367,7 @@
       "aa_index_version": "unlabelled in source",
       "aa_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
       "aa_attribution": "Data: Artificial Analysis (https://artificialanalysis.ai/)",
-      "last_verified": "2026-10-20"
+      "last_verified": "2026-12-20"
     },
     {
       "id": "deepseek-v4.1-flash-1214",
@@ -397,7 +397,7 @@
       "aa_index_version": "v5.0.2",
       "aa_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
       "aa_attribution": "Data: Artificial Analysis (https://artificialanalysis.ai/)",
-      "last_verified": "2026-12-19"
+      "last_verified": "2026-12-20"
     },
     {
       "id": "kimi-k2.7-code",

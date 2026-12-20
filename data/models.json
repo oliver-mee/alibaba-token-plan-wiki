@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-19",
-  "catalogue_updated": "2026-12-19",
+  "updated": "2026-12-20",
+  "catalogue_updated": "2026-12-20",
   "gateway_verified_at": "2026-12-19",
   "note": "Measured against the live gateway. More accurate than the vendor console.",
   "tiers": {
@@ -1591,17 +1591,17 @@
       "aa_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
       "aliases": [],
       "underlying_identity": "deepseek-v4.1-flash",
-      "last_verified": "2026-09-15",
+      "last_verified": "2026-12-20",
       "conflict": true,
       "cost": {
         "cache": {
           "state": "known",
           "mode": "implicit",
           "currency": "RMB",
-          "read": 0.1,
+          "read": 0.02,
           "unit": "per_1m_tokens",
-          "source": "qianwenai.com marketplace card",
-          "verified": "2026-09-15"
+          "source": "https://www.qianwenai.com/models/deepseek-v4.1-flash + changelog/model-updates/118827",
+          "verified": "2026-12-20"
         },
         "batch": {
           "state": "not_applicable",
@@ -1612,17 +1612,17 @@
         "per_1m_rmb": {
           "input": 1,
           "output": 4,
-          "cache_hit": 0.1
+          "cache_hit": 0.02
         },
-        "note": "CN card 2026-09-15: input \u00a51/M, output \u00a54/M, cache-hit \u00a50.1/M. EN twin agrees at $0.15/$0.6/$0.015, no CN/EN divergence. The card carries an explicit \u95f2\u65f6/\u5fd9\u65f6 (off-peak 22:00-08:00 UTC+8 / peak) toggle; the \u00a51/\u00a54/\u00a50.1 figures above are the card's default view, and the plan-level Credits half-price discount is recorded separately in offpeak_promo. Output is 2x deepseek-v4-flash's \u00a52 while input is identical at \u00a51.",
+        "note": "CN card 2026-09-15: input \u00a51/M, output \u00a54/M, cache-hit \u00a50.1/M. EN twin agrees at $0.15/$0.6/$0.015, no CN/EN divergence. The card carries an explicit \u95f2\u65f6/\u5fd9\u65f6 (off-peak 22:00-08:00 UTC+8 / peak) toggle; the \u00a51/\u00a54/\u00a50.1 figures above are the card's default view, and the plan-level Credits half-price discount is recorded separately in offpeak_promo. Output is 2x deepseek-v4-flash's \u00a52 while input is identical at \u00a51. CACHE-HIT CUT, CORRECTED 2026-12-20 (notice changelog/model-updates/118827, published 2026-11-11, tag Pricing; effective 2026-11-11 00:00 UTC+8): Alibaba cut the implicit-cache input price 80% for deepseek-v4.1-flash AND deepseek-v4.1-flash-1017 across every region - CN off-peak 0.10 -> 0.02 and peak 0.20 -> 0.04 RMB per 1M cached input tokens; EN (Global) 0.003 off-peak / 0.006 peak USD. Uncached input and output did not change. Own cards re-fetched 2026-12-20 show the reduced rate as the default view (CN 1 / 4 / 0.02, EN 0.15 / 0.60 / 0.003), so the 0.10 this row carried from its earlier card was the PRE-cut off-peak rate, not a different build's price. Values here are the card's default (off-peak) view; the peak cache read is 0.04 RMB / 0.006 USD and is not the recorded figure.",
         "published": true,
         "currency": "RMB",
         "unit": "per_1m_tokens",
         "input": 1,
         "output": 4,
-        "cache_hit": 0.1,
-        "source": "qianwenai.com marketplace card",
-        "verified": "2026-09-15",
+        "cache_hit": 0.02,
+        "source": "https://www.qianwenai.com/models/deepseek-v4.1-flash",
+        "verified": "2026-12-20",
         "offpeak_promo": {
           "discount": "50% off Credits",
           "window": "off-peak hours only: Mon-Fri 00:00-09:00, 12:00-14:00 and 18:00-24:00 UTC+8; all day Saturday, Sunday and Chinese statutory holidays (including make-up weekend workdays)",
@@ -1760,7 +1760,7 @@
       },
       "aliases": [],
       "underlying_identity": "deepseek-v4.1-flash-1017",
-      "last_verified": "2026-10-20",
+      "last_verified": "2026-12-20",
       "conflict": true,
       "cost": {
         "published": true,
@@ -1769,22 +1769,22 @@
         "unit": "per_1m_tokens",
         "input": 1,
         "output": 4,
-        "cache_hit": 0.1,
+        "cache_hit": 0.02,
         "per_1m_rmb": {
           "input": 1,
           "output": 4,
-          "cache_hit": 0.1
+          "cache_hit": 0.02
         },
         "source": "https://www.qianwenai.com/models/deepseek-v4.1-flash-1017",
-        "verified": "2026-10-20",
+        "verified": "2026-12-20",
         "cache": {
           "state": "known",
           "mode": "implicit",
           "currency": "RMB",
-          "read": 0.1,
+          "read": 0.02,
           "unit": "per_1m_tokens",
-          "source": "https://www.qianwenai.com/models/deepseek-v4.1-flash-1017",
-          "verified": "2026-10-20"
+          "source": "https://www.qianwenai.com/models/deepseek-v4.1-flash-1017 + changelog/model-updates/118827",
+          "verified": "2026-12-20"
         },
         "batch": {
           "state": "not_applicable",
@@ -1793,12 +1793,12 @@
         "regional_rates": {
           "global": {
             "currency": "USD",
-            "input": 0.15,
-            "output": 0.6,
-            "cache_hit": 0.015,
+            "input": 0.141,
+            "output": 0.565,
+            "cache_hit": 0.003,
             "unit": "per_1m_tokens",
             "source": "https://www.qwencloud.com/models/deepseek-v4.1-flash-1017",
-            "verified": "2026-10-20"
+            "verified": "2026-12-20"
           }
         },
         "offpeak_promo": {
@@ -1819,7 +1819,7 @@
           "verified": "2026-12-18",
           "note": "Id named in Personal and Team overview promo lists across EN/CN Oct20 captures. Separate from marketplace peak/offpeak toggle; no billing-coefficient measurement in this intake. Window WIDENED 2026-12-18 to all off-peak hours (see the off-peak notice changelog/model-updates/118983, effective 2026-12-18)."
         },
-        "note": "Own CN/EN cards fetched 2026-10-20, not inherited base rates. Same listed per-token prices as base V4.1 Flash; no claim of measured request charge."
+        "note": "Own CN/EN cards fetched 2026-10-20, not inherited base rates. Same listed per-token prices as base V4.1 Flash; no claim of measured request charge. CACHE-HIT CUT, CORRECTED 2026-12-20 (notice changelog/model-updates/118827, published 2026-11-11, tag Pricing; effective 2026-11-11 00:00 UTC+8): Alibaba cut the implicit-cache input price 80% for deepseek-v4.1-flash AND deepseek-v4.1-flash-1017 across every region - CN off-peak 0.10 -> 0.02 and peak 0.20 -> 0.04 RMB per 1M cached input tokens; EN (Global) 0.003 off-peak / 0.006 peak USD. Uncached input and output did not change. Own cards re-fetched 2026-12-20 show the reduced rate as the default view (CN 1 / 4 / 0.02, EN 0.15 / 0.60 / 0.003), so the 0.10 this row carried from its earlier card was the PRE-cut off-peak rate, not a different build's price. Values here are the card's default (off-peak) view; the peak cache read is 0.04 RMB / 0.006 USD and is not the recorded figure. EN basis, 2026-12-20 card: this id now prints $0.141 in / $0.565 out / $0.003 cache while the base and 1214 EN cards still print $0.15 / $0.60 / $0.003 for the same CNY 1 / 4 / 0.02, i.e. a different FX conversion vintage on the EN twin, not a plan or regional rate difference; the CN cards are identical across all three ids."
       },
       "thinking": {
         "mode": "hybrid",
@@ -1965,7 +1965,7 @@
       },
       "aliases": [],
       "underlying_identity": "deepseek-v4.1-flash-1214",
-      "last_verified": "2026-12-19",
+      "last_verified": "2026-12-20",
       "conflict": false,
       "cost": {
         "published": true,
@@ -1997,16 +1997,16 @@
           "currency": "RMB",
           "read": 0.02,
           "unit": "per_1m_tokens",
-          "source": "https://www.qianwenai.com/models/deepseek-v4.1-flash-1214",
-          "verified": "2026-12-16"
+          "source": "https://www.qianwenai.com/models/deepseek-v4.1-flash-1214 + changelog/model-updates/118827",
+          "verified": "2026-12-20"
         },
         "batch": {
           "state": "not_applicable",
           "reason": "Marketplace Batch is platform scope and the Token Plan gateway has no /batches or /files route (probe-plan-routes 2026-08-05/08-14)."
         },
         "source": "https://www.qianwenai.com/models/deepseek-v4.1-flash-1214",
-        "verified": "2026-12-16",
-        "note": "Own cards fetched 2026-12-16, never inherited. Input and output match the base and 1017 cards (CN \u00a51/\u00a54, EN $0.15/$0.60), but the CACHE-HIT rate is 5x lower on this build: CN \u00a50.02 vs \u00a50.10 and EN $0.003 vs $0.015 per 1M. Card rates, not a measured plan credit coefficient.",
+        "verified": "2026-12-20",
+        "note": "Own cards fetched 2026-12-16 and re-fetched 2026-12-20, never inherited. Input and output match the base and 1017 cards (CN 1 / 4; EN 0.15 / 0.60) and so does the cache-hit rate (CN 0.02, EN 0.003). CORRECTION 2026-12-20: the earlier text here called the 0.02 cache rate \"5x lower on this build\" against 0.10 on the base/1017 rows. That was an artefact of those rows still holding their PRE-2026-11-11 card values: notice changelog/model-updates/118827 cut the implicit-cache price 80% for the whole V4.1-Flash family on 2026-11-11 (CN off-peak 0.02, peak 0.04), so this build never had a cheaper cache than its siblings - it launched after the cut. All three rows now carry the reduced rate, verified 2026-12-20. Card rates, not a measured plan credit coefficient.",
         "offpeak_promo": {
           "discount": "50% off Credits",
           "window": "off-peak hours only: Mon-Fri 00:00-09:00, 12:00-14:00 and 18:00-24:00 UTC+8; all day Saturday, Sunday and Chinese statutory holidays (including make-up weekend workdays)",
