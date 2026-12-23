@@ -42,6 +42,18 @@ probe or a dated observation recorded in [`data/models.json`](data/models.json).
 - The same list correctly omitted exactly the four retired catalogue
   rows, so it is a real signal — just not an entitlement authority.
   Promotion still requires a `/models` listing.
+- The plan docs then caught up with that list. On 2026-12-22 both
+  editions' supported-model tables (Individual and Team, EN and CN, on
+  both doc properties) gained a `qwen4-35b-a3b` row, and the Token Plan
+  product updates carry an entry dated 2026-12-17 announcing it. The
+  gateway was still unchanged on 2026-12-23 (Team 35 / Personal 25 /
+  CN Team 35, no `qwen4-35b-a3b`), so the gap is now
+  documentation-versus-discovery rather than subscription-versus-docs.
+  The watchlist decision does not move with it: a chat model the plan
+  entitles would list, and a catalogue row `/models` does not serve would
+  read as drift on every check. Plan tables are also not a discovery
+  mirror — the Individual table lists the three HappyHorse async video ids
+  `/models` never carries — so a table row alone never promotes a model here.
 - The two vendor CLIs cross-check quota: `qwencloud` subscription status
   and `bl usage token-plan` reported the same monthly percentage and
   reset instant. Seat/member payloads are reduced to counts before
