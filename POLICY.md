@@ -23,16 +23,14 @@ with the other three plans.
   promotion, not the list price.
 - An upgrade does **not** reset the subscription cycle. Pay the monthly price **difference**, prorated for remaining days; the extra current-cycle Credits are the monthly quota **difference**, prorated for remaining days. The full new tier's monthly quota starts next subscription month.
 - Credit Packs add **20,000 Credits per pack** ($15/pack/month as published 2026-12-19), outside the monthly quota, with at most **five held simultaneously**. A valid subscription is required. Packs are valid one month, expire without rollover/refund, and are consumed after the plan allowance. Service pauses only when both plan allowance and available pack Credits are exhausted. The sales label per month is not a recurring addition to the plan quota.
-- Personal is single-user only. Account/API-key sharing between people is prohibited. The same user may explicitly configure the same key on multiple devices. Resetting it invalidates the old key on all devices.
+- Personal is single-user only. Account/API-key sharing between people is prohibited. One account may hold up to **5 API keys** (2026-12-23): a primary key plus up to four derived keys, which the same user may map to separate devices or tools and reset independently.
 - The October 22 CN Personal supported-tool wording drops Trae and Lingma. The EN list was unchanged then. This is regional documentation divergence, not a model delisting or evidence that those clients cannot connect. It was not re-verified in the 2026-12-19 captures (nav presence of a tool page is not a supported-tools list).
 
 ## Key lifecycle
 
-The 2026-10-27/28 primary Personal and Team FAQ captures state that expiry,
-renewal and repurchase do not themselves rotate the assigned API key. The key
-is temporarily unavailable during expiry and becomes usable again after successful
-renewal/repurchase; replacement uses explicit Reset. This is vendor policy,
-not an instruction to rotate credentials or evidence of current account health.
+As published 2026-12-23 and rewritten across every plan page on 2026-12-24, Individual accounts and Team seats each support **up to 5 API keys**: one primary key (created with the subscription, or auto-generated when a seat is assigned) and up to four derived keys — labelled "derived" on the overviews and "secondary" in the EN FAQ, 主 / 副 on the CN pages. All keys on a subscription or seat share its Credits and the same model access. Keys are created, renamed, reset and (derived keys only) deleted individually; the primary key cannot be deleted, and resetting it leaves derived keys working. A new value is displayed in full exactly once. Usage is counted at subscription or seat level and is not split per key.
+
+Expiry, renewal and repurchase do not rotate or discard keys: expiry makes them temporarily unavailable, and renewal or repurchase restores every key without tool reconfiguration. Replacing a key is an explicit per-key Reset. On Team, seat reclamation, role change and member removal apply to all keys under that seat — reclaimed keys go unavailable but are not deleted, member removal revokes them immediately, and an unassigned seat cannot create or reset keys. This is vendor policy, not an instruction to rotate credentials or evidence of current account health.
 
 ## Team subscriptions
 
