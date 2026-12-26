@@ -2,7 +2,9 @@
 
 Evidence checked 2026-12-19 against the vendor doc captures of that date
 (EN/CN Personal and Team overviews, FAQs, management and quick-start pages),
-reconciling the October 21-28 captures. These current notes supersede older
+reconciling the October 21-28 captures, with the renewal/quota-reset FAQ entry
+and the EN key-label wording re-checked on the 2026-12-25 captures. These
+current notes supersede older
 cycle-reset and pack-limit descriptions, not historical measurements.
 Vendor policy claims below are not measured credit coefficients or account
 health. No paid inference was used for this update.
@@ -21,6 +23,13 @@ with the other three plans.
   Standard $18 for 80,000, Pro $43 for 200,000. A limited-time new-user
   price ($3 Lite / $5 Essential) was shown on the same page; treat it as a
   promotion, not the list price.
+- A **renewal does not reset the monthly quota** (vendor FAQ entry added 2026-12-25, EN and CN, on both the
+  Individual and Team FAQ pages and all four help mirrors): while the current subscription month is still in
+  progress, a manual or automatic renewal only extends the subscription; the monthly quota returns when the next
+  subscription month begins, and the reset date follows the **subscription date**, not the payment date ("check
+  the start date of your plan"). The Team FAQ already said this on 2026-10-28; the December 25 entry states it on
+  the Individual pages as well. This documents existing behaviour — no quota size, price or credit coefficient
+  moved.
 - An upgrade does **not** reset the subscription cycle. Pay the monthly price **difference**, prorated for remaining days; the extra current-cycle Credits are the monthly quota **difference**, prorated for remaining days. The full new tier's monthly quota starts next subscription month.
 - Credit Packs add **20,000 Credits per pack** ($15/pack/month as published 2026-12-19), outside the monthly quota, with at most **five held simultaneously**. A valid subscription is required. Packs are valid one month, expire without rollover/refund, and are consumed after the plan allowance. Service pauses only when both plan allowance and available pack Credits are exhausted. The sales label per month is not a recurring addition to the plan quota.
 - Personal is single-user only. Account/API-key sharing between people is prohibited. One account may hold up to **5 API keys** (2026-12-23): a primary key plus up to four derived keys, which the same user may map to separate devices or tools and reset independently.
@@ -28,7 +37,7 @@ with the other three plans.
 
 ## Key lifecycle
 
-As published 2026-12-23 and rewritten across every plan page on 2026-12-24, Individual accounts and Team seats each support **up to 5 API keys**: one primary key (created with the subscription, or auto-generated when a seat is assigned) and up to four derived keys — labelled "derived" on the overviews and "secondary" in the EN FAQ, 主 / 副 on the CN pages. All keys on a subscription or seat share its Credits and the same model access. Keys are created, renamed, reset and (derived keys only) deleted individually; the primary key cannot be deleted, and resetting it leaves derived keys working. A new value is displayed in full exactly once. Usage is counted at subscription or seat level and is not split per key.
+As published 2026-12-23 and rewritten across every plan page on 2026-12-24, Individual accounts and Team seats each support **up to 5 API keys**: one primary key (created with the subscription, or auto-generated when a seat is assigned) and up to four derived keys — labelled "secondary" throughout the EN pages since 2026-12-25 (captures before that said "derived" on the overviews), 主 / 副 on the CN pages. All keys on a subscription or seat share its Credits and the same model access. Keys are created, renamed, reset and (derived keys only) deleted individually; the primary key cannot be deleted, and resetting it leaves derived keys working. A new value is displayed in full exactly once. Usage is counted at subscription or seat level and is not split per key.
 
 Expiry, renewal and repurchase do not rotate or discard keys: expiry makes them temporarily unavailable, and renewal or repurchase restores every key without tool reconfiguration. Replacing a key is an explicit per-key Reset. On Team, seat reclamation, role change and member removal apply to all keys under that seat — reclaimed keys go unavailable but are not deleted, member removal revokes them immediately, and an unassigned seat cannot create or reset keys. This is vendor policy, not an instruction to rotate credentials or evidence of current account health.
 
